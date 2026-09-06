@@ -4,3 +4,19 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+.netlify/
+.vercel/
+
+.vercel
+
+# Working files — mirrors .vercelignore. The client brief carries internal
+# notes and unreconciled figures; this repo is public. Root-anchored so
+# assets/ imagery is unaffected.
+/*.docx
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/artifact
+/_backup/
+/_source/

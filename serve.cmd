@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 echo.
-echo   Corniche scroll test - http://localhost:8123
+echo   RWD Corniche - http://localhost:8123
 echo   Ctrl+C to stop
 echo.
 start "" http://localhost:8123

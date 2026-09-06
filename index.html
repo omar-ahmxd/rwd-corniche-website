@@ -1,299 +1,1756 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Corniche Scroll Hero</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RWD — Builds Lasting Relationships | Chennai</title>
+<meta name="theme-color" content="#0B0B0C">
+<meta name="description" content="Ramky Wavoo Developers — building homes that upgrade lifestyles across Chennai since 2006.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{ --ink:#0b0a0e; --ember:#e8a54c; }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--ink)}
-  body{-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{
+  --ink:#0B0B0C;
+  --ink-soft:#161618;
+  --paper:#F6F6F2;
+  --white:#FFFFFF;
+  --green:#76BC21;
+  --blue:#2BA9E0;
+  --grey:#7C7C78;
+  --line:#E3E3DC;
+  --line-dark:#242426;
+  --disp:'Archivo Black',sans-serif;
+  --body:'Archivo',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--green);color:var(--ink)}
 
-  /* Kill the scrollbar and its gutter. Scrolling still works — the bar is
-     only hidden, not disabled. */
-  html{scrollbar-width:none;-ms-overflow-style:none}
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar{width:0;height:0;display:none}
+/* ---------- signature dots ---------- */
+.dots{display:inline-flex;gap:6px;align-items:center;vertical-align:middle}
+.dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dots i:first-child{background:var(--green)}
+.dots i:last-child{background:var(--blue)}
+.dots.lg i{width:16px;height:16px}
+.dots.sm i{width:7px;height:7px}
 
-  /* Scroll length — the one number that sets pace.
-     181 frames over this height, minus one viewport, is the scroll distance
-     per frame:  450vh ≈ 17px/frame (brisk)
-                 580vh ≈ 24px/frame (matches the single-clip feel)
-                1100vh ≈ 50px/frame (was too slow) */
-  .track{height:450vh;position:relative}
+/* eyebrow */
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:var(--grey)}
+.eyebrow .dots i{width:7px;height:7px}
 
-  .stage{
-    position:sticky; top:0;
-    height:100vh; width:100vw;
-    overflow:hidden;
-    background:var(--ink);
-  }
+/* ---------- nav ---------- */
+body>header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--ink);color:var(--white);border-bottom:1px solid var(--line-dark)}
+.nav-inner{max-width:1360px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .wordmark{font-family:var(--disp);font-size:26px;letter-spacing:.02em;color:var(--white)}
+.brand .tag{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);display:none}
+nav.main{display:flex;gap:34px;align-items:center}
+nav.main a{font-size:13.5px;font-weight:500;letter-spacing:.04em;color:#C9C9C4;position:relative;padding:6px 0;transition:color .2s}
+nav.main a:hover{color:var(--white)}
+nav.main a.active{color:var(--white)}
+nav.main a.active::after{content:'';position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:linear-gradient(90deg,var(--green) 50%,var(--blue) 50%)}
+.nav-cta{background:var(--green);color:var(--ink);border:none;padding:10px 20px;font-weight:700;font-size:13px;letter-spacing:.05em;transition:background .2s}
+.nav-cta:hover{background:var(--blue);color:var(--white)}
+.burger{display:none;background:none;border:none;flex-direction:column;gap:5px;padding:8px}
+.burger span{width:24px;height:2px;background:var(--white);display:block;transition:.25s}
+.mobile-menu{display:none;background:var(--ink);border-top:1px solid var(--line-dark);padding:12px 32px 24px;flex-direction:column;gap:4px}
+.mobile-menu a{color:#C9C9C4;padding:12px 0;font-size:16px;border-bottom:1px solid var(--line-dark)}
+.mobile-menu a.active{color:var(--green)}
+.mobile-menu.open{display:flex}
 
-  /* One canvas, full viewport. The plate is drawn whole and centred; the
-     surround is the same plate blown up and blurred, so nothing is cropped
-     and nothing reads as empty black. */
-  #hero{ display:block; width:100%; height:100%; }
+/* ---------- page system ---------- */
+.page{display:none}
+.page.current{display:block}
+main{padding-top:68px}
 
-  .loading{
-    position:absolute; inset:0; z-index:9;
-    background:var(--ink);
-    display:grid; place-items:center;
-    transition:opacity .45s ease;
-  }
-  .loading[hidden]{display:none}
-  .loadbar{width:min(280px,46vw);height:2px;background:rgba(232,165,76,.22)}
-  .loadbar u{display:block;height:100%;width:0;background:var(--ember);transition:width .18s linear}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100vh - 68px);background:var(--ink);color:var(--white);display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://www.rwd.in/wp-content/uploads/2026/03/waterfront-lp-banner-mar-23.jpeg') center/cover no-repeat;opacity:.55}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.15) 45%,rgba(11,11,12,.92) 100%)}
+.hero-inner{position:relative;max-width:1360px;margin:0 auto;padding:120px 32px 0;width:100%}
+.hero .eyebrow{color:#B9B9B4;margin-bottom:22px}
+.hero h1{font-family:var(--disp);font-size:clamp(44px,7.4vw,108px);line-height:.98;letter-spacing:-.01em;text-transform:uppercase;max-width:1100px}
+.hero h1 .accent-g{color:var(--green)}
+.hero h1 .accent-b{color:var(--blue)}
+.hero-sub{margin-top:26px;max-width:520px;font-size:17px;font-weight:300;color:#D8D8D2}
+.hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-weight:700;font-size:14px;letter-spacing:.05em;border:none;transition:.2s}
+.btn-solid{background:var(--green);color:var(--ink)}
+.btn-solid:hover{background:var(--blue);color:var(--white)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:var(--green);color:var(--ink)}
 
-  /* Offered, never forced. Portrait works on its own; this just tells people
-     a better view exists. Shows only on a touch device held upright, and
-     retires itself once it has been seen or acted on. */
-  .rotate{
-    position:fixed; left:50%; bottom:24px; transform:translateX(-50%);
-    z-index:10; display:none; align-items:center; gap:10px;
-    padding:12px 18px; border-radius:999px;
-    background:rgba(11,10,14,.82); backdrop-filter:blur(8px);
-    border:1px solid rgba(232,165,76,.45);
-    color:#e7e3dd; font:500 13px/1 system-ui,-apple-system,sans-serif;
-    letter-spacing:.02em; white-space:nowrap;
-    cursor:pointer; -webkit-tap-highlight-color:transparent;
-    opacity:0; transition:opacity .5s ease, transform .15s ease;
-  }
-  .rotate.show{display:flex;opacity:1}
-  .rotate:active{transform:translateX(-50%) scale(.96)}
-  .rotate:focus-visible{outline:2px solid #e8a54c;outline-offset:3px}
-  .rotate svg{width:17px;height:17px;flex:none;stroke:#e8a54c;fill:none;stroke-width:1.6;
-    stroke-linecap:round;stroke-linejoin:round}
-  /* The icon tips over once on a loop, so the button shows the gesture. */
-  @keyframes tip{0%,58%{transform:rotate(0)}72%,92%{transform:rotate(90deg)}100%{transform:rotate(0)}}
-  .rotate svg{animation:tip 3.4s ease-in-out infinite;transform-origin:50% 50%}
-  @media (prefers-reduced-motion:reduce){ .rotate svg{animation:none} }
-  @media (pointer:fine){ .rotate{display:none!important} }
+/* hero stat band */
+.stat-band{position:relative;margin-top:70px;border-top:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-band .stat{padding:28px 24px 34px;border-right:1px solid rgba(255,255,255,.18)}
+.stat-band .stat:last-child{border-right:none}
+.stat .num{font-family:var(--disp);font-size:clamp(26px,3vw,42px);line-height:1}
+.stat .num em{font-style:normal}
+.stat:nth-child(odd) .num em{color:var(--green)}
+.stat:nth-child(even) .num em{color:var(--blue)}
+.stat .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A9A9A4;margin-top:8px}
 
-  .progress{
-    position:fixed; left:0; right:0; bottom:0; height:2px;
-    background:rgba(232,165,76,.14); z-index:8;
-  }
-  .progress u{display:block;height:100%;width:0;background:var(--ember)}
-  /* Where one clip hands off to the next. */
-  .progress i{position:absolute;top:-3px;width:1px;height:8px;background:rgba(231,227,221,.42)}
+/* ---------- sections ---------- */
+section.block{max-width:1360px;margin:0 auto;padding:96px 32px}
+.block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:52px;flex-wrap:wrap}
+.block-head h2{font-family:var(--disp);font-size:clamp(30px,4vw,54px);text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;margin-top:14px}
+.block-head .lead{max-width:420px;color:var(--grey);font-size:15px}
 
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* project cards */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proj-card{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;position:relative}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,11,12,.12)}
+.proj-media{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--ink)}
+.proj-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.proj-card:hover .proj-media img{transform:scale(1.05)}
+.proj-media.type-card{display:flex;align-items:flex-end;padding:22px;background:var(--ink)}
+.proj-media.type-card::before{content:attr(data-initial);position:absolute;top:-14px;right:6px;font-family:var(--disp);font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16)}
+.proj-media.type-card .tc-loc{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B9B9B4;position:relative}
+.proj-media.type-card.alt-g{background:linear-gradient(160deg,var(--ink) 55%,rgba(118,188,33,.32))}
+.proj-media.type-card.alt-b{background:linear-gradient(160deg,var(--ink) 55%,rgba(43,169,224,.32))}
+.proj-status{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;background:var(--ink);color:var(--white);display:flex;align-items:center;gap:7px}
+.proj-status i{width:7px;height:7px;border-radius:50%}
+.proj-status.on i{background:var(--green)}
+.proj-status.done i{background:var(--blue)}
+.proj-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.proj-body h3{font-family:var(--disp);font-size:19px;text-transform:uppercase;letter-spacing:.01em}
+.proj-body .loc{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.proj-body .spec{font-size:13.5px;color:var(--grey);margin-top:2px}
+.proj-body .go{margin-top:auto;padding-top:16px;font-weight:700;font-size:13px;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.proj-body .go::after{content:'→';transition:transform .2s}
+.proj-card:hover .go::after{transform:translateX(5px)}
+.proj-card:hover .go{color:var(--green)}
+.ext-badge{font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:.1em}
+
+/* dark band — chairman */
+.band-dark{background:var(--ink);color:var(--white)}
+.band-dark .eyebrow{color:#A9A9A4}
+.chair-grid{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:center}
+.chair-photo{position:relative}
+.chair-photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--line-dark)}
+.chair-photo::after{content:'';position:absolute;bottom:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--green);border:4px solid var(--ink)}
+.chair-quote{font-size:clamp(20px,2.4vw,30px);font-weight:300;line-height:1.5}
+.chair-quote strong{font-weight:600;color:var(--green)}
+.chair-quote .b{color:var(--blue);font-weight:600}
+.chair-meta{margin-top:28px}
+.chair-meta .nm{font-family:var(--disp);font-size:17px;text-transform:uppercase}
+.chair-meta .rl{font-family:var(--mono);font-size:12px;color:var(--grey);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+/* philosophy strip */
+.philo{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--white)}
+.philo>div{padding:38px 32px;border-right:1px solid var(--line)}
+.philo>div:last-child{border-right:none}
+.philo .p-num{font-family:var(--mono);font-size:12px;color:var(--grey);letter-spacing:.14em}
+.philo h4{font-family:var(--disp);font-size:22px;text-transform:uppercase;margin:14px 0 10px}
+.philo p{font-size:14px;color:var(--grey)}
+.philo>div:nth-child(1) h4{color:var(--ink)}
+.philo>div:nth-child(2) h4{color:var(--green)}
+.philo>div:nth-child(3) h4{color:var(--blue)}
+
+/* testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.testi{background:var(--white);border:1px solid var(--line);padding:34px;display:flex;flex-direction:column;gap:18px}
+.testi .q{font-size:16.5px;font-weight:300;line-height:1.65}
+.testi .who{margin-top:auto;display:flex;align-items:center;gap:12px}
+.testi .who .dots i{width:8px;height:8px}
+.testi .who .nm{font-weight:700;font-size:14px}
+.testi .who .pj{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+
+/* group band */
+.group-strip{display:flex;gap:14px;flex-wrap:wrap}
+.group-chip{border:1px solid var(--line);background:var(--white);padding:18px 26px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.group-chip i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.group-chip:nth-child(even) i{background:var(--blue)}
+
+/* CTA */
+.cta-band{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+.cta-band .block{position:relative}
+.cta-band h2{font-family:var(--disp);font-size:clamp(36px,5.4vw,76px);text-transform:uppercase;line-height:1;max-width:900px}
+.cta-band h2 span{color:var(--green)}
+.cta-dots{position:absolute;right:-60px;top:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(118,188,33,.25),transparent 60%),radial-gradient(circle at 70% 70%,rgba(43,169,224,.25),transparent 60%)}
+
+/* ---------- generic page hero ---------- */
+.page-hero{background:var(--ink);color:var(--white);padding:90px 0 70px}
+.page-hero .inner{max-width:1360px;margin:0 auto;padding:0 32px}
+.page-hero h1{font-family:var(--disp);font-size:clamp(38px,6vw,84px);text-transform:uppercase;line-height:1;margin-top:16px}
+.page-hero .sub{margin-top:18px;max-width:560px;color:#C9C9C4;font-weight:300}
+
+/* about */
+.about-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:64px}
+.about-cols .big{font-size:clamp(20px,2.2vw,28px);font-weight:300;line-height:1.55}
+.about-cols .big strong{font-weight:600}
+.cert-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);background:var(--white)}
+.cert-list>div{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline}
+.cert-list>div:last-child{border-bottom:none}
+.cert-list .c-code{font-family:var(--mono);font-size:13px;color:var(--green);white-space:nowrap}
+.cert-list>div:nth-child(even) .c-code{color:var(--blue)}
+.cert-list .c-name{font-size:14px;color:var(--grey)}
+.stat-grid-lt{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--white);margin-top:64px}
+.stat-grid-lt .stat{padding:34px 28px;border-right:1px solid var(--line)}
+.stat-grid-lt .stat:last-child{border-right:none}
+.stat-grid-lt .num{font-family:var(--disp);font-size:clamp(30px,3.4vw,48px)}
+.stat-grid-lt .stat:nth-child(odd) .num em{color:var(--green);font-style:normal}
+.stat-grid-lt .stat:nth-child(even) .num em{color:var(--blue);font-style:normal}
+.stat-grid-lt .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:8px}
+
+/* projects page filter */
+.filter-row{display:flex;gap:10px;margin-bottom:44px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--line);background:var(--white);padding:11px 22px;font-weight:600;font-size:13px;letter-spacing:.05em;transition:.2s}
+.filter-btn.active{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.filter-btn:hover:not(.active){border-color:var(--ink)}
+
+/* ---------- project detail ---------- */
+.pd-hero{background:var(--ink);color:var(--white);padding:80px 0 0}
+.pd-hero .inner{max-width:1360px;margin:0 auto;padding:0 32px}
+.pd-back{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);display:inline-flex;gap:8px;margin-bottom:28px;transition:color .2s}
+.pd-back:hover{color:var(--green)}
+.pd-hero h1{font-family:var(--disp);font-size:clamp(36px,5.6vw,78px);text-transform:uppercase;line-height:1;margin-top:12px}
+.pd-hero .pd-loc{font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-top:14px}
+.pd-specs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-dark);margin-top:56px}
+.pd-specs>div{padding:24px 20px 30px;border-right:1px solid var(--line-dark)}
+.pd-specs>div:last-child{border-right:none}
+.pd-specs .v{font-family:var(--disp);font-size:19px}
+.pd-specs .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:6px}
+.pd-hero-img{max-width:1360px;margin:0 auto;padding:0 32px}
+.pd-hero-img img{width:100%;max-height:640px;object-fit:cover;transform:translateY(60px);margin-top:-60px;border:1px solid var(--line)}
+.pd-body{padding-top:140px}
+.pd-two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.pd-two h3{font-family:var(--disp);font-size:24px;text-transform:uppercase;margin:14px 0 18px}
+.pd-two p{color:#3A3A38;font-weight:300;font-size:16.5px}
+.amen-list{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--white)}
+.amen-list span{padding:15px 20px;font-size:13.5px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.amen-list span i{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+.amen-list span:nth-child(even) i{background:var(--blue)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.gal-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);transition:transform .3s}
+.gal-grid img:hover{transform:scale(1.02)}
+.rera-line{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--grey);margin-top:44px;padding:16px 20px;border:1px dashed var(--line);background:var(--white)}
+
+/* careers */
+.career-card{border:1px solid var(--line);background:var(--white);padding:44px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.career-card h3{font-family:var(--disp);font-size:26px;text-transform:uppercase}
+.career-card p{color:var(--grey);margin-top:8px;max-width:520px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.c-item{padding:24px 0;border-bottom:1px solid var(--line)}
+.c-item .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.c-item .v{font-size:18px;font-weight:500;margin-top:6px}
+.c-item .v a:hover{color:var(--green)}
+form.enq{display:flex;flex-direction:column;gap:16px;background:var(--white);border:1px solid var(--line);padding:38px}
+form.enq label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+form.enq input,form.enq select,form.enq textarea{font-family:var(--body);font-size:15px;padding:13px 14px;border:1px solid var(--line);background:var(--paper);margin-top:6px;width:100%;transition:border-color .2s}
+form.enq input:focus,form.enq select:focus,form.enq textarea:focus{outline:none;border-color:var(--green)}
+.form-ok{display:none;background:var(--ink);color:var(--white);padding:20px;font-size:14px;align-items:center;gap:12px}
+.form-ok.show{display:flex}
+
+/* footer */
+footer{background:var(--ink);color:#C9C9C4;margin-top:0}
+.foot-inner{max-width:1360px;margin:0 auto;padding:72px 32px 36px}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;padding-bottom:52px;border-bottom:1px solid var(--line-dark)}
+.foot-brand .wordmark{font-family:var(--disp);font-size:30px;color:var(--white)}
+.foot-brand p{font-size:13.5px;margin-top:14px;max-width:280px;color:var(--grey)}
+.foot-col h5{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:18px}
+.foot-col a{display:block;padding:5px 0;font-size:14px;transition:color .2s}
+.foot-col a:hover{color:var(--green)}
+.foot-col .addr{font-size:13.5px;line-height:1.7;color:#A9A9A4}
+.foot-bottom{display:flex;justify-content:space-between;padding-top:28px;font-family:var(--mono);font-size:11.5px;color:var(--grey);letter-spacing:.06em;flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* responsive */
+@media(max-width:1024px){
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .pd-specs{grid-template-columns:repeat(3,1fr)}
+  .pd-specs>div{border-bottom:1px solid var(--line-dark)}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  nav.main{display:none}
+  .burger{display:flex}
+  .stat-band{grid-template-columns:1fr 1fr}
+  .stat-band .stat:nth-child(2n){border-right:none}
+  .stat-band .stat{border-bottom:1px solid rgba(255,255,255,.18)}
+  .chair-grid{grid-template-columns:1fr;gap:36px}
+  .chair-photo{max-width:220px}
+  .philo{grid-template-columns:1fr}
+  .philo>div{border-right:none;border-bottom:1px solid var(--line)}
+  .testi-grid{grid-template-columns:1fr}
+  .about-cols,.pd-two,.contact-grid{grid-template-columns:1fr;gap:44px}
+  .stat-grid-lt{grid-template-columns:1fr 1fr}
+  .stat-grid-lt .stat{border-bottom:1px solid var(--line)}
+  .proj-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  section.block{padding:64px 22px}
+  .nav-inner{padding:0 22px}
+  .hero-inner{padding:90px 22px 0}
+}
+@media(min-width:680px){.brand .tag{display:block}}
 </style>
-</head>
-<body>
 
-<div class="track">
-  <div class="stage">
-    <canvas id="hero"></canvas>
-    <div class="loading" id="loading">
-      <div class="loadbar"><u id="loadfill"></u></div>
+<!-- Everything above is the RWD site stylesheet, carried over unchanged.
+     Below is only what the scroll hero adds to it. -->
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<!-- The first plate decides how soon anything appears, so ask for it early
+     rather than waiting for the manifest fetch to discover it. -->
+<link rel="preload" as="fetch" href="assets/media/frames.json" crossorigin>
+<link rel="preload" as="image" href="assets/media/frames/f_000.webp">
+</head>
+<body class="booting">
+
+<!-- ---- Preloader ---------------------------------------------------------
+     Held until every frame is decoded and the webfonts have landed. The
+     scrub is 181 plates: released early, the tower jumps between whichever
+     ones happen to have arrived, which reads as a broken page rather than a
+     loading one. Better to wait once, on brand, and then be smooth.
+-------------------------------------------------------------------------- -->
+<div class="boot" id="boot" role="progressbar"
+     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+     aria-label="Loading RWD">
+  <div class="boot-inner">
+    <div class="boot-mark">
+      <span class="lock lock-lg">
+        <span class="lock-mark">RWD<i class="lock-dots" aria-hidden="true"></i></span>
+        <span class="lock-tag">Builds Lasting Relationships</span>
+      </span>
     </div>
+    <div class="boot-bar"><u id="bootfill"></u></div>
+    <p class="boot-pct"><span id="bootpct">0</span>%</p>
   </div>
 </div>
 
+<header>
+  <div class="nav-inner">
+    <a href="#home" class="brand" aria-label="RWD home">
+      <span class="lock">
+        <span class="lock-mark">RWD<i class="lock-dots" aria-hidden="true"></i></span>
+        <span class="lock-tag">Builds Lasting Relationships</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Primary">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <span class="has-sub" id="projects">
+        <button class="subtoggle" type="button" data-nav="projects"
+                aria-expanded="false" aria-controls="projectpanel">
+          Projects
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5"></path>
+          </svg>
+        </button>
+        <div class="sub" id="projectpanel">
+          <div class="col">
+            <p class="colhead">Ongoing Project</p>
+            <ul>
+            <li><a href="#project/waterfront">RWD Waterfront – Kolathur</a></li>
+            <li><a href="https://vistabliss.in/" target="_blank" rel="noopener">RWD Vista Bliss – Nemam</a></li>
+            <li><a href="https://rwdvistamarbella.in/" target="_blank" rel="noopener">RWD Vista Marbella – Oragadam</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <p class="colhead">Completed Projects</p>
+            <ul>
+            <li><a href="#project/corniche">RWD Corniche – Egmore</a></li>
+            <li><a href="#project/grandcorridor">RWD Grand Corridor – Vanagaram</a></li>
+            <li><a href="#project/sunshinecity">RWD Sunshine City – Thirumazhisai</a></li>
+            <li><a href="#project/serenity">RWD Serenity – Thaiyur, OMR</a></li>
+            <li><a href="#project/fabcity">RWD Fabcity – Gummidipoondi</a></li>
+            <li><a href="#project/lemongraz">RWD Lemongraz – Ambattur</a></li>
+            <li><a href="#project/atlantis">RWD Atlantis – Nungambakkam</a></li>
+            <li><a href="#project/ecopolis">RWD Ecopolis – Vedanthangal</a></li>
+            <li><a href="#project/elysium">RWD Elysium – Kelambakkam</a></li>
+            <li><a href="#project/fern">RWD Fern – Medavakkam</a></li>
+            <li><a href="#project/palm">RWD Palm – Medavakkam</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <p class="colhead">Coming Soon</p>
+            <ul>
+            <li><a href="#projects">RWD BircH – Seener Kuppam</a></li>
+            <li><a href="#projects">RWD QuadraH – Kilpauk</a></li>
+            <li><a href="#projects">RWD JupiterH – Dindigul</a></li>
+            <li><a href="#projects">IOS Ilse of Sky – Ayapakkam</a></li>
+            <li><a href="#projects">Sky Light – Thirumazhisai</a></li>
+            <li><a href="#projects">Sholavaram – Old GNT Road</a></li>
+            <li><a href="#projects">Melvisharam – NH</a></li>
+            <li><a href="#projects">Vatalagundu</a></li>
+            <li><a href="#projects">RWD Vista Marbella II – Oragadam</a></li>
+            <li><a href="#projects">Canopy – Kodaikanal</a></li>
+            <li><a href="#projects">Coconut County – Marakannam</a></li>
+            </ul>
+          </div>
+        </div>
+      </span>
+      <a href="#careers" data-nav="careers">Careers</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#enquiry" class="nav-cta">Enquire Now</a>
+    </nav>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#projects" data-nav="projects">Projects</a>
+    <a href="#careers" data-nav="careers">Careers</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+    <a href="#enquiry" data-nav="enquiry">Enquire Now</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="page" id="page-home">
+  <!-- ---- Scroll hero --------------------------------------------------
+       The site's home hero, with the background plate replaced by 181 frames
+       scrubbed on scroll. The canvas is fixed; the track below it is the
+       scroll distance that drives it; the curtain carries the hero's own
+       copy and rides up over the finished tower.
+  ------------------------------------------------------------------- -->
+  <div class="track">
+    <div class="stage">
+      <canvas id="hero"></canvas>
+    </div>
+  </div>
+
+  <section class="curtain">
+    <div class="curtain-inner">
+      <div class="eyebrow" data-reveal><span class="dots"><i></i><i></i></span> Chennai · Est. 2006 · RERA-Registered Developer</div>
+      <h1 data-reveal>Built on <span class="accent-g">Trust.</span><br>Designed for <span class="accent-b">Life.</span></h1>
+      <p class="hero-sub" data-reveal>Since 2006, RWD has been creating thoughtfully
+        planned homes and communities across Chennai &mdash; combining disciplined
+        execution, purposeful design and a relationship-first approach.</p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn-solid" href="#projects">Explore Projects</a>
+        <a class="btn btn-ghost" href="#enquiry">Book a Site Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Figures written out in full so the page reads correctly with no
+       JavaScript; reveal.js zeroes them and counts them back up. -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat-band" data-reveal>
+        <div class="stat"><div class="num"><span data-count="6500">6,500</span><em>+</em></div><div class="lbl">Happy Residents</div></div>
+        <div class="stat"><div class="num"><span data-count="13.5" data-decimals="1">13.5</span><em>M</em></div><div class="lbl">Sq. Ft. Completed</div></div>
+        <div class="stat"><div class="num"><span data-count="15">15</span><em>+</em></div><div class="lbl">Years of Trust</div></div>
+        <div class="stat"><div class="num"><span data-count="200">200</span><em>+</em></div><div class="lbl">Premium Projects</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 05.2 — the brief puts discovery immediately below the hero. Budget is
+       omitted: the brief makes it conditional on prices being maintained
+       dynamically, and no project here carries one. -->
+  <!-- Hidden for now. Remove the hidden attribute to bring it back; the
+       menus and the filter it drives are all still wired. -->
+  <section class="block find rv" hidden>
+    <div class="block-head">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Find your RWD address</div>
+        <h2>Find a home that fits where you are going.</h2>
+      </div>
+    </div>
+    <form class="find-row" onsubmit="return applyFind(this)">
+      <label><span>Property type</span>
+        <select name="kind"><option value="all">Any type</option></select></label>
+      <label><span>Location</span>
+        <select name="loc"><option value="all">Anywhere</option></select></label>
+      <label><span>Status</span>
+        <select name="status">
+          <option value="all">Any status</option>
+          <option value="ongoing">Ongoing</option>
+          <option value="completed">Completed</option>
+        </select></label>
+      <button class="btn btn-solid" type="submit">View Matching Projects</button>
+    </form>
+  </section>
+
+  <section class="block">
+    <div class="block-head rv">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Featured Projects</div>
+        <h2>Places we are shaping now.</h2>
+      </div>
+      <p class="lead">Explore RWD&rsquo;s current residential and plotted communities
+        across Chennai&rsquo;s established neighbourhoods and emerging growth
+        corridors.</p>
+    </div>
+    <div class="og-grid" id="home-ongoing"></div>
+  </section>
+
+  <div class="band-dark">
+    <section class="block">
+      <div class="chair-grid rv">
+        <div class="chair-photo">
+          <img src="assets/media/habib.jpg" alt="Mr. W. S. Habib, Chairman & Managing Director, RWD">
+        </div>
+        <div>
+          <div class="eyebrow"><span class="dots"><i></i><i></i></span> Chairman's Message</div>
+          <p class="chair-quote" style="margin-top:22px">"As a home builder, the most important thing we build at RWD is a lasting <strong>relationship</strong> with you. Every venture begins with a relationship — and every relationship begins with <span class="b">trust</span> that relies on clear communication."</p>
+          <div class="chair-meta">
+            <div class="nm">Mr. W. S. Habib</div>
+            <div class="rl">Chairman &amp; Managing Director, RWD</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block">
+    <div class="block-head rv">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Why RWD</div>
+        <h2>Good real estate is more than a building.</h2>
+      </div>
+      <p class="lead">It is the sum of the right location, a plan that works,
+        disciplined execution and a developer who stays accountable. That is the
+        standard we aim to bring to every RWD address.</p>
+    </div>
+    <ul class="why rv">
+      <li><span class="wy-n">01</span><h3>Location with logic</h3><p>We look beyond the pin code &mdash; studying connectivity, neighbourhood growth, infrastructure and long-term livability before we commit to a location.</p></li>
+      <li><span class="wy-n">02</span><h3>Thoughtful planning</h3><p>From master plans to individual homes, we focus on usable space, daylight, ventilation, movement and everyday practicality.</p></li>
+      <li><span class="wy-n">03</span><h3>Quality with process</h3><p>Quality is designed into the process &mdash; through defined specifications, checks, coordination and disciplined project execution.</p></li>
+      <li><span class="wy-n">04</span><h3>Transparency in relationships</h3><p>Clear communication and long-term relationships have been central to RWD since its beginning.</p></li>
+      <li><span class="wy-n">05</span><h3>Value beyond possession</h3><p>We aim to create developments that remain relevant, maintainable and valuable well beyond handover.</p></li>
+    </ul>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="block-head rv">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Delivered</div>
+        <h2>Completed Landmarks</h2>
+      </div>
+      <a class="btn btn-dark" href="#projects">View All Projects</a>
+    </div>
+    <div class="proj-grid" id="home-completed"></div>
+  </section>
+
+  <div class="band-dark">
+    <section class="block">
+      <div class="block-head rv">
+        <div>
+          <div class="eyebrow"><span class="dots"><i></i><i></i></span> Residents Speak</div>
+          <h2 style="color:var(--white)">Lasting Relationships</h2>
+        </div>
+      </div>
+      <div class="testi-grid" id="testi-grid"></div>
+    </section>
+  </div>
+
+  <section class="block beyond">
+    <div class="block-head rv">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Group of Companies</div>
+        <h2>Beyond RWD</h2>
+      </div>
+    </div>
+    <!-- Marks only. Each logo already carries its own company name and
+         strapline, so a caption underneath would set the same words twice. -->
+    <ul class="group-strip rv">
+      <li><img src="assets/media/group/nxg.png" alt="NXG Homes" loading="lazy"></li>
+      <li><img src="assets/media/group/ramky-enviro.png" alt="Ramky Enviro Engineers Limited" loading="lazy"></li>
+      <li><img src="assets/media/group/wavoo.png" alt="Wavoo" loading="lazy"></li>
+      <li><img src="assets/media/group/ramky-estates.png" alt="Ramky Estates &amp; Farms Limited" loading="lazy"></li>
+    </ul>
+  </section>
+
+
+  <div class="band-dark">
+    <section class="block legacy rv">
+      <p class="lg-eyebrow">A Chennai real-estate journey with roots going back to 1997.</p>
+      <h2>Experience that evolves. Values that stay.</h2>
+      <p class="lg-copy">RWD was established in 2006 after years of hands-on
+        real-estate development experience in Chennai. Across changing markets,
+        customer expectations and new ways of building, one belief has remained
+        constant: every venture begins with a relationship, and every
+        relationship must be built on trust. Today, RWD carries that legacy
+        forward with a sharper focus on design, technology, sustainability and
+        disciplined growth.</p>
+      <a class="btn btn-solid" href="#about">Discover Our Story</a>
+    </section>
+  </div>
+
+  <section class="block rv">
+    <div class="block-head">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Chennai footprint</div>
+        <h2>Covering the length and breadth of Chennai.</h2>
+      </div>
+      <p class="lead">From central Chennai to fast-growing western, northern and
+        southern corridors, RWD has built across neighbourhoods with different
+        needs, price points and lifestyles.</p>
+    </div>
+    <div class="loc-rail" id="loc-rail"></div>
+  </section>
+
+  <!-- 05.9 -->
+  <section class="block land rv">
+    <div>
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> Landowners &amp; partners</div>
+      <h2>Have land with development potential? Let&rsquo;s build value together.</h2>
+    </div>
+    <div>
+      <p>RWD works with landowners and partners to evaluate, plan, develop and
+        market residential opportunities through structured partnership models.
+        Bring us a location; we will bring development thinking, execution
+        capability and market experience.</p>
+      <a class="btn btn-solid" style="margin-top:26px" href="#contact">Partner with RWD</a>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="cta-dots"></div>
+    <section class="block">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> Get in touch</div>
+      <h2 style="margin-top:18px">Your next <span>address</span> could start here.</h2>
+      <div class="hero-actions" style="margin-top:32px">
+        <a class="btn btn-solid" href="#projects">Explore Projects</a>
+        <a class="btn btn-ghost" href="#contact">Talk to Our Team</a>
+        <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=919500018201"
+           target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="page-about">
+  <article class="ab">
+
+    <!-- Reversed opening, bottom-set, the same language the project sheet
+         uses — so arriving here from a project feels like the same site. -->
+    <section class="ab-hero">
+      <!-- RWD Lemongraz at Ambattur — delivered, and Times Business Awards
+           Most Sustainable Project of the Year 2021. Corniche is the home
+           page's hero, so About gets a different building. Dusk-toned, so it
+           sits on the ink ground without a scrim doing the work.
+
+           Cropped above the parked cars in the source render: their number
+           plates read EVERMOTION, the 3D asset library they came from. -->
+      <figure class="ab-shot">
+        <img src="assets/media/about-lemongraz.jpg"
+             alt="RWD Lemongraz at dusk, Ambattur, Chennai" loading="lazy">
+        <figcaption>RWD Lemongraz &middot; Ambattur</figcaption>
+      </figure>
+      <div class="ab-in">
+        <p class="ab-kicker"><i></i>Chennai &middot; Established 2006</p>
+        <h1>Relationships built into<br><em>every square foot.</em></h1>
+        <p class="ab-sub">A Chennai-based developer creating residential
+          communities, premium homes and plotted developments &mdash; with a
+          focus on thoughtful planning, disciplined delivery and long-term
+          customer value.</p>
+      </div>
+    </section>
+
+    <!-- The year sits in the margin, so the eye meets the date before the
+         paragraph that explains it. -->
+    <section class="ab-open">
+      <div class="ab-in ab-open-in">
+        <p class="ab-margin">1997</p>
+        <div class="ab-open-text">
+          <div class="pj-rule"><span>Our story</span><i></i></div>
+          <p class="ab-big">RWD&rsquo;s story is rooted in a simple belief:
+            real estate is ultimately a relationship business.</p>
+          <p>The journey began with hands-on development experience in Chennai
+            in 1997 and evolved into the formation of RWD in 2006. Over the
+            years, the brand has worked across multiple residential formats and
+            neighbourhoods &mdash; learning from every site, every market cycle
+            and every customer interaction.</p>
+          <p>That experience now informs RWD&rsquo;s next phase: a more focused,
+            technology-enabled and design-conscious platform, built for
+            responsible growth across Chennai and selected high-potential
+            markets. The ambition is not simply to build more. It is to build
+            with stronger fundamentals &mdash; clear product thinking, better
+            processes, accountable execution and relationships that endure.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The spine. -->
+    <section class="ab-time">
+      <div class="ab-in">
+        <div class="pj-rule"><span>The journey</span><i></i></div>
+        <ol class="ab-rail">
+        <li><p class="ab-year">1997</p><h3>Roots</h3><p class="ab-j-say">Real-estate roots established through Wavoo Realty &amp; Investments &mdash; hands-on market and execution experience in Chennai.</p></li>
+        <li><p class="ab-year">2006</p><h3>RWD founded</h3><p class="ab-j-say">RWD established, marking a new phase of scaled residential development.</p></li>
+        <li><p class="ab-year">2012</p><h3>Platform widens</h3><p class="ab-j-say">The development platform expands through NXG Homes, widening product and market experience.</p></li>
+        <li><p class="ab-year">2024</p><h3>Next phase</h3><p class="ab-j-say">Focused growth: brand consolidation, sharper project selection and technology-enabled processes.</p></li>
+        </ol>
+        <p class="ab-caveat">Entity descriptions and dates are pending legal
+          and corporate confirmation.</p>
+      </div>
+    </section>
+
+    <!-- Three panels, stepped down rather than sitting in a flat row. -->
+    <section class="ab-pvm">
+      <div class="ab-in ab-pvm-in">
+        <div><p class="ab-p-lbl">Our purpose</p><p>To create places that
+          improve everyday living and generate long-term value for customers,
+          partners and the communities around them.</p></div>
+        <div><p class="ab-p-lbl">Vision</p><p>To be a trusted, future-ready
+          real-estate developer known for thoughtful urban development,
+          disciplined execution and lasting stakeholder relationships.</p></div>
+        <div><p class="ab-p-lbl">Mission</p><p>To identify the right
+          opportunities, plan with purpose, execute with rigour, communicate
+          transparently and continuously improve through technology, measurable
+          goals and customer feedback.</p></div>
+      </div>
+    </section>
+
+    <section class="ab-vals">
+      <div class="ab-in">
+        <div class="pj-rule"><span>Values</span><i></i></div>
+        <ul class="ab-values">
+        <li><span class="ab-v-n">01</span>
+          <h3>Integrity</h3><p>Do what we say, document what we commit, and protect the long-term trust attached to the RWD name.</p></li>
+        <li><span class="ab-v-n">02</span>
+          <h3>Transparency</h3><p>Communicate clearly with customers, partners, employees and stakeholders.</p></li>
+        <li><span class="ab-v-n">03</span>
+          <h3>Quality</h3><p>Treat quality as a system and a process, not a finishing-stage activity.</p></li>
+        <li><span class="ab-v-n">04</span>
+          <h3>Innovation</h3><p>Adopt better ideas, tools and methods when they improve the product or the customer experience.</p></li>
+        <li><span class="ab-v-n">05</span>
+          <h3>Discipline</h3><p>Build strong fundamentals around planning, cost, time, safety, documentation and execution.</p></li>
+        <li><span class="ab-v-n">06</span>
+          <h3>Long-term value</h3><p>Make decisions with the life of the project &mdash; and the relationship &mdash; in mind.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Portrait bled to the edge; the quote gets the room instead of a card. -->
+    <section class="ab-chair">
+      <figure class="ab-face"><img src="assets/media/habib.jpg" alt="Mr. W. S. Habib"></figure>
+      <div class="ab-words">
+        <p class="ab-p-lbl">Founder &amp; Chairman</p>
+        <blockquote>As a home builder, the most important thing we build at RWD
+          is a lasting <em>relationship</em> with you. Every venture begins with
+          a relationship &mdash; and every relationship begins with
+          <b>trust</b> that relies on clear communication.</blockquote>
+        <p class="ab-bio">A first-generation entrepreneur whose real-estate
+          journey began in Chennai in 1997, combining property insight,
+          development experience and a relationship-led philosophy across
+          multiple ventures.</p>
+        <p class="ab-name">Mr. W. S. Habib<span>President, CREDAI Tamil Nadu</span></p>
+      </div>
+    </section>
+
+    <!-- Each step indents past the one above it: the sequence is the content. -->
+    <section class="ab-how">
+      <div class="ab-in">
+        <div class="pj-rule"><span>How a project gets built</span><i></i></div>
+        <ol class="ab-approach">
+        <li><span class="ab-a-n">01</span>
+          <div><h3>Research before acquisition</h3><p>Study market depth, access, competing supply, infrastructure, legal feasibility and product-market fit.</p></div></li>
+        <li><span class="ab-a-n">02</span>
+          <div><h3>Design with an operating mindset</h3><p>Plan homes and common areas for usability, maintenance and lifecycle value, not only launch-day appearance.</p></div></li>
+        <li><span class="ab-a-n">03</span>
+          <div><h3>Plan before execution</h3><p>Define design, approvals, cost, procurement, sequencing and milestones early.</p></div></li>
+        <li><span class="ab-a-n">04</span>
+          <div><h3>Measure what matters</h3><p>Track progress, quality, customer commitments and key project risks.</p></div></li>
+        <li><span class="ab-a-n">05</span>
+          <div><h3>Communicate</h3><p>Keep buyers and partners informed with timely, structured updates.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+  </article>
+</section>
+
+<section class="page" id="page-projects">
+  <div class="page-hero">
+    <div class="inner">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> Projects</div>
+      <h1>Find your next RWD address.</h1>
+      <p class="sub">Explore apartments, plotted communities and upcoming
+        developments across Chennai and its growth corridors. Filter by location,
+        property type and project status to find the right fit.</p>
+    </div>
+  </div>
+  <section class="block">
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ongoing">Ongoing</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+    <div class="proj-grid" id="all-projects"></div>
+  </section>
+</section>
+
+<!-- ================= PROJECT DETAIL ================= -->
+<section class="page" id="page-detail"></section>
+
+<!-- ================= CAREERS ================= -->
+<section class="page" id="page-careers">
+  <div class="page-hero">
+    <div class="inner">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> Careers</div>
+      <h1>Build places. Build capability. Build your future.</h1>
+      <p class="sub">RWD brings together people across development, design,
+        engineering, sales, finance, customer experience and operations. We value
+        ownership, discipline, curiosity and the willingness to improve how real
+        estate is planned and delivered. If you want to work close to the action
+        and see your contribution take shape on the ground, explore opportunities
+        with us.</p>
+      <ul class="cr-why">
+        <li>Real responsibility</li>
+        <li>Cross-functional exposure</li>
+        <li>Learning culture</li>
+        <li>Technology adoption</li>
+        <li>Growth with accountability</li>
+      </ul>
+    </div>
+  </div>
+  <section class="block">
+    <div class="block-head rv">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Recruiting Now</div>
+        <h2>Open Roles</h2>
+      </div>
+      <p class="lead">Four positions are open for immediate recruitment. Send your
+        resume to <a href="mailto:info@rwd.in">info@rwd.in</a> quoting the role.</p>
+    </div>
+
+    <ul class="roles rv">
+        <li class="role">
+          <p class="role-fn">Manager</p>
+          <h3>Business Development</h3>
+          <p class="role-req">10+ years in land acquisition and government coordination, preferably within real estate.</p>
+          <a class="role-apply" href="mailto:info@rwd.in?subject=Business%20Development%20%E2%80%94%20Manager">Apply by email</a>
+        </li>
+        <li class="role">
+          <p class="role-fn">Executive</p>
+          <h3>Liaising</h3>
+          <p class="role-req">10+ years of liaison work for a major homebuilder.</p>
+          <a class="role-apply" href="mailto:info@rwd.in?subject=Liaising%20%E2%80%94%20Executive">Apply by email</a>
+        </li>
+        <li class="role">
+          <p class="role-fn">Manager</p>
+          <h3>Legal</h3>
+          <p class="role-req">10+ years in the real estate sector.</p>
+          <a class="role-apply" href="mailto:info@rwd.in?subject=Legal%20%E2%80%94%20Manager">Apply by email</a>
+        </li>
+        <li class="role">
+          <p class="role-fn">Manager</p>
+          <h3>Accounts</h3>
+          <p class="role-req">10+ years in real estate.</p>
+          <a class="role-apply" href="mailto:info@rwd.in?subject=Accounts%20%E2%80%94%20Manager">Apply by email</a>
+        </li>
+    </ul>
+
+    <div class="career-card rv" style="margin-top:28px">
+      <div>
+        <div class="eyebrow" style="margin-bottom:12px"><span class="dots"><i></i><i></i></span> Open Applications</div>
+        <h3>Nothing matching above?</h3>
+        <p>We hire across project execution, sales &amp; CRM, design, and corporate
+          functions. Share your resume and the team will reach out when a role opens.</p>
+      </div>
+      <a class="btn btn-dark" href="mailto:info@rwd.in?subject=Career%20Application%20%E2%80%94%20RWD">Email Your Resume</a>
+    </div>
+  </section>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact">
+
+  <div class="ct-hero">
+    <div class="ct-in">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> Contact</div>
+      <h1>Let's talk about what you are looking for.</h1>
+      <p class="ct-lede">Whether you are looking for a home, a plot, project
+        support or a development partnership, choose the right route below and
+        our team will connect with you.</p>
+    </div>
+  </div>
+
+  <!-- Direct lines, reversed out — the same device the project sheet uses for
+       its key facts. Someone who already knows what they want should not have
+       to fill in a form to find a phone number. -->
+  <div class="ct-lines">
+    <a href="tel:+914440094009"><span>Sales</span><b>044 4009 4009</b></a>
+    <a href="tel:+914448510842"><span>Corporate office</span><b>044 4851 0842</b></a>
+    <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">
+      <span>WhatsApp</span><b>+91 95000 18201</b></a>
+    <a href="mailto:sales@rwd.in"><span>Email</span><b>sales@rwd.in</b></a>
+  </div>
+
+  <div class="ct-body">
+    <div class="rt">
+      <input class="rt-in" type="radio" name="ctroute" id="r1" checked>
+      <input class="rt-in" type="radio" name="ctroute" id="r2">
+      <input class="rt-in" type="radio" name="ctroute" id="r3">
+      <input class="rt-in" type="radio" name="ctroute" id="r4">
+      <input class="rt-in" type="radio" name="ctroute" id="r5">
+
+      <div class="rt-tabs">
+        <label for="r1">Sales enquiry</label>
+        <label for="r2">Book a site visit</label>
+        <label for="r3">Customer support</label>
+        <label for="r4">Land &amp; partnership</label>
+        <label for="r5">Careers</label>
+      </div>
+
+      <div class="rt-panels">
+
+        <form class="rt-p p1 f" onsubmit="return fakeSubmit(this)">
+          <p class="f-note">For availability, pricing and plans on a project you are considering.</p>
+          <label><span>Name</span><input type="text" required autocomplete="name"></label>
+          <label><span>Mobile</span><input type="tel" required autocomplete="tel" placeholder="+91"></label>
+          <label><span>Email</span><input type="email" autocomplete="email"></label>
+          <label><span>Project</span><select>
+            <option>RWD Waterfront — Kolathur</option>
+            <option>RWD Vista Bliss</option>
+            <option>RWD Vista Marbella</option>
+            <option>RWD Corniche — Egmore</option>
+            <option>RWD Grand Corridor — Vanagaram</option>
+            <option>RWD Sunshine City — Thirumazhisai</option>
+            <option>RWD Serenity — Thaiyur, OMR</option>
+            <option>RWD Fabcity — Gummidipoondi</option>
+            <option>RWD Lemongraz — Ambattur</option>
+            <option>RWD Atlantis — Nungambakkam</option>
+            <option>Another RWD project</option>
+          </select></label>
+          <label><span>Preferred callback time</span><select>
+            <option>Morning &middot; 9am &ndash; 12pm</option>
+            <option>Afternoon &middot; 12pm &ndash; 4pm</option>
+            <option>Evening &middot; 4pm &ndash; 7pm</option>
+          </select></label>
+          <label class="wide"><span>Message</span><textarea rows="3" placeholder="What are you looking for?"></textarea></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Send enquiry</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Thanks — the sales team will call you back.</div>
+        </form>
+
+        <form class="rt-p p2 f" onsubmit="return fakeSubmit(this)">
+          <p class="f-note">Visits run during office hours. We will confirm the slot by phone before you travel.</p>
+          <label><span>Name</span><input type="text" required autocomplete="name"></label>
+          <label><span>Mobile</span><input type="tel" required autocomplete="tel" placeholder="+91"></label>
+          <label><span>Project</span><select>
+            <option>RWD Waterfront — Kolathur</option>
+            <option>RWD Vista Bliss</option>
+            <option>RWD Vista Marbella</option>
+            <option>RWD Corniche — Egmore</option>
+            <option>RWD Grand Corridor — Vanagaram</option>
+            <option>RWD Sunshine City — Thirumazhisai</option>
+            <option>RWD Serenity — Thaiyur, OMR</option>
+            <option>RWD Fabcity — Gummidipoondi</option>
+            <option>RWD Lemongraz — Ambattur</option>
+            <option>RWD Atlantis — Nungambakkam</option>
+            <option>Another RWD project</option>
+          </select></label>
+          <label><span>Preferred date</span><input type="date"></label>
+          <label><span>Preferred time</span><select>
+            <option>Morning</option><option>Afternoon</option><option>Evening</option>
+          </select></label>
+          <label><span>Visitors</span><input type="number" min="1" max="12" value="2"></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Request a visit</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Thanks — we will confirm your slot shortly.</div>
+        </form>
+
+        <form class="rt-p p3 f" onsubmit="return fakeSubmit(this)">
+          <p class="f-note">Already bought with RWD? This reaches the customer care desk, not sales.</p>
+          <label><span>Customer name</span><input type="text" required autocomplete="name"></label>
+          <label><span>Mobile</span><input type="tel" required autocomplete="tel" placeholder="+91"></label>
+          <label><span>Project</span><select>
+            <option>RWD Waterfront — Kolathur</option>
+            <option>RWD Vista Bliss</option>
+            <option>RWD Vista Marbella</option>
+            <option>RWD Corniche — Egmore</option>
+            <option>RWD Grand Corridor — Vanagaram</option>
+            <option>RWD Sunshine City — Thirumazhisai</option>
+            <option>RWD Serenity — Thaiyur, OMR</option>
+            <option>RWD Fabcity — Gummidipoondi</option>
+            <option>RWD Lemongraz — Ambattur</option>
+            <option>RWD Atlantis — Nungambakkam</option>
+            <option>Another RWD project</option>
+          </select></label>
+          <label><span>Unit / plot no.</span><input type="text"></label>
+          <label class="wide"><span>Query category</span><select>
+            <option>Construction update</option>
+            <option>Documentation &amp; registration</option>
+            <option>Payments &amp; statements</option>
+            <option>Handover &amp; possession</option>
+            <option>Snag or service request</option>
+            <option>Something else</option>
+          </select></label>
+          <label class="wide"><span>Message</span><textarea rows="3"></textarea></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Raise a request</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Logged — customer care will be in touch.</div>
+        </form>
+
+        <form class="rt-p p4 f" onsubmit="return fakeSubmit(this)">
+          <p class="f-note">Have land with development potential? Tell us where it is and we will come back on the options.</p>
+          <label><span>Name</span><input type="text" required autocomplete="name"></label>
+          <label><span>Mobile</span><input type="tel" required autocomplete="tel" placeholder="+91"></label>
+          <label><span>Email</span><input type="email" autocomplete="email"></label>
+          <label><span>Land location</span><input type="text" placeholder="Locality, district"></label>
+          <label><span>Extent</span><input type="text" placeholder="Acres or sq. ft."></label>
+          <label><span>Ownership</span><select>
+            <option>Sole owner</option><option>Joint owners</option>
+            <option>Power of attorney</option><option>Other</option>
+          </select></label>
+          <label class="wide"><span>Message</span><textarea rows="3"></textarea></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Submit a land opportunity</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Received — the development team will review it.</div>
+        </form>
+
+        <div class="rt-p p5 rt-plain">
+          <p class="f-note">Careers are handled by HR, deliberately not through the sales form.</p>
+          <p class="rt-say">Four roles are open for immediate recruitment. Send your resume quoting the role.</p>
+          <div class="f-act">
+            <a class="btn btn-solid" href="#careers">See open roles</a>
+            <a class="btn btn-dark" href="mailto:info@rwd.in?subject=Career%20Application%20%E2%80%94%20RWD">Email info@rwd.in</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Card and map, side by side. -->
+  <section class="ct-office">
+    <div class="ct-office-in">
+      <div class="ct-card">
+        <h2>Corporate Office</h2>
+        <p class="ct-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5"/></svg><span><b>RWD Private Limited</b><br>
+          Level 5, &ldquo;Diamond Dune&rdquo; #323,<br>
+          Poonamallee High Road,<br>
+          Aminjikarai, Chennai &mdash; 600 029</span></p>
+        <p class="ct-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><span>
+          <a href="tel:+914448510842">044 4851 0842</a><br>
+          <a href="tel:+914440094009">044 4009 4009</a><br>
+          <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">+91 95000 18201</a>
+        </span></p>
+        <p class="ct-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1m1.5 2L12 12l7.5-5z"/></svg><span>
+          <a href="mailto:sales@rwd.in">sales@rwd.in</a><br>
+          <a href="mailto:info@rwd.in">info@rwd.in</a>
+        </span></p>
+        <a class="pj-dir" href="https://www.google.com/maps/search/?api=1&query=RWD+Diamond+Dune+323+Poonamallee+High+Road+Aminjikarai+Chennai"
+           target="_blank" rel="noopener">Get directions &#8599;</a>
+        <ul class="ct-social">
+          <li><a href="https://www.facebook.com/rwd.ind" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://twitter.com/rwdchennai" target="_blank" rel="noopener">Twitter</a></li>
+          <li><a href="https://www.youtube.com/channel/UCWIf-0nKxnmUGEe2VqGqjzA" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+
+      <div class="ct-map">
+        <iframe src="https://maps.google.com/maps?q=RWD+Diamond+Dune+323+Poonamallee+High+Road+Aminjikarai+Chennai&z=16&output=embed" title="Map showing the RWD corporate office"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="page" id="page-enquiry">
+
+  <div class="eq-hero">
+    <div class="eq-in">
+      <p class="eq-kicker"><i></i>Site visits</p>
+      <h1>Book a site visit.</h1>
+      <p class="eq-sub">Pick the project and a time that suits you. The sales
+        team will call to confirm the slot before you travel.</p>
+    </div>
+  </div>
+
+  <div class="eq-body eq-in">
+
+    <form class="eq-form" onsubmit="return fakeSubmit(this)">
+      <div class="pj-rule"><span>Your details</span><i></i></div>
+      <div class="eq-grid">
+        <label><span>Name</span><input type="text" name="nm" required autocomplete="name"></label>
+        <label><span>Mobile</span><input type="tel" name="mob" required autocomplete="tel" placeholder="+91"></label>
+      </div>
+
+      <div class="pj-rule" style="margin-top:38px"><span>The visit</span><i></i></div>
+      <div class="eq-grid">
+        <label class="wide"><span>Project</span>
+          <select name="project" id="eq-project"></select></label>
+        <label><span>Preferred date</span><input type="date" name="date"></label>
+        <label><span>Preferred time</span><select name="time">
+          <option>Morning</option><option>Afternoon</option><option>Evening</option>
+        </select></label>
+        <label><span>Visitors</span><input type="number" name="people" min="1" max="12" value="2"></label>
+      </div>
+
+      <div class="eq-act">
+        <button class="btn btn-solid" type="submit">Request site visit</button>
+        <a class="eq-alt" href="tel:+914440094009">or call 044 4009 4009</a>
+      </div>
+      <div class="form-ok"><span class="dots"><i></i><i></i></span>
+        Request received — the team will call to confirm your visit.</div>
+    </form>
+
+    <!-- Fills from the project data as the select changes, so the page always
+         shows what is actually being booked. -->
+    <aside class="eq-side" id="eq-side"></aside>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="lock lock-lg">
+        <span class="lock-mark">RWD<i class="lock-dots" aria-hidden="true"></i></span>
+        <span class="lock-tag">Builds Lasting Relationships</span>
+      </span>
+        <p>Ramky Wavoo Developers Pvt. Ltd. Building lasting relationships across Chennai since 2006.</p>
+        <div class="foot-social">
+          <a href="https://www.facebook.com/rwd.ind" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://twitter.com/rwdchennai" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://www.youtube.com/channel/UCWIf-0nKxnmUGEe2VqGqjzA" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#projects">Projects</a>
+        <a href="#careers">Careers</a>
+        <a href="#enquiry">Enquiry</a>
+      </div>
+      <div class="foot-col">
+        <h5>Reach Us</h5>
+        <a href="tel:+914440094009">+91 44 4009 4009</a>
+        <a href="tel:+914448510842">+91 44 4851 0842</a>
+        <a href="mailto:sales@rwd.in">sales@rwd.in</a>
+        <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="foot-col">
+        <h5>Corporate Office</h5>
+        <div class="addr">Level 5, "Diamond Dune" #323,<br>Poonamallee High Road,<br>Aminjikarai, Chennai — 600 029</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 RWD. All rights reserved.</span>
+      <span>Terms · Privacy · Disclaimer</span>
+    </div>
+  </div>
+</footer>
+<!-- The brief lists this as non-negotiable: most sales traffic arrives on a
+     phone from WhatsApp, campaigns and search, and the next action has to be
+     one thumb away on every page. Numbers are rwd.in's own. -->
+<nav class="actionbar" aria-label="Quick contact">
+  <a href="tel:+914440094009">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+    Call
+  </a>
+  <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4m-3.3 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4z"/></svg>
+    WhatsApp
+  </a>
+  <a href="#enquiry" class="ab-cta">Enquire</a>
+</nav>
+
 <button class="rotate" id="rotate" type="button">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.2"></rect><line x1="10.6" y1="19" x2="13.4" y2="19"></line></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="7" y="2" width="10" height="20" rx="2.2"></rect>
+    <line x1="10.6" y1="19" x2="13.4" y2="19"></line>
+  </svg>
   <span id="rotatetext">View in landscape</span>
 </button>
 
 <div class="progress"><u id="progfill"></u></div>
 
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/reveal.js"></script>
+
 <script>
-const cv    = document.getElementById('hero');
-const cx    = cv.getContext('2d', {alpha:false});
-const track = document.querySelector('.track');
-const stage = document.querySelector('.stage');
-const elLoad = document.getElementById('loading');
-const elFill = document.getElementById('loadfill');
-const elProg = document.getElementById('progfill');
-
-let manifest = [], W = 0, H = 0, imgs = [], ready = false, raf = 0;
-let lastDrawn = -1;
-
-function fit(){
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width  = Math.max(1, Math.round(stage.clientWidth  * dpr));
-  cv.height = Math.max(1, Math.round(stage.clientHeight * dpr));
-  lastDrawn = -1;
-  draw();
-}
-
-function draw(){
-  if (!ready) return;
-  const max = track.offsetHeight - window.innerHeight;
-  const p = max > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / max)) : 0;
-  const i = Math.min(imgs.length-1, Math.round(p * (imgs.length-1)));
-  elProg.style.width = (p * 100) + '%';
-  if (i === lastDrawn) return;
-  const im = imgs[i];
-  if (!im) return;
-  lastDrawn = i;
-
-  const cw = cv.width, ch = cv.height;
-
-  /* Take a window out of the plate that matches the viewport's own shape,
-     rather than fitting the whole plate into it. One 16:9 frame set then
-     serves every format — desktop, tablet and 9:16 phone — with no second
-     export and no extra payload.
-
-     TOWER_X is where the tower actually sits, not the frame centre. On a
-     phone the window keeps full height and only ~31% of the width, so the
-     anchor is what decides whether the building is in shot at all.
-
-     Cutting width is the safe direction: the project's own rule is to
-     outpaint sideways and never crop vertically, because losing height
-     costs either the roof crown or the base. */
-  const TOWER_X = 0.49;
-
-  /* How far to pull back on a narrow screen.
-     1.00 = fills the screen edge to edge, but a 9:16 screen can then only
-            show ~28% of a 16:9 frame's width — very tight on the tower.
-     1.55 = shows ~40% of the width, letterboxed top and bottom (current).
-     2.00 = wider still, bigger bars.
-     A 9:16 screen is 3.9x narrower in aspect than the plate, so more width
-     always costs bars — there is no setting that gives both. */
-  const PHONE_ZOOM_OUT = 1.55;
-
-  const ia = im.width / im.height;
-  const a  = cw / ch;
-
-  if (a > ia) {
-    /* Wider than the plate — the usual desktop case. Full width, trim a
-       few percent of height. Fills edge to edge. */
-    const sw = im.width, sh = sw / a;
-    cx.drawImage(im, 0, (im.height - sh) * 0.5, sw, sh, 0, 0, cw, ch);
-    return;
+/* ---------------- project data ---------------- */
+const RWD_IMG = 'https://www.rwd.in/wp-content/uploads';
+const PROJECTS = [
+  {
+    id:'waterfront', kind:'Apartments', name:'RWD Waterfront', loc:'Kolathur', status:'ongoing',
+    img: RWD_IMG+'/2023/05/E1.jpg',
+    spec:'2, 3 & 4 BHK · 229 Apartments',
+    tagline:'Premium Lake View Apartments',
+    specs:[['229','Apartments'],['B+S+13','Floors'],['2.36','Acres'],['1046–2185','Sq. Ft.'],['2·3·4','BHK']],
+    about:'RWD Waterfront sits beside a natural water body in Kolathur, one of Chennai\'s most preferred residential hubs — a pleasing view every day and cool winds round the clock. Every apartment is planned for abundant breeze and daylight, vasthu-compliant, with generous common areas.',
+    amenities:['Swimming Pool','Café','Nets Cricket','Jogging Track','Gymnasium','Indoor Games Room','Multipurpose Hall','AV Room','Yoga / Meditation Room','Landscaped Garden','CCTV & Biometric Access','Wi-Fi Zones & Solar Panels'],
+    rera:'TN RERA No: TN/29/BUILDING/0203/2023',
+    gallery:[RWD_IMG+'/2023/05/E1.jpg',RWD_IMG+'/2023/05/E2.jpg',RWD_IMG+'/2023/05/E3.jpg',RWD_IMG+'/2023/05/E4.jpg',RWD_IMG+'/2023/05/A1.jpg',RWD_IMG+'/2023/05/A2.jpg'],
+    plans:[RWD_IMG+'/2023/05/F1.jpg',RWD_IMG+'/2023/05/F2.jpg',RWD_IMG+'/2023/05/AF1.jpg',RWD_IMG+'/2023/05/A2F1.jpg',RWD_IMG+'/2023/05/BF1.jpg',RWD_IMG+'/2023/05/CF1.jpg'],
+    videos:['9yLOt7QLNys','yGRKVVnEFiI'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15541.09423730813!2d80.2046961!3d13.1451368!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526530c0e6cd99%3A0xf2b71cb91401b065!2sRWD%20Waterfront!5e0!3m2!1sen!2sin!4v1686560263953!5m2!1sen!2sin',
+    geo:'13.1451368,80.2046961'
+  },
+  {
+    /* No render exists: vistabliss.in is a parked domain and the Wayback
+       capture holds the page but none of its images. Facts below are from
+       that capture. */
+    id:'vistabliss', kind:'Plots', name:'RWD Vista Bliss', loc:'Nemam', status:'ongoing',
+    external:'https://vistabliss.in/',
+    spec:'Plots · 241 Plots',
+    tagline:'The best investment on earth is earth',
+    specs:[['241','Plots'],['600–2400','Sq. Ft.'],['CMDA','& RERA']],
+    about:'A CMDA and RERA approved plotted development at Nemam, inside the industrial belt west of Chennai and within CMDA limits — city access and the major work hubs, in a green setting.'
+  },
+  {
+    id:'vistamarbella', kind:'Plots', name:'RWD Vista Marbella', loc:'Oragadam', status:'ongoing',
+    external:'https://rwdvistamarbella.in/',
+    img:'https://rwdvistamarbella.in/Images/Granduer%20Plots%20in%20Oragadam.jpg',
+    spec:'Villa Plots · 346 Plots',
+    tagline:'Grandeur plots in Oragadam',
+    specs:[['346','Villa Plots'],['15','Acres'],['600–2400','Sq. Ft.']],
+    about:'A RERA and DTCP approved villa-plot community across fifteen acres at Oragadam, on the industrial corridor west of Chennai. Plots run from 600 to 2400 sq. ft.'
+  },
+  {
+    id:'corniche', kind:'Apartments', name:'RWD Corniche', loc:'Egmore', status:'completed',
+    img: RWD_IMG+'/2018/02/RWD-Day-Hi-res.jpg',
+    spec:'3 BHK · 127 Luxury Apartments',
+    tagline:'A 24-Karat Life for Priceless People',
+    specs:[['127','Apartments'],['S+14','Floors'],['1.43','Acres'],['1340–1591','Sq. Ft.'],['3','BHK']],
+    about:'Welcome to a world of spellbinding luxury in Egmore, at the heart of Chennai. Every Corniche home is crafted like a treasure — abundant natural light, intelligent planning, and only the finest fixtures and finishes. Set in a neighbourhood steeped in history, it is an address that exalts your status.',
+    amenities:['Roof-top Futsal Arena','Sea-view Gym — 12th Floor','Vibrant Party Area','E-Library / Reading Room','Yoga / Prayer Hall','Multipurpose Hall','Indoor Games','Home Theatre','Aerobics Room','500W DG Backup per Home','Rainwater Harvesting','Water Treatment Plant'],
+    rera:'TN RERA No: TN/02/BUILDING/032/2018 · Completion Certificate: EC/North-I/16/2022',
+    gallery:[RWD_IMG+'/2018/02/new-ss.jpg',RWD_IMG+'/2018/02/corniche-1.jpg',RWD_IMG+'/2018/02/RWD-Day-Hi-res.jpg',RWD_IMG+'/2018/02/RWD-Dusk-Hi-res-Copy.jpg',RWD_IMG+'/2018/02/Terrace-Dusk-a-Copy.jpg',RWD_IMG+'/2018/02/Entrance-Lobby.jpg'],
+    plans:[RWD_IMG+'/2018/02/corniche-site-plan.jpg',RWD_IMG+'/2018/02/Typical-floor-plan.jpg',RWD_IMG+'/2018/02/corniche-plan3.jpg',RWD_IMG+'/2018/02/corniche-plan4.jpg',RWD_IMG+'/2018/02/corniche-plan1.jpg',RWD_IMG+'/2018/02/corniche-plan2.jpg'],
+    videos:['a6F0g80jJII'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d31091.211321728177!2d80.261278!3d13.073727!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb4feb476dbfe478d!2sRWD+Corniche!5e0!3m2!1sen!2sin!4v1519140351423',
+    geo:'13.073727,80.261278'
+  },
+  {
+    id:'grandcorridor', kind:'Apartments', name:'RWD Grand Corridor', loc:'Vanagaram', status:'completed',
+    typeCard:'alt-g',
+    spec:'2 & 3 BHK · 356 Apartments',
+    tagline:'West Chennai\'s answer to the Western world',
+    specs:[['356','Apartments'],['B+S+14','Floors'],['3','Towers'],['3.82','Acres'],['1051–1554','Sq. Ft.'],['2·3','BHK']],
+    about:'Three towers on Poonamallee High Road at Vanagaram, planned around gracious, spacious residences – the closest an apartment comes to feeling like a villa. Intuitive layouts and generous common areas across 3.82 acres.',
+    amenities:['Squash Court','Snooker','Half Basketball Court','Swimming Pool','Skating Rink','Jogging Track','Gymnasium','Indoor Games Room','Multipurpose Hall','Mini Theatre','Yoga / Meditation Room','Landscaped Garden','CCTV & Biometric Access','Wi-Fi Zones & Solar Panels'],
+    gallery:[RWD_IMG+'/2019/02/new.jpg',RWD_IMG+'/2019/02/Apartments-in-Vanagaram-Grand-Corridor.jpg',RWD_IMG+'/2019/02/Grand-Corrdior-RERA.jpg',RWD_IMG+'/2019/02/2.jpg',RWD_IMG+'/2019/02/Apartments-in-Vanagaram-1.jpg',RWD_IMG+'/2019/02/Apartments-in-Vanagaram-2.jpg'],
+    plans:[RWD_IMG+'/2019/02/RWD-GRAND-Site-Plan.jpg',RWD_IMG+'/2019/02/RWD-GRAND-CORRIDOR-BLOCK-A.jpg',RWD_IMG+'/2019/02/RWD-GRAND-CORRIDOR-3B2T-1343Sqft.jpg',RWD_IMG+'/2019/02/RWD-GRAND-CORRIDOR-3B3T-1491Sqft.jpg',RWD_IMG+'/2019/02/RWD-GRAND-CORRIDOR-BLOCK-B.jpg',RWD_IMG+'/2019/02/RWD-GRAND-CORRIDOR-3B2T-1359Sqft.jpg'],
+    videos:['EKuLpEml1wg'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15546.414349357548!2d80.143515!3d13.060886!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xbabc62206702fb2c!2sRWD+GrandCorridor!5e0!3m2!1sen!2sin!4v1549959951521',
+    geo:'13.060886,80.143515'
+  },
+  { id:'sunshinecity', kind:'Apartments', name:'RWD Sunshine City', loc:'Thirumazhisai', status:'completed', typeCard:'alt-b', spec:'Residential Township',
+    gallery:[RWD_IMG+'/2021/05/Sunshine-city-Map-scaled.jpg',RWD_IMG+'/2021/05/SSCL.jpg',RWD_IMG+'/2021/05/9.png',RWD_IMG+'/2021/05/5-1-scaled.jpg',RWD_IMG+'/2021/05/1-1-scaled.jpg',RWD_IMG+'/2021/05/2-1-scaled.jpg'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15547.09950106697!2d80.0542295!3d13.0499969!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x6c28bb0f2a93c6b6!2sRWD%20SPOTLIGHT!5e0!3m2!1sen!2sin!4v1621661299692!5m2!1sen!2sin',
+    geo:'13.0499969,80.0542295'
+  },
+  {
+    id:'serenity', kind:'Plots', name:'RWD Serenity', loc:'Thaiyur, OMR', status:'completed',
+    typeCard:'alt-g',
+    spec:'Villa Plots · 500 Plots',
+    tagline:'Nature on one hand, urbanisation on the other',
+    specs:[['500','Plots'],['25','Acres'],['800–2500','Sq. Ft.'],['3 km','To Kelambakkam']],
+    about:'A gated villa-plot community beside Thaiyur Lake, about three kilometres from Kelambakkam. Elevated land, virgin soil and pristine groundwater, within reach of the OMR institutions – an up-market address at a plot buyer\'s entry point.',
+    amenities:['Gated Community','24/7 Security','Street Lighting','Blacktop Roads','Electricity Supply','Clean Water Supply','Elevated Land','Ready-to-Build Plots'],
+    rera:'TN RERA No: TN/01/Layout/1093/2022',
+    gallery:[RWD_IMG+'/2023/02/Heading-1.png'],
+    plans:[RWD_IMG+'/2023/02/WhatsApp-Image-2023-05-19-at-10.19.53-PM.jpeg'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15563.740648734134!2d80.1928772!3d12.7827206!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5251bc19458627%3A0x9e66ed306708aa60!2sRWD%20Serenity!5e0!3m2!1sen!2sin!4v1687000129800!5m2!1sen!2sin',
+    geo:'12.7827206,80.1928772'
+  },
+  {
+    id:'fabcity', kind:'Plots', name:'RWD Fabcity', loc:'Gummidipoondi', status:'completed',
+    typeCard:'alt-b',
+    spec:'Plots · 194 Plots',
+    tagline:'For a fabulous living',
+    specs:[['194','Plots'],['9.5','Acres'],['559–2013','Sq. Ft.'],['40 ft','Main Road']],
+    about:'A gated plotted community in North Chennai\'s industrial belt, with Mahindra World City and Sri City within the catchment. Road and rail connectivity, and schools and hospitals already established nearby.',
+    amenities:['Potable Ground Water','Street Lighting','40 ft Main Road with Avenue Trees','Landscaped Gardens','Open Space Reserve','Park & Play Area','Elevated Land','Ready-to-Build Plots'],
+    rera:'TN RERA No: TN/02/Layout/8435/2022',
+    gallery:[RWD_IMG+'/2023/01/Plots-in-Gummidipoondi.jpeg',RWD_IMG+'/2023/01/1.jpeg',RWD_IMG+'/2023/01/2.jpg',RWD_IMG+'/2023/01/4.jpg',RWD_IMG+'/2023/01/5.jpg'],
+    plans:[RWD_IMG+'/2023/01/Fab-1-scaled.jpg'],
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3880.662473643666!2d80.1201983744061!3d13.433207286926264!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d816ba88d3891%3A0xc8f948db5915c368!2sRWD%20Fab%20City!5e0!3m2!1sen!2sin!4v1686566479847!5m2!1sen!2sin',
+    geo:'13.433207286926264,80.1201983744061'
+  },
+  {
+    id:'lemongraz', kind:'Apartments', name:'RWD Lemongraz', loc:'Ambattur', status:'completed',
+    img: RWD_IMG+'/2018/02/blog-lemongraz.jpg',
+    spec:'2 & 3 BHK · 129 Homes',
+    tagline:'Refreshing in design. Enchanting in style.',
+    specs:[['129','Homes'],['S+12','Floors'],['1.31','Acres'],['1047–1498','Sq. Ft.'],['2·3','BHK']],
+    about:'A hundred and twenty-nine homes at Kallikuppam, Ambattur, close to Anna Nagar. Lake-view decks, water recycling and EV charging points – built for how the neighbourhood is going, not only how it is.',
+    amenities:['Swimming Pool','Gymnasium','Indoor Games','Convenience Store','Children\'s Play Area','Open Air Party Area','Landscaping','CCTV Security','Power Backup','Smart Security with App','Solar Power Lighting','Water Recycling & Reuse','EV Charging Points','Lake View Decks'],
+    rera:'TN RERA No: TN/02/BUILDING/036/2017 · Completion Certificate: EC/North-II/68/2020',
+    gallery:[RWD_IMG+'/2018/02/featured-img-1.jpg',RWD_IMG+'/2018/02/lemoncraz.jpg',RWD_IMG+'/2018/02/1.jpg',RWD_IMG+'/2018/02/2.jpg',RWD_IMG+'/2018/02/3.jpg',RWD_IMG+'/2018/02/4.jpg'],
+    plans:[RWD_IMG+'/2018/02/Site-Plan.jpg',RWD_IMG+'/2018/02/Stilt-floor-plan.jpg',RWD_IMG+'/2018/02/First-floor-plan.jpg',RWD_IMG+'/2018/02/Typical-floor-plan-1.jpg',RWD_IMG+'/2018/02/Apt-No-201-1001.jpg',RWD_IMG+'/2018/02/Apt-No-202-1002.jpg'],
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3885.4705201106744!2d80.16895541445417!3d13.132693790750329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526361adc13eb9%3A0xd5bbea916a7e967b!2sRWD%20Lemongraz!5e0!3m2!1sen!2sin!4v1569653038865!5m2!1sen!2sin',
+    geo:'13.132693790750329,80.16895541445417'
+  },
+  {
+    id:'atlantis', kind:'Apartments', name:'RWD Atlantis', loc:'Nungambakkam', status:'completed',
+    typeCard:'alt-g',
+    spec:'2, 3 & 4 BHK · 42 Apartments',
+    tagline:'Modern design, luxury and eco-friendly values',
+    specs:[['42','Apartments'],['B+S+12','Floors'],['721–2052','Sq. Ft.'],['2·3·4','BHK']],
+    about:'A mixed-use landmark on Nelson Manickam Road: three parking floors, four office floors and forty-two apartments above. Employment hubs, schools, and the city\'s shopping and entertainment are all within easy reach.',
+    amenities:['Dedicated Office Floors','Three Parking Levels','Power Backup','CCTV Security','Landscaped Deck','Lift Lobbies'],
+    gallery:[RWD_IMG+'/2017/12/atlantis-home-1.jpg',RWD_IMG+'/2017/02/atlantis.jpg',RWD_IMG+'/2018/02/atlantis.jpg',RWD_IMG+'/2017/02/SPM_1970.jpg',RWD_IMG+'/2017/02/SPM_1937.jpg',RWD_IMG+'/2017/02/SPM_1939.jpg'],
+    videos:['dydXaWGsFrc'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7773.008376074663!2d80.22290398833007!3d13.067200914612986!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xcbe7bbd03e720df9!2sRWD+Atlantis!5e0!3m2!1sen!2sin!4v1519217402553',
+    geo:'13.067200914612986,80.22290398833007'
+  },
+  {
+    id:'ecopolis', kind:'Plots', name:'RWD Ecopolis', loc:'Vedanthangal', status:'completed',
+    typeCard:'alt-b',
+    spec:'Farm Plots · 150 Acres',
+    tagline:'An eco-village beside the bird sanctuary',
+    specs:[['150','Acres'],['11,000+','Sq. Ft. Plots'],['Balinese','Farmhouses']],
+    about:'One hundred and fifty acres of eco-village at Vedanthangal, laid out as quarter-acre farm plots with Balinese-style farmhouses. Fruit-bearing saplings on drip irrigation, built with environment-friendly construction, and pollution-free surroundings.',
+    amenities:['Balinese Resort Arena','Swimming Pool','Multi-cuisine Restaurant','Gymnasium','Horticulture-managed Fruit Gardens','Drip Irrigation'],
+    gallery:[RWD_IMG+'/2017/02/ecopolis.jpg',RWD_IMG+'/2018/02/ecopolis.jpg'],
+    videos:['tebEWmXVU60']
+  },
+  {
+    id:'elysium', kind:'Apartments', name:'RWD Elysium', loc:'Kelambakkam', status:'completed',
+    typeCard:'alt-g',
+    spec:'Residential Apartments',
+    tagline:'Centred around your needs and comfort',
+    about:'Set where the OMR and ECR corridors meet at Kelambakkam, within reach of Infosys, Wipro, TCS, Cognizant and Polaris, and the institutions along the IT corridor.',
+    gallery:[RWD_IMG+'/2017/02/elysium.jpg',RWD_IMG+'/2018/02/elysium.jpg'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9254.080950249214!2d80.22024356747929!3d12.78748461876818!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xbeebfbd72e116319!2sRWD+Elysium%2C+Kelambakkam%2C+Tamil+Nadu+603103!5e0!3m2!1sen!2sin!4v1519216300729',
+    geo:'12.78748461876818,80.22024356747929'
+  },
+  {
+    id:'fern', kind:'Apartments', name:'RWD Fern', loc:'Medavakkam', status:'completed',
+    typeCard:'alt-b',
+    spec:'1, 2 & 3 BHK · 511–1110 Sq. Ft.',
+    tagline:'Budget luxury within the Palm township',
+    specs:[['S+4','Floors'],['511–1110','Sq. Ft.'],['1·2·3','BHK']],
+    about:'Compact homes inside the RWD Palm township at Medavakkam, from 511 to 1110 sq. ft. Residents get the full run of Palm\'s shared amenities.',
+    gallery:[RWD_IMG+'/2018/11/fern.jpg',RWD_IMG+'/2018/11/Fern.jpg',RWD_IMG+'/2018/11/palm.jpg'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15555.755517356809!2d80.1878673!3d12.9116499!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x88f15faa69fecc30!2sRWD+Palm!5e0!3m2!1sen!2sin!4v1519215741886',
+    geo:'12.9116499,80.1878673'
+  },
+  {
+    id:'palm', kind:'Villas', name:'RWD Palm', loc:'Medavakkam', status:'completed',
+    typeCard:'alt-g',
+    spec:'2 & 3 BHK Villas',
+    tagline:'A gated villa township at Medavakkam',
+    about:'The township that RWD Fern sits within: two and three bedroom villas in a gated community at Medavakkam.',
+    gallery:[RWD_IMG+'/2017/02/palm.jpg',RWD_IMG+'/2017/02/palm-copy.jpg'],
+    map:'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15555.755517356809!2d80.1878673!3d12.9116499!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x88f15faa69fecc30!2sRWD+Palm!5e0!3m2!1sen!2sin!4v1519215741886',
+    geo:'12.9116499,80.1878673'
   }
+];
 
-  /* Narrower than the plate — phone or a tall window. Take a window that is
-     full height and PHONE_ZOOM_OUT wider than the one that would fill the
-     screen, anchored on the tower rather than the frame centre. */
-  let sh = im.height;
-  let sw = Math.min(im.width, sh * a * PHONE_ZOOM_OUT);
-  let sx = Math.max(0, Math.min(im.width - sw, im.width * TOWER_X - sw/2));
+const TESTIMONIALS = [
+  { q:'Inside the city, a peaceful place like individual homes in a gated community — wide roads, greenery, and all the amenities are good. Kids and elders will love this place.', nm:'K. Sahithyaa', pj:'RWD Palm' },
+  { q:'Secure, extremely green and serene — surrounded by trees.', nm:'Renjith Suryanarayanan', pj:'RWD Palm' },
+  { q:'Situated in a prime locality with easy access to shops, hospitals and the railway station. One of the noted landmarks on Nelson Manickam Road.', nm:'Deepa Venkat', pj:'RWD Atlantis' },
+  { q:'With its location in the heart of the city we made our choice at once. A pleasant buying experience with the RWD team — friendly, helpful and well informed.', nm:'Krishnan Venugopalan', pj:'RWD Corniche' }
+];
 
-  /* Fit that window into the screen. Wider than the screen shape, so it is
-     limited by width and leaves space above and below. */
-  const scale = Math.min(cw / sw, ch / sh);
-  const dw = Math.round(sw * scale), dh = Math.round(sh * scale);
-  const dx = Math.round((cw - dw) / 2), dy = Math.round((ch - dh) / 2);
-
-  if (dh < ch - 1) {
-    /* Ambient bed so the bars carry the shot instead of reading as dead
-       black. Overscanned so the blur never samples past its own edge. */
-    const bs = Math.max(cw / sw, ch / sh) * 1.2;
-    const bw = sw * bs, bh = sh * bs;
-    cx.filter = 'blur(44px) brightness(0.40) saturate(1.15)';
-    cx.drawImage(im, sx, 0, sw, sh, (cw - bw)/2, (ch - bh)/2, bw, bh);
-    cx.filter = 'none';
-  }
-  cx.drawImage(im, sx, 0, sw, sh, dx, dy, dw, dh);
+/* ---------------- card rendering ---------------- */
+function cardHTML(p){
+  const status = p.status==='ongoing'
+    ? '<span class="proj-status on"><i></i>Ongoing</span>'
+    : '<span class="proj-status done"><i></i>Completed</span>';
+  const media = p.img
+    ? `<div class="proj-media"><img src="${p.img}" alt="${p.name}" loading="lazy">${status}</div>`
+    : `<div class="proj-media type-card ${p.typeCard||''}" data-initial="${p.name.replace('RWD ','').charAt(0)}">${status}<span class="tc-loc">${p.loc}</span></div>`;
+  const go = p.external
+    ? `<span class="go">Visit Project Site <span class="ext-badge">↗ external</span></span>`
+    : `<span class="go">View Project</span>`;
+  const href = p.external ? p.external : `#project/${p.id}`;
+  const target = p.external ? ' target="_blank" rel="noopener"' : '';
+  return `<a class="proj-card rv" href="${href}"${target}>
+    ${media}
+    <div class="proj-body">
+      <h3>${p.name}</h3>
+      <div class="loc">${p.loc}</div>
+      <div class="spec">${p.spec||''}</div>
+      ${go}
+    </div>
+  </a>`;
 }
 
-function onScroll(){
-  if (raf) return;
-  raf = requestAnimationFrame(function(){ raf = 0; draw(); });
+/* The lead is whichever ongoing project actually has a render. Everything
+   else stacks beside it, so adding a fourth never breaks the composition. */
+function ongoingHTML(){
+  const list = PROJECTS.filter(p=>p.status==='ongoing');
+  if(!list.length) return '';
+  const lead = list.find(p=>p.img) || list[0];
+  const rest = list.filter(p=>p!==lead);
+
+  /* All of them, not the first three. The card is as tall as the pair beside
+     it whatever it holds, so under-filling it just leaves a hole. */
+  const facts = (lead.specs||[]).map(sp=>
+    `<li><b>${sp[0]}</b><span>${sp[1]}</span></li>`).join('');
+
+  const leadHTML = `
+    <a class="og-lead rv" href="${lead.external || '#project/'+lead.id}"
+       ${lead.external ? 'target="_blank" rel="noopener"' : ''}>
+      ${lead.img ? `<div class="og-shot">
+        <img src="${lead.img}" alt="${lead.name}" loading="lazy">
+        <span class="og-tag"><i></i>Now selling</span>
+      </div>` : ''}
+      <div class="og-info">
+        <p class="og-loc">${lead.loc}</p>
+        <h3>${lead.name}</h3>
+        ${lead.tagline ? `<p class="og-say">${lead.tagline}</p>` : ''}
+        ${lead.about ? `<p class="og-about">${lead.about}</p>` : ''}
+        ${facts ? `<ul class="og-facts">${facts}</ul>` : ''}
+        ${lead.rera ? `<p class="og-rera">${lead.rera}</p>` : ''}
+        <span class="og-go">View project<i>→</i></span>
+      </div>
+    </a>`;
+
+  const sideHTML = rest.map(p=>`
+    <a class="og-side rv${p.img ? ' has-shot' : ''}" href="${p.external || '#project/'+p.id}"
+       ${p.external ? 'target="_blank" rel="noopener"' : ''}>
+      ${p.img ? `<img class="og-side-shot" src="${p.img}" alt="${p.name}" loading="lazy">
+                 <span class="og-side-scrim"></span>` : ''}
+      <p class="og-kind">${p.external ? 'Its own site' : 'Now selling'}</p>
+      <h3>${p.name}</h3>
+      <p class="og-loc">${p.loc}</p>
+      <p class="og-spec">${p.spec||''}</p>
+      <span class="og-go">${p.external ? 'Visit project site' : 'View project'}<i>${p.external ? '↗' : '→'}</i></span>
+    </a>`).join('');
+
+  return leadHTML + `<div class="og-stack">${sideHTML}</div>`;
 }
 
-fetch('frames.json')
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    manifest = data.frames; W = data.width; H = data.height;
-    (data.marks || []).forEach(function(m){
-      const t = document.createElement('i');
-      t.style.left = (m / (data.frames.length - 1) * 100) + '%';
-      document.querySelector('.progress').appendChild(t);
-    });
-    let done = 0;
-    return Promise.all(manifest.map(function(m, idx){
-      return new Promise(function(res){
-        const im = new Image();
-        im.onload = function(){
-          imgs[idx] = im;
-          done++;
-          elFill.style.width = Math.round(done / manifest.length * 100) + '%';
-          res();
-        };
-        im.onerror = function(){ done++; res(); };
-        im.src = 'frames/' + m.file;
-      });
-    }));
-  })
-  .then(function(){
-    imgs = imgs.filter(Boolean);
-    ready = true;
-    fit();
-    elLoad.style.opacity = '0';
-    setTimeout(function(){ elLoad.hidden = true; rotateHint(); }, 460);
+/* Built from the project data, so a new project puts its own neighbourhood
+   on the map without anyone maintaining a second list. */
+function renderLocations(){
+  const rail = document.getElementById('loc-rail');
+  if(!rail) return;
+  const seen = [];
+  PROJECTS.forEach(p=>{ if(!seen.includes(p.loc)) seen.push(p.loc); });
+  rail.innerHTML = seen.map(l=>{
+    const n = PROJECTS.filter(p=>p.loc===l).length;
+    return `<button type="button" class="loc-chip" data-loc="${l}">
+      <span>${l}</span><b>${n}</b></button>`;
+  }).join('');
+  rail.querySelectorAll('.loc-chip').forEach(b=>b.addEventListener('click',()=>{
+    FIND = { kind:'all', loc:b.dataset.loc, status:'all' };
+    location.hash = '#projects';
+  }));
+}
+
+/* The finder's two data-driven menus. */
+function fillFinder(){
+  const f = document.querySelector('.find-row');
+  if(!f) return;
+  const put = (sel, vals) => vals.forEach(v=>{
+    const o = document.createElement('option'); o.value = o.textContent = v;
+    sel.appendChild(o);
   });
-
-/* Landscape button. Touch devices in portrait only. On Android it actually
-   performs the rotation — fullscreen, then lock the orientation. iOS Safari
-   allows neither on a normal element, so there the button tells the viewer
-   what to do instead of pretending to work. Nothing is ever blocked:
-   portrait renders fine on its own. */
-const elRot  = document.getElementById('rotate');
-const elRotT = document.getElementById('rotatetext');
-let rotDone = false;
-
-function rotateHint(){
-  if (rotDone || !window.matchMedia('(pointer:coarse)').matches) return;
-  const portrait = window.innerHeight > window.innerWidth;
-  elRot.classList.toggle('show', portrait);
-  if (!portrait) retireHint();
-}
-function retireHint(){
-  if (rotDone) return;
-  rotDone = true;
-  elRot.classList.remove('show');
+  const kinds = [], locs = [];
+  PROJECTS.forEach(p=>{
+    if(p.kind && !kinds.includes(p.kind)) kinds.push(p.kind);
+    if(!locs.includes(p.loc)) locs.push(p.loc);
+  });
+  put(f.kind, kinds.sort());
+  put(f.loc, locs.sort());
 }
 
-let usedButton = false;
+function renderHome(){
+  document.getElementById('home-ongoing').innerHTML = ongoingHTML();
+  renderLocations();
+  fillFinder();
+  document.getElementById('home-completed').innerHTML =
+    PROJECTS.filter(p=>['corniche','atlantis','palm'].includes(p.id)).map(cardHTML).join('');
+  document.getElementById('testi-grid').innerHTML = TESTIMONIALS.map(t=>`
+    <div class="testi rv" style="background:var(--ink-soft);border-color:var(--line-dark);color:var(--white)">
+      <p class="q">"${t.q}"</p>
+      <div class="who"><span class="dots"><i></i><i></i></span><div><div class="nm">${t.nm}</div><div class="pj">${t.pj}</div></div></div>
+    </div>`).join('');
+}
 
-elRot.addEventListener('click', function(){
-  usedButton = true;
-  const el = document.documentElement;
-  const req = el.requestFullscreen || el.webkitRequestFullscreen;
-  Promise.resolve()
-    .then(function(){ return req ? req.call(el) : Promise.reject(); })
-    .then(function(){
-      if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape');
-      return Promise.reject();
-    })
-    .then(function(){ elRot.classList.remove('show'); })
-    .catch(function(){
-      elRotT.textContent = 'Turn your phone sideways';
-      setTimeout(retireHint, 4000);
-    });
-});
+/* Set by the homepage finder, read once by the projects page. */
+let FIND = null;
 
-/* The orientation lock only lives as long as fullscreen does — leaving
-   fullscreen by any route releases it and the phone snaps back to portrait.
-   So watch for that and put the button back rather than leaving the viewer
-   stuck in the narrow crop with no way to return. */
-function onFsChange(){
-  const inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-  if (!inFs && usedButton) {
-    rotDone = false;
-    elRotT.textContent = 'View in landscape';
+function applyFind(form){
+  FIND = {
+    kind:   form.kind.value,
+    loc:    form.loc.value,
+    status: form.status.value,
+  };
+  location.hash = '#projects';
+  return false;
+}
+
+function renderProjects(filter='all'){
+  let list = filter==='all' ? PROJECTS : PROJECTS.filter(p=>p.status===filter);
+  if(FIND){
+    list = PROJECTS.filter(p =>
+      (FIND.kind  ==='all' || p.kind   === FIND.kind) &&
+      (FIND.loc   ==='all' || p.loc    === FIND.loc) &&
+      (FIND.status==='all' || p.status === FIND.status));
+    FIND = null;   // one use, so the tabs work normally afterwards
   }
-  setTimeout(function(){ fit(); rotateHint(); }, 120);
+  document.getElementById('all-projects').innerHTML = list.map(cardHTML).join('');
+  observeReveals();
 }
-document.addEventListener('fullscreenchange', onFsChange);
-document.addEventListener('webkitfullscreenchange', onFsChange);
 
-window.addEventListener('orientationchange', function(){
-  setTimeout(function(){ fit(); rotateHint(); }, 260);
+document.querySelectorAll('.filter-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderProjects(b.dataset.filter);
+  });
 });
-window.addEventListener('scroll', function(){
-  /* Only retire the unsolicited hint. If they chose landscape and got
-     dropped out of it, the button stays available however far they are. */
-  if (!usedButton && window.scrollY > window.innerHeight * 1.5) retireHint();
-}, {passive:true});
 
-window.addEventListener('scroll', onScroll, {passive:true});
-window.addEventListener('resize', function(){ fit(); rotateHint(); });
+/* ---------------- project detail ---------------- */
+function renderDetail(id){
+  const p = PROJECTS.find(x=>x.id===id);
+  const el = document.getElementById('page-detail');
+  if(!p){ location.hash='#projects'; return; }
+
+  const statusLbl = p.status==='ongoing' ? 'Now Selling' : 'Delivered';
+  const shortName = p.name.replace('RWD ','');
+  const vids = p.videos || [];
+
+  /* Two films get rwd.in's own names for them; one is just a walkthrough,
+     because which of the two it is cannot be known from the markup. */
+  const filmLabel = i => vids.length > 1
+    ? (i === 0 ? 'Virtual Tour' : 'Model Apartment')
+    : 'Walkthrough';
+
+  const facts = (p.specs||[]).map(sp =>
+    `<div class="pj-fact"><b>${sp[0]}</b><span>${sp[1]}</span></div>`).join('');
+
+  const body = (label, inner) =>
+    `<div class="pj-rule"><span>${label}</span><i></i></div>${inner}`;
+
+  /* One declaration per section. The nav and the sheet are both generated
+     from it, so they cannot drift apart. */
+  const SECTIONS = [
+    { id:'overview', label:'Overview', on:true, html:
+      `<p class="pj-lede">${p.about || 'A completed RWD development in '+p.loc+
+        '. Contact the sales team for resale availability and community details.'}</p>` },
+
+    { id:'location', label:'Location', on:!!p.map, html:
+      `<p class="pj-note">${p.name} is in ${p.loc}. Drag the map to look around
+         the neighbourhood.</p>
+       <div class="pj-map"><iframe src="${p.map}"
+         title="Map showing ${p.name}, ${p.loc}" loading="lazy" allowfullscreen
+         referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+       ${p.geo ? `<a class="pj-dir" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=${p.geo}">Open in Google Maps ↗</a>` : ''}` },
+
+    { id:'gallery', label:'Gallery', on:!!(p.gallery||[]).length, html:
+      `<div class="pj-shots">${(p.gallery||[]).map((g,i)=>
+        `<figure class="pj-shot${i===0?' lead':''}">
+           <img src="${g}" alt="${p.name} — view ${i+1}" loading="lazy"></figure>`).join('')}</div>` },
+
+    ...vids.map((v,i)=>({ id:'film'+i, label:filmLabel(i), on:true, html:
+      `<div class="pj-film"><iframe src="https://www.youtube-nocookie.com/embed/${v}"
+         title="${p.name} ${filmLabel(i)}" loading="lazy" allowfullscreen
+         allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+         referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` })),
+
+    { id:'amenities', label:'Features &amp; Amenities', on:!!(p.amenities||[]).length, html:
+      `<ul class="pj-amen">${(p.amenities||[]).map(x=>`<li>${x}</li>`).join('')}</ul>` },
+
+    { id:'plans', label:'Floor Plans', on:!!(p.plans||[]).length, html:
+      `<p class="pj-note">Drag to see the rest. Each opens full size in a new tab;
+         areas are indicative and subject to the approved drawings.</p>
+       <div class="pj-plans">${(p.plans||[]).map((g,i)=>
+        `<a class="pj-plan" href="${g}" target="_blank" rel="noopener">
+           <img src="${g}" alt="${p.name} floor plan ${i+1}" loading="lazy">
+           <span>Plan ${String(i+1).padStart(2,'0')}</span></a>`).join('')}</div>` },
+
+    { id:'enquire', label:'Enquire', on:true, html:
+      `<h2>Come and see ${shortName}.</h2>
+       <p>Book a site visit, or talk to the sales desk about availability,
+         payment plans and possession.</p>
+       <div class="pj-close-act">
+         <a class="btn btn-solid" href="#enquiry">Book a Site Visit</a>
+         <a class="btn btn-dark" target="_blank" rel="noopener"
+            href="https://api.whatsapp.com/send?phone=919500018201">WhatsApp</a>
+       </div>` },
+  ].filter(x=>x.on);
+
+  const nav = SECTIONS.map(x=>
+    `<li><button type="button" data-go="${x.id}">${x.label}</button></li>`).join('');
+
+  const sheet = SECTIONS.map(x=>
+    `<section class="pj-sec${x.id==='enquire'?' pj-close':''}" id="s-${x.id}">
+       ${body(x.label, x.html)}</section>`).join('');
+
+  const hero = `<header class="pj-hero${p.img?' has-shot':''}">
+      ${p.img ? `<img class="pj-plate" src="${p.img}" alt="${p.name}">
+                 <div class="pj-scrim"></div>` : ''}
+      <div class="pj-hero-in">
+        <a class="pj-back" href="#projects">← All projects</a>
+        <p class="pj-status"><i></i>${statusLbl} · ${p.loc}</p>
+        <h1><em>RWD</em>${shortName}</h1>
+        ${p.tagline ? `<p class="pj-tag">${p.tagline}</p>` : ''}
+      </div>
+    </header>`;
+
+  el.innerHTML = `
+  <article class="pj">
+    ${hero}
+    ${facts ? `<div class="pj-facts">${facts}</div>` : ''}
+    <div class="pj-body">
+      <aside class="pj-rail">
+        <dl>
+          <dt>Location</dt><dd>${p.loc}</dd>
+          <dt>Status</dt><dd>${statusLbl}</dd>
+          ${p.spec ? `<dt>Product</dt><dd>${p.spec}</dd>` : ''}
+        </dl>
+        <nav class="pj-nav" aria-label="On this page"><ul>${nav}</ul></nav>
+        <div class="pj-act">
+          <a class="pj-call" href="tel:+914440094009">Call sales · 044 4009 4009</a>
+        </div>
+        ${p.rera ? `<p class="pj-rera">${p.rera}</p>` : ''}
+      </aside>
+      <div class="pj-main">${sheet}</div>
+    </div>
+  </article>`;
+
+  wireSheet(el);
+  observeReveals();
+}
+
+/* The nav uses buttons, not anchors: an href="#gallery" would be a hash change,
+   and the router reads every hash change as a page request. */
+function wireSheet(el){
+  const btns = el.querySelectorAll('.pj-nav button');
+  const head = document.querySelector('header');
+
+  btns.forEach(b => b.addEventListener('click', () => {
+    const sec = el.querySelector('#s-' + b.dataset.go);
+    if(!sec) return;
+    const y = sec.getBoundingClientRect().top + window.scrollY
+            - (head ? head.offsetHeight : 0) - 28;
+    window.scrollTo({ top:y, behavior:'smooth' });
+  }));
+
+  if(!('IntersectionObserver' in window)) return;
+  /* A band across the upper third: whichever section is crossing it owns the
+     highlight, so it changes as a section reaches reading position rather than
+     as it first peeks in from the bottom. */
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if(!e.isIntersecting) return;
+      const id = e.target.id.replace('s-','');
+      btns.forEach(b => b.classList.toggle('on', b.dataset.go === id));
+    });
+  }, { rootMargin:'-18% 0px -68% 0px' });
+  el.querySelectorAll('.pj-sec[id]').forEach(s => spy.observe(s));
+}
+
+/* ---------------- routing ---------------- */
+const PAGES = ['home','about','projects','careers','contact','enquiry'];
+function route(){
+  const h = (location.hash||'#home').slice(1);
+  document.querySelector('.mobile-menu').classList.remove('open');
+  let page = 'home', detailId = null;
+  if(h.startsWith('project/')){ page='detail'; detailId=h.split('/')[1]; }
+  else if(PAGES.includes(h)){ page=h; }
+  document.querySelectorAll('.page').forEach(s=>s.classList.remove('current'));
+  document.getElementById('page-'+page).classList.add('current');
+  if(page==='detail') renderDetail(detailId);
+  if(page==='enquiry') renderEnquiry();
+  const navKey = page==='detail' ? 'projects' : (page==='enquiry' ? 'contact' : page);
+  document.querySelectorAll('[data-nav]').forEach(a=>{
+    a.classList.toggle('active', a.dataset.nav===navKey);
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+  observeReveals();
+}
+window.addEventListener('hashchange',route);
+
+/* ---------------- reveal on scroll ---------------- */
+let io;
+function observeReveals(){
+  if(!('IntersectionObserver' in window)){ document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')); return; }
+  if(!io){
+    io = new IntersectionObserver(es=>{
+      es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12});
+  }
+  document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));
+}
+
+/* ---------------- site visit ---------------- */
+function renderEnquiry(){
+  const sel = document.getElementById('eq-project');
+  const side = document.getElementById('eq-side');
+  if(!sel || !side) return;
+
+  if(!sel.options.length){
+    sel.innerHTML =
+      PROJECTS.filter(p=>p.status==='ongoing').map(p=>
+        `<option value="${p.id}">${p.name} — ${p.loc}</option>`).join('') +
+      `<optgroup label="Completed — resale enquiries">` +
+      PROJECTS.filter(p=>p.status==='completed').map(p=>
+        `<option value="${p.id}">${p.name} — ${p.loc}</option>`).join('') +
+      `</optgroup><option value="">Not sure yet — advise me</option>`;
+    sel.addEventListener('change', paint);
+  }
+  paint();
+
+  function paint(){
+    const p = PROJECTS.find(x=>x.id===sel.value);
+    if(!p){
+      side.innerHTML = `
+        <div class="eq-card eq-card-plain">
+          <div class="pj-rule"><span>Talk it through</span><i></i></div>
+          <p class="eq-say">Tell the team what you are looking for — budget,
+            configuration, the part of the city — and they will shortlist
+            projects worth seeing.</p>
+          ${lines()}
+        </div>`;
+      return;
+    }
+    const facts = (p.specs||[]).slice(0,4).map(sp=>
+      `<div><b>${sp[0]}</b><span>${sp[1]}</span></div>`).join('');
+    side.innerHTML = `
+      <div class="eq-card">
+        ${p.img ? `<img class="eq-shot" src="${p.img}" alt="${p.name}" loading="lazy">` : ''}
+        <div class="eq-card-in">
+          <p class="eq-loc">${p.loc}</p>
+          <h2>${p.name}</h2>
+          ${p.tagline ? `<p class="eq-tag">${p.tagline}</p>` : ''}
+          ${facts ? `<div class="eq-facts">${facts}</div>` : ''}
+          ${p.rera ? `<p class="eq-rera">${p.rera}</p>` : ''}
+          <a class="eq-more" href="#project/${p.id}">See the full project →</a>
+        </div>
+        ${lines()}
+      </div>`;
+  }
+
+  function lines(){
+    return `<div class="eq-lines">
+      <a href="tel:+914440094009"><span>Sales</span><b>044 4009 4009</b></a>
+      <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">
+        <span>WhatsApp</span><b>+91 95000 18201</b></a>
+    </div>`;
+  }
+}
+
+/* ---------------- mock form ---------------- */
+function fakeSubmit(f){
+  f.querySelector('.form-ok').classList.add('show');
+  f.querySelectorAll('input,textarea').forEach(i=>i.value='');
+  return false;
+}
+
+/* ---------------- init ---------------- */
+renderHome();
+renderProjects('all');
+route();
 </script>
 </body>
 </html>
+

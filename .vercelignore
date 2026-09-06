@@ -1,0 +1,21 @@
+# Working files must never reach the CDN. The client brief in particular: it
+# carries management's internal notes, the unreconciled figures and the
+# "confirm before go-live" flags.
+#
+# Patterns are root-anchored with a leading slash so they cannot reach into
+# assets/ — relying on a re-include after a broad *.png would be one typo away
+# from dropping site imagery.
+/RWD_New_Website_Content_Designer_Brief.docx
+/*.docx
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/artifact
+/_backup/
+/_source/
+
+# Local-only helpers.
+/serve.cmd
+/serve.sh
+/DEPLOY.md
