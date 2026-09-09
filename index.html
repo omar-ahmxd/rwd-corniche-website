@@ -306,12 +306,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- Last, and scoped entirely to #page-home: the home page redesign wins over
      both the inline sheet and hero.css without raising specificity anywhere. -->
 <link rel="stylesheet" href="assets/css/home.css">
+<!-- The header, the Projects panel, the drawer and the phone action bar. Last,
+     and scoped to body>header and those two bars, so it reaches no content. -->
+<link rel="stylesheet" href="assets/css/chrome.css">
 
 <!-- The hero is one plate now, so it is the whole critical path. Asking for
      it in the head means the fetch is already in flight while the stylesheet
      and the scripts are still parsing. -->
-<link rel="preload" as="image" href="assets/media/hero/hero-lg.jpg"
-      imagesrcset="assets/media/hero/hero-sm.jpg 1800w, assets/media/hero/hero-lg.jpg 3600w"
+<link rel="preload" as="image" href="assets/media/hero/hero-lg-r2.jpg"
+      imagesrcset="assets/media/hero/hero-sm-r2.jpg 1800w, assets/media/hero/hero-lg-r2.jpg 3600w"
       imagesizes="(max-width:820px) 1800px, 3600px">
 </head>
 <body class="booting">
@@ -430,9 +433,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
   <div class="frame" id="frame">
     <img class="plate" id="plate" alt="RWD Corniche, Egmore, Chennai"
-         src="assets/media/hero/hero-lg.jpg"
-         srcset="assets/media/hero/hero-sm.jpg 1800w,
-                 assets/media/hero/hero-lg.jpg 3600w"
+         src="assets/media/hero/hero-lg-r2.jpg"
+         srcset="assets/media/hero/hero-sm-r2.jpg 1800w,
+                 assets/media/hero/hero-lg-r2.jpg 3600w"
          sizes="(max-width:820px) 1800px, 3600px">
   </div>
 

@@ -47,6 +47,12 @@
   --bone-2:#EAE5D9;
   --ink-1:#100F0E;
   --ink-2:#1A1815;
+  /* Bark. The dark cards are objects sitting on the page rather than ground
+     the page is printed on, so they take a material of their own — and the
+     material is the building's: Corniche is clad in timber, and the plate
+     the whole hero descends is mostly warm brown. Against bone and gold a
+     near-black card reads as a hole; this reads as a thing. */
+  --bark:#2B211A;
   --gold:#B08D57;
   --gold-lt:#CBAE80;
   --rule:rgba(16,15,14,.14);
@@ -268,8 +274,11 @@
   font:300 15px/1.72 var(--lux-sans); color:var(--mute);
 }
 
+/* The pill sits on the render, so it takes the card's material rather than
+   a neutral black — otherwise the two halves of the section are lit by
+   different lamps. */
 #page-home .og-tag{
-  background:rgba(16,15,14,.78);
+  background:rgba(43,33,26,.80);
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   font:300 10px/1 var(--lux-sans); letter-spacing:.24em;
 }
@@ -284,7 +293,7 @@
 }
 
 #page-home .og-side{
-  background:var(--ink-2); border:none; border-top:1px solid var(--gold);
+  background:var(--bark); border:none; border-top:1px solid var(--gold);
   padding:clamp(26px,2.6vw,36px);
 }
 /* A card over a photograph keeps its content at the foot, where the scrim is
@@ -297,11 +306,9 @@
 #page-home .og-side.has-shot .og-kind{ display:none }
 #page-home .og-side:nth-child(2){ border-top-color:var(--gold) }
 /* The green and blue washes go with the rest of the colour. */
-#page-home .og-side::after{
-  background:radial-gradient(circle, rgba(176,141,87,.16), transparent 68%);
-}
+#page-home .og-side::after,
 #page-home .og-side:nth-child(2)::after{
-  background:radial-gradient(circle, rgba(176,141,87,.16), transparent 68%);
+  background:radial-gradient(circle, rgba(203,174,128,.13), transparent 68%);
 }
 #page-home .og-side.has-mark::after{ display:none }
 
@@ -511,10 +518,10 @@
 #page-home .proj-media.type-card::before{ -webkit-text-stroke-color:rgba(176,141,87,.30) }
 #page-home .proj-media.type-card.alt-g,
 #page-home .proj-media.type-card.alt-b{
-  background:linear-gradient(160deg, var(--ink-1) 52%, rgba(176,141,87,.26));
+  background:linear-gradient(160deg, var(--bark) 46%, rgba(176,141,87,.30));
 }
 #page-home .proj-status{
-  background:rgba(16,15,14,.78);
+  background:rgba(43,33,26,.80);
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   font:300 10px/1 var(--lux-sans); letter-spacing:.24em;
 }

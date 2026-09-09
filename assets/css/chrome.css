@@ -1,0 +1,267 @@
+@charset "UTF-8";
+
+/* RWD — the chrome
+   ==========================================================================
+   The header, the Projects panel, the mobile drawer and the phone action bar,
+   brought onto the same terms as the descent and the home page.
+
+   The bar had three problems, all of them visible on any screenshot:
+
+     The wrong white.  --paper is #F6F6F2, a cold white; the page under it is
+       bone #F3F0E9. Close enough that it read as a mistake rather than as a
+       contrast — a cold seam across the top of every screen. It is now
+       #F7F5EF: the page's own paper, lifted half a step so the bar separates
+       without becoming a different material.
+
+     The green button.  A solid #76BC21 block was fine when green appeared in
+       a dozen other places. All of those are gone, so "Enquire Now" had
+       become the only saturated colour on the page and read as an
+       advertisement pasted onto the design.
+
+     The wrong type.  13.5px Archivo at .04em over a page set in Jost at .3em
+       and Playfair. The bar looked like another site's chrome sitting on
+       this one.
+
+   What does the separating now is a gold hairline rather than a colour
+   change. That is the cheaper and better instrument: it works on any ground,
+   it is one pixel, and it leaves the drama to the two states that already
+   have it — frosted over the descent, ink over the dark bands.
+
+   The RWD dots stay green and blue throughout. A brand mark is not a colour
+   scheme, and the one thing on this page nobody gets to restyle is the logo.
+
+   Loaded after hero.css and home.css; every rule is under `body>header`, the
+   drawer, or the action bar, so nothing here reaches page content.
+   ========================================================================= */
+
+:root{
+  /* home.css declares these on #page-home, which the header sits outside of.
+     Same values, hoisted to the root so the bar can reach them. */
+  --gold:#B08D57;
+  --gold-lt:#CBAE80;
+
+  --bark-bar:#2B211A;     /* the dark state: the cards' timber, not black */
+  --bar:#F7F5EF;          /* bone, half a step up */
+  --bar-ink:#5A554D;      /* nav labels at rest */
+  --bar-on:#100F0E;       /* hover, current */
+  --bar-rule:rgba(176,141,87,.34);
+}
+
+
+/* ---- The dark state -----------------------------------------------------
+   `plate` is the bar over any band laid on ink — the stat band, the
+   chairman, the testimony, the closing band, a project hero, the footer.
+
+   It was #0B0B0C, a true black, which is the one colour nothing else on the
+   site is any more. Bark instead: the same warm brown as the ongoing cards
+   and the phone bar, and the same material as the building the whole hero
+   descends. It sits a shade warmer and lighter than the ink band under it,
+   so the bar reads as a plate lying on the page rather than as a hole
+   punched through it — and the gold hairline finishes the edge.
+
+   The frost over the descent warms with it. A cold grey veil over a plate
+   that is mostly timber and evening light was the wrong temperature; nobody
+   would name it, but it is the reason the bar looked stuck on.
+------------------------------------------------------------------------- */
+
+body>header{ background:rgba(43,33,26,.42) }
+
+body>header.plate{
+  background:var(--bark-bar);
+  border-bottom-color:rgba(203,174,128,.26);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body>header{ background:rgba(43,33,26,.82) }
+}
+
+/* The panel hangs off the bar, so it is made of the same thing. */
+body>header:not(.solid) .sub{
+  background:rgba(43,33,26,.88);
+  border-color:rgba(203,174,128,.22);
+  box-shadow:0 26px 64px rgba(0,0,0,.5);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body>header:not(.solid) .sub{ background:#2B211A }
+}
+body>header:not(.solid) .col + .col{ border-left-color:rgba(203,174,128,.18) }
+
+body>header.plate .mobile-menu,
+body>header:not(.solid) .mobile-menu{
+  background:var(--bark-bar); border-top-color:rgba(203,174,128,.22);
+}
+body>header:not(.solid) .mobile-menu a{ border-bottom-color:rgba(203,174,128,.16) }
+body>header:not(.solid) .mobile-menu a.active{ color:var(--gold-lt) }
+
+
+/* ---- The light state ----------------------------------------------------
+   `solid` is the state on paper — everywhere that is not the descent and not
+   a dark band.
+------------------------------------------------------------------------- */
+
+body>header.solid{ border-bottom-color:var(--bar-rule) }
+body>header.solid::after{ background:var(--bar) }
+
+body>header.solid .brand .wordmark{ color:var(--bar-on) }
+body>header.solid .brand .lock-tag{ color:#8A857B }
+
+/* ---- Nav labels ---------------------------------------------------------
+   The same face and the same tracking as every section label on the page, so
+   the bar reads as part of the document rather than as furniture around it.
+------------------------------------------------------------------------- */
+
+body>header nav.main a,
+body>header .subtoggle{
+  font:300 11px/1 var(--lux-sans);
+  letter-spacing:.26em; text-transform:uppercase;
+}
+body>header.solid nav.main a,
+body>header.solid .subtoggle{ color:var(--bar-ink) }
+body>header.solid nav.main a:hover,
+body>header.solid nav.main a.active,
+body>header.solid .subtoggle:hover,
+body>header.solid .subtoggle.active,
+body>header.solid .has-sub.open .subtoggle{ color:var(--bar-on) }
+
+/* One rule, in gold. The green-to-blue split was the logo's colours used as
+   an underline, which made a nav item look like a second logo. */
+body>header nav.main a.active::after{
+  background:var(--gold);
+  height:1px; bottom:-6px;
+}
+
+/* ---- The call to action -------------------------------------------------
+   The same gesture as every other button on the site now: filled, inverting
+   to its own outline. Nothing on this page needs to shout at a reader who
+   has already arrived.
+------------------------------------------------------------------------- */
+
+/* `nav.main a` above is (0,1,4); a rule written as `.nav-cta` alone would be
+   (0,1,2) and lose to it — the button would take the label colour and end up
+   grey type on an ink fill. Every rule here names the same four elements so
+   it outranks the label rule rather than tying with it. */
+body>header nav.main a.nav-cta{
+  font:400 11px/1 var(--lux-sans);
+  letter-spacing:.22em; text-transform:uppercase;
+  padding:13px 26px;
+  border:1px solid transparent;
+  transition:background .38s ease, color .38s ease, border-color .38s ease;
+}
+body>header.solid nav.main a.nav-cta{
+  background:var(--bar-on); color:var(--bar); border-color:var(--bar-on);
+}
+body>header.solid nav.main a.nav-cta:hover{
+  background:transparent; color:var(--bar-on); border-color:var(--bar-on);
+}
+
+/* On ink the same button reads the other way round. */
+body>header.plate nav.main a.nav-cta{
+  background:#F4F1EA; color:#100F0E; border-color:#F4F1EA;
+}
+body>header.plate nav.main a.nav-cta:hover{
+  background:transparent; color:#F4F1EA; border-color:#F4F1EA;
+}
+
+body>header.solid .burger span{ background:var(--bar-on) }
+
+/* Uppercase at .26em is materially wider than 13.5px Archivo at .04em was.
+   34px between items pushed the row into the lockup on a narrow laptop. */
+body>header nav.main{ gap:26px }
+
+
+/* ---- The Projects panel -------------------------------------------------
+   It hangs off the bar, so it is the bar's paper with the bar's rule.
+------------------------------------------------------------------------- */
+
+body>header.solid .sub{
+  background:rgba(247,245,239,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  border-color:var(--bar-rule);
+  box-shadow:0 28px 70px rgba(43,33,26,.16);
+}
+body>header.solid .col + .col{ border-left-color:rgba(16,15,14,.12) }
+
+body>header .colhead{
+  font:300 10px/1 var(--lux-sans);
+  letter-spacing:.3em; text-transform:uppercase;
+}
+body>header.solid .colhead{
+  color:var(--gold); border-bottom-color:var(--bar-rule);
+}
+body>header.plate .colhead,
+body>header:not(.solid) .colhead{ color:var(--gold-lt) }
+
+body>header .sub a{ font:300 14px/1.4 var(--lux-sans); letter-spacing:.01em }
+body>header.solid .sub a{ color:var(--bar-ink) }
+body>header.solid .sub a:hover{
+  color:var(--bar-on); background:rgba(176,141,87,.09);
+}
+body>header:not(.solid) .sub a:hover{ background:rgba(203,174,128,.12) }
+
+
+/* ---- The drawer --------------------------------------------------------- */
+
+body>header.solid .mobile-menu{
+  background:var(--bar); border-top-color:var(--bar-rule);
+}
+body>header.solid .mobile-menu a{
+  color:var(--bar-ink); border-bottom-color:rgba(16,15,14,.10);
+}
+body>header.solid .mobile-menu a.active{ color:var(--gold) }
+body>header .mobile-menu a{ font:300 13px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase }
+
+
+/* ---- The phone action bar -----------------------------------------------
+   Fixed to the bottom edge on phones, and until now the second green block
+   on a page with no other green in it.
+------------------------------------------------------------------------- */
+
+@media (max-width:900px){
+  .actionbar{
+    background:#2B211A;
+    border-top-color:rgba(203,174,128,.30);
+  }
+  .actionbar a{
+    font:300 10px/1 var(--lux-sans);
+    letter-spacing:.2em; text-transform:uppercase;
+    color:#CFC8BC;
+    border-left-color:rgba(203,174,128,.20);
+  }
+  .actionbar a:active{ background:rgba(203,174,128,.10) }
+  .actionbar .ab-cta{
+    background:#F4F1EA; color:#2B211A; font-weight:400;
+  }
+  .actionbar a:focus-visible{ outline:2px solid var(--gold); outline-offset:-3px }
+}
+
+
+/* ---- Labels over the picture --------------------------------------------
+   Frosted, the labels were still the site's #C9C9C4 — a grey chosen for an
+   ink bar. At 11px tracked to .26em over a bright sky it disappeared.
+
+   White, and a tight shadow under it. The shadow is doing the work a heavier
+   veil would otherwise have to do: darkening the whole bar enough to carry
+   grey type would put a real smudge across the sky, whereas two pixels of
+   shade under each letter is invisible and buys the same legibility.
+------------------------------------------------------------------------- */
+
+body>header:not(.solid) nav.main a,
+body>header:not(.solid) .subtoggle{
+  color:rgba(255,255,255,.93);
+  text-shadow:0 1px 2px rgba(11,11,12,.55), 0 2px 16px rgba(11,11,12,.45);
+}
+body>header:not(.solid) nav.main a:hover,
+body>header:not(.solid) nav.main a.active,
+body>header:not(.solid) .subtoggle:hover,
+body>header:not(.solid) .subtoggle.active,
+body>header:not(.solid) .has-sub.open .subtoggle{ color:#fff }
+
+body>header:not(.solid) .brand{
+  text-shadow:0 1px 2px rgba(11,11,12,.5), 0 2px 16px rgba(11,11,12,.4);
+}
+body>header:not(.solid) .brand .lock-tag{ color:rgba(255,255,255,.72) }
+
+/* The rule under the bar was 12% paper — invisible on ink, a hard edge on
+   sky. Gold at a low alpha reads as an edge on both. */
+body>header:not(.solid):not(.plate){
+  border-bottom-color:rgba(203,174,128,.22);
+}

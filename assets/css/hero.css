@@ -473,8 +473,8 @@ header:not(.solid):not(.menu-open):not(.plate) nav.main a.nav-cta{
   color:var(--white);
 }
 header:not(.solid):not(.menu-open):not(.plate) nav.main a.nav-cta:hover{
-  background:var(--green);
-  border-color:var(--green);
+  background:#F4F1EA;
+  border-color:#F4F1EA;
   color:var(--ink);
 }
 
