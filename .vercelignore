@@ -19,3 +19,9 @@
 /serve.cmd
 /serve.sh
 /DEPLOY.md
+
+# The 181-frame scrubber the hero used before the descent. 56MB, referenced by
+# nothing in the site any more — only by the cache rules, which have been
+# repointed. Still in git; excluded here so it stops being uploaded.
+/assets/media/frames/
+/assets/media/frames.json

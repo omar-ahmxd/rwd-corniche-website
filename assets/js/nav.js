@@ -54,8 +54,8 @@
   ---------------------------------------------------------------------- */
 
   var track   = document.querySelector('.track');
-  var prog    = document.querySelector('.progress');
   var curtain = document.querySelector('.curtain');
+  var prog    = document.querySelector('.progress');
 
   /* Frosted while something dark and full-bleed is behind the bar, solid on
      paper. Two things qualify: the scroll film on the home page, and a

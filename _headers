@@ -1,18 +1,18 @@
 # Netlify / Cloudflare Pages cache rules.
-# Frames never change for a given filename, so cache them hard. HTML must not
-# be cached or a deploy will not reach anyone still holding the old copy.
 
-/assets/media/frames/*
+# Pictures never change under a given filename, so cache them hard. The hero
+# plate is 2.4MB and is the whole critical path.
+/assets/media/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The stylesheets and scripts do NOT carry a version in their names, so
+# `immutable` here was a trap: a browser that loaded hero.css once would hold
+# it for a year and never see a deploy. Short reuse, then a 304.
 /assets/css/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600, must-revalidate
 
 /assets/js/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/assets/media/frames.json
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=600, must-revalidate
 
 /*
   Cache-Control: public, max-age=0, must-revalidate

@@ -1,31 +1,63 @@
-/* RWD Corniche — scroll hero
-   Frames drawn to a canvas and indexed by scroll position. Deliberately not a
-   <video> element: scrubbing video.currentTime on scroll is unreliable across
-   browsers and seeks are not frame-accurate. */
+/* RWD — the descent
+   Replaces the 181-frame scrubber. One 42.6MP plate of Corniche, held at
+   close magnification, travelling from the sky down the building to the
+   street as the page scrolls.
+
+   The plate is a plain <img> moved with transform rather than a canvas
+   redrawn per frame: the browser composites it on the GPU, so a 3600px image
+   descends at refresh rate without JavaScript touching a pixel. */
 
 (function () {
   'use strict';
 
-  var MEDIA = 'assets/media/';
+  /* How much of the plate's width is on screen. Lower is closer: .52 sat so
+     tight that the tower filled the frame with nothing around it to read
+     against, and .66 still cropped the shoulders. .84 sets the tower in its
+     street — the neighbours either side, the sky above it — and the jali
+     screens and timber slats still read at 3600px. Much beyond this the sky
+     band gets too shallow to carry the type. */
+  var VISIBLE = 0.84;
 
-  /* Where the tower sits in the frame, not the centre of the picture. On a
-     narrow screen the visible window is a fraction of the frame width, so this
-     anchor decides whether the building is in shot at all. */
+  /* The tower's horizontal centre, measured off the plate band by band: it
+     sits between .462 and .516 the whole height, so one value holds it framed
+     for the entire descent. */
   var TOWER_X = 0.49;
 
-  /* How far a portrait phone pulls back.
-       1.00  fills the screen, but a 9:16 screen then shows only ~28% of a
-             16:9 frame's width — very tight on the tower
-       1.55  shows ~40% of the width, letterboxed top and bottom (current)
-       2.00  wider still, bigger bars
-     A 9:16 screen is 3.9x narrower in aspect than the plate, so more width
-     always costs bars. There is no setting that gives both. */
-  var PHONE_ZOOM_OUT = 1.55;
+  var RATIO = 7314 / 5826;          // the plate's own aspect
 
-  var cv     = document.getElementById('hero');
-  var cx     = cv.getContext('2d', { alpha: false });
-  var track  = document.querySelector('.track');
-  var stage  = document.querySelector('.stage');
+  /* The sky line rides a little faster than the plate so it leaves the frame
+     before the crown reaches it — parallax at parity would have the words
+     still on screen when the timber arrives, and reading type over cladding
+     is exactly what the empty sky was for. */
+  var SKY_RATE = 1.28;
+  var SKY_HOLD = 0.015;             // fully lit for the first breath
+  var SKY_OUT  = 0.105;             // and gone by here
+
+  /* Fact cards: a quarter of each band spent arriving, a quarter leaving,
+     half of it simply legible. DRIFT is how far the card travels over its
+     whole band — small, because it is annotation, not the subject. */
+  var FACT_FADE  = 0.26;
+  var FACT_DRIFT = 46;
+
+  var frame   = document.getElementById('frame');
+  var plate   = document.getElementById('plate');
+  var track   = document.querySelector('.track');
+  var keyhole = document.getElementById('keyhole');
+  var hole    = document.getElementById('khhole');
+  var curtain = document.querySelector('.curtain');
+  var sky     = document.getElementById('sky');
+
+  /* Read once: each card carries the scroll band it lives in. */
+  var facts = [].map.call(document.querySelectorAll('.fact'), function (el) {
+    return {
+      el: el,
+      inner: el.querySelector('.fact-in'),
+      a: parseFloat(el.getAttribute('data-a')),
+      b: parseFloat(el.getAttribute('data-b')),
+      lit: -1
+    };
+  });
+
   var elBoot = document.getElementById('boot');
   var elFill = document.getElementById('bootfill');
   var elPct  = document.getElementById('bootpct');
@@ -33,232 +65,195 @@
   var elRot  = document.getElementById('rotate');
   var elRotT = document.getElementById('rotatetext');
 
-  var manifest = [];
-  var imgs = [];
-  var ready = false;
-  var raf = 0;
-  var lastDrawn = -1;
+  if (!frame || !plate) return;
 
-  /* ---- Canvas sizing --------------------------------------------------- */
+  var still = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function fit() {
-    place();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width  = Math.max(1, Math.round(stage.clientWidth  * dpr));
-    cv.height = Math.max(1, Math.round(stage.clientHeight * dpr));
-    lastDrawn = -1;
-    draw();
-  }
+  var ready = false, raf = 0, travel = 0;
 
-  /* Frames arrive out of order, so fall back to the closest one already
-     decoded rather than showing nothing. */
-  function nearestLoaded(i) {
-    if (imgs[i]) return imgs[i];
-    for (var d = 1; d < imgs.length; d++) {
-      if (imgs[i - d]) return imgs[i - d];
-      if (imgs[i + d]) return imgs[i + d];
-    }
-    return null;
-  }
-
-  /* ---- Draw ------------------------------------------------------------ */
-
-  function draw() {
-    if (!ready) return;
-
-    var max = track.offsetHeight - window.innerHeight;
-    var p = max > 0
-      ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / max))
-      : 0;
-    var i = Math.min(manifest.length - 1, Math.round(p * (manifest.length - 1)));
-
-    elProg.style.width = (p * 100) + '%';
-    if (i === lastDrawn) return;
-
-    var im = nearestLoaded(i);
-    if (!im) return;
-    lastDrawn = i;
-
-    var cw = cv.width, ch = cv.height;
-
-    /* Take a window out of the plate matching the viewport's own shape,
-       rather than fitting the whole plate into it. One 16:9 frame set then
-       serves desktop, tablet and 9:16 phone with no second export.
-
-       Only width is ever cropped. Losing height would cost the roof crown
-       or the stilted base. */
-    var ia = im.width / im.height;
-    var a  = cw / ch;
-
-    if (a > ia) {
-      /* Wider than the plate — the usual desktop case, where browser chrome
-         eats height. Full width, trim a few percent of height, fills edge
-         to edge. */
-      var dsw = im.width, dsh = dsw / a;
-      cx.drawImage(im, 0, (im.height - dsh) * 0.5, dsw, dsh, 0, 0, cw, ch);
-      return;
-    }
-
-    /* Narrower than the plate — phone or a tall window. */
-    var sh = im.height;
-    var sw = Math.min(im.width, sh * a * PHONE_ZOOM_OUT);
-    var sx = Math.max(0, Math.min(im.width - sw, im.width * TOWER_X - sw / 2));
-
-    var scale = Math.min(cw / sw, ch / sh);
-    var dw = Math.round(sw * scale), dh = Math.round(sh * scale);
-    var dx = Math.round((cw - dw) / 2), dy = Math.round((ch - dh) / 2);
-
-    if (dh < ch - 1) {
-      /* Ambient bed so the bars carry the shot instead of reading as dead
-         black. Overscanned so the blur never samples past its own edge. */
-      var bs = Math.max(cw / sw, ch / sh) * 1.2;
-      var bw = sw * bs, bh = sh * bs;
-      cx.filter = 'blur(44px) brightness(0.40) saturate(1.15)';
-      cx.drawImage(im, sx, 0, sw, sh, (cw - bw) / 2, (ch - bh) / 2, bw, bh);
-      cx.filter = 'none';
-    }
-    cx.drawImage(im, sx, 0, sw, sh, dx, dy, dw, dh);
-  }
-
-  /* ---- Release ----------------------------------------------------------
-     The stage is fixed so the curtain can arrive over a hero that stays put.
-     Once the curtain has fully arrived there is nothing left to hold it for,
-     so past that point the hero travels up with the page like anything else.
-
-     The handover is at the bottom of the track, which is exactly where the
-     curtain has climbed to fill the screen. Moving by the same number of
-     pixels the page has scrolled is what keeps the tower and the words
-     locked together rather than drifting.
+  /* ---- Layout -----------------------------------------------------------
+     Width is set from the viewport rather than left to the image, because the
+     magnification is the point: the plate is deliberately wider than the
+     screen and the overflow is what there is to descend through.
   ---------------------------------------------------------------------- */
 
-  var after = document.querySelector('.curtain');
+  function fit() {
+    var vw = frame.clientWidth, vh = frame.clientHeight;
+    var w = vw / VISIBLE;
+    var h = w * RATIO;
+
+    plate.style.width = w + 'px';
+    plate.style.left  = Math.round(vw / 2 - w * TOWER_X) + 'px';
+
+    travel = Math.max(0, h - vh);
+    place();
+  }
+
+  function progress() {
+    if (!track) return 0;
+    var max = track.offsetHeight - window.innerHeight;
+    if (max <= 0) return 0;
+    return Math.min(1, Math.max(0, -track.getBoundingClientRect().top / max));
+  }
 
   function place() {
-    /* Off the home page the curtain has no layout, so offsetTop reads 0 and
-       the release point lands a whole viewport above the document — which
-       makes `over` large and positive at any scroll position, and parks the
-       hero somewhere off screen. Coming back to #home then showed an empty
-       page: the canvas was still translated away, and nothing recalculated
-       it because arriving at scrollY 0 fires no scroll event.
+    if (!ready) return;
+    var p = progress();
+    plate.style.transform = 'translate3d(0,' + (-p * travel).toFixed(2) + 'px,0)';
+    if (elProg) elProg.style.width = (p * 100) + '%';
 
-       So: no home page, no transform. */
-    if (!after || after.offsetParent === null) {
-      stage.style.transform = '';
-      return;
+    if (sky) {
+      sky.style.transform =
+        'translate3d(0,' + (-p * travel * SKY_RATE).toFixed(2) + 'px,0)';
+      sky.style.opacity = p <= SKY_HOLD ? '1'
+        : String(Math.max(0, 1 - (p - SKY_HOLD) / (SKY_OUT - SKY_HOLD)));
     }
-    /* Hold until the curtain's bottom edge reaches the bottom of the screen —
-       everything it carries has then been read against the tower. Measuring
-       the element rather than assuming one viewport means adding to it, as
-       the stat band did, cannot quietly move the handover. */
-    var release = after.offsetTop + after.offsetHeight - window.innerHeight;
-    var over = window.scrollY - release;
-    stage.style.transform = over > 0 ? 'translate3d(0,' + (-over) + 'px,0)' : '';
+
+    for (var i = 0; i < facts.length; i++) {
+      var f = facts[i];
+      var u = (p - f.a) / (f.b - f.a);
+      var o = 0;
+      if (u > 0 && u < 1) {
+        o = u < FACT_FADE ? u / FACT_FADE
+          : u > 1 - FACT_FADE ? (1 - u) / FACT_FADE : 1;
+      }
+      /* Rounded before comparing, so a card holding at full strength is not
+         restyled on every frame of the scroll. */
+      var q = Math.round(o * 100);
+      if (q !== f.lit) {
+        f.lit = q;
+        f.el.style.opacity = q / 100;
+        f.el.style.visibility = q ? 'visible' : 'hidden';
+      }
+      if (q) {
+        f.inner.style.transform =
+          'translate3d(0,' + ((0.5 - u) * FACT_DRIFT).toFixed(1) + 'px,0)';
+      }
+    }
+
+    /* Past the plate the frame is only an ink rectangle behind the page. */
+    if (curtain && curtain.offsetParent !== null) {
+      var over = window.scrollY -
+        (curtain.offsetTop + curtain.offsetHeight - window.innerHeight);
+      frame.style.transform = over > 0
+        ? 'translate3d(0,' + (-over) + 'px,0)' : '';
+    } else {
+      frame.style.transform = '';
+    }
   }
 
   function onScroll() {
     if (raf) return;
-    raf = requestAnimationFrame(function () { raf = 0; place(); draw(); });
+    raf = requestAnimationFrame(function () { raf = 0; place(); });
   }
 
-  /* ---- Load ------------------------------------------------------------
-     Nothing is shown until every plate is decoded and the webfonts have
-     landed. Streaming in the background and revealing early is cheaper, but
-     the scrub then jumps between whichever frames happen to have arrived,
-     and a tower that flickers as you scroll reads as a broken page rather
-     than a loading one. One honest wait, then it is smooth.
-
-     The cost is the payload: see DEPLOY.md. Halving the frame count is the
-     fix for the wait, not releasing early.
+  /* ---- Through the keyhole ----------------------------------------------
+     The cut-out is scaled about its own centre, so the opening grows past the
+     edges of the screen and the ink sheet is gone by the end. Scaling the
+     sheet instead would move the hole toward the viewer, which reads as a
+     shape approaching rather than a threshold being crossed.
   ---------------------------------------------------------------------- */
 
-  function loadFrame(idx) {
-    return new Promise(function (res) {
-      var im = new Image();
-      im.onload  = function () { imgs[idx] = im; res(im); };
-      im.onerror = function () { res(null); };   // a gap, not a hang
-      im.src = MEDIA + 'frames/' + manifest[idx].file;
-    });
+  var KEY_MS = 5200;
+
+  /* The shape starts at the size a keyhole in a door actually is — about a
+     hundred pixels tall — rather than as a half-screen stencil, and ends
+     large enough to clear the corners of any viewport.
+
+     Interpolated geometrically, not linearly. Zoom is perceived as a ratio:
+     equal multiples per second feel like a constant rate, so adding a fixed
+     amount of scale each frame from a small start would look like an
+     explosion at the beginning and a crawl at the end. */
+  var KEY_FROM = 0.22;
+  var KEY_TO   = 53;
+  var KEY_LOG  = Math.log(KEY_TO / KEY_FROM);
+
+  function setKey(s) {
+    if (!hole) return;
+    hole.setAttribute(
+      'transform',
+      'translate(50,44.5) scale(' + s.toFixed(3) + ') translate(-50,-44.5)');
+  }
+  /* Immediately, not when the animation starts: openKeyhole is held back
+     until the splash has begun dissolving, and an untransformed group
+     renders at full size in the meantime — which is the viewer watching the
+     shape appear large and then shrink before it opens. */
+  setKey(KEY_FROM);
+
+  function litSky() { if (sky) sky.classList.add('in'); }
+
+  function openKeyhole(done) {
+    if (!keyhole || !hole || still) {
+      if (keyhole) keyhole.hidden = true;
+      litSky();
+      return done();
+    }
+
+    var t0 = 0;
+    function step(now) {
+      if (!t0) t0 = now;
+      var t = Math.min(1, (now - t0) / KEY_MS);
+      /* A hold, then a rush. The shape sits nearly still for the first two
+         seconds so it registers as a keyhole, drifts open through the
+         middle, and only accelerates hard at the end — which is where the
+         sense of passing through actually comes from.
+
+         The exponent is lower than it was because the growth is now
+         geometric: t^5 on top of an exponential curve held the shape at a
+         dot for four seconds and then crossed the whole screen in one. 3.2
+         puts the moment the opening clears the corners at t=0.9, which is
+         exactly where the sheet starts fading — no dead beat at the end
+         with the ink already gone and the clock still running. */
+      var e = Math.pow(t, 3.2);
+      /* While the opening is still committing, so the words resolve as the
+         threshold is crossed rather than after it — but late enough that the
+         1.2s fade is not spent behind ink. */
+      if (t > 0.70) litSky();
+      setKey(KEY_FROM * Math.exp(KEY_LOG * e));
+      keyhole.style.opacity = t > 0.90 ? String((1 - t) / 0.10) : '1';
+      if (t < 1) requestAnimationFrame(step);
+      else { keyhole.hidden = true; done(); }
+    }
+    requestAnimationFrame(step);
   }
 
-  function progress(done, total) {
-    var pct = Math.round(done / total * 100);
-    elFill.style.width = pct + '%';
-    elPct.textContent = pct;
-    elBoot.setAttribute('aria-valuenow', pct);
-  }
-
-  var released = false;
-
-  /* ---- Opening move -----------------------------------------------------
-     Frame 0 is a hole in the ground. Held still it looks like a photograph,
-     and nothing on screen suggests that scrolling is what builds the tower —
-     so the page plays its own opening once, then hands over.
-
-     Interruptible on the first sign of intent. An auto-scroll you cannot
-     stop is worse than no auto-scroll at all.
+  /* ---- Opening descent --------------------------------------------------
+     The whole run, sky to street, played once without being asked. Any wheel,
+     touch, key or pointer press takes it back, at which point the scroll is
+     exactly where the film left it and nothing has to be re-synced.
   ---------------------------------------------------------------------- */
-
-  /* Two moves, not one. The tower rising is the film and wants time; the
-     headline arriving afterwards is a title card and wants to sweep in. A
-     single curve across both made the whole thing one speed, so the build
-     felt hurried and the text felt slow. */
-  var FILM_MS = 10000;   // foundation to topped out
-  var HOLD_MS = 550;     // a beat on the finished tower before the words move
-  var TEXT_MS = 2400;    // the curtain rising over it
-  var still = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function autoplay() {
-    if (still) return;                       // prefers-reduced-motion
-    if (!after || after.offsetParent === null) return;   // not the home page
-    if (window.scrollY > 4) return;          // restored position, or already moved
+    if (still || !track) return;
+    if (window.scrollY > 4) return;
 
-    var target = after.offsetTop;            // curtain filling the screen
-    if (target < window.innerHeight) return;
-
-    /* Where the scrub finishes and the curtain starts to climb — the same
-       edge the hero release is measured from, so the two agree. */
-    var mid = track.offsetTop + track.offsetHeight - window.innerHeight;
+    var target = track.offsetHeight - window.innerHeight;
+    if (target < 80) return;
 
     var root = document.documentElement;
-    /* The site sets scroll-behavior:smooth, which would make every one of
-       these per-frame calls its own animation and fight this one. */
-    var prevBehaviour = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';       // or every call animates itself
 
-    var from = window.scrollY, dist = target - from;
-    var t0 = 0, raf = 0, done = false;
-    var EVENTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    var from = window.scrollY, t0 = 0, id = 0, done = false;
+    var EV = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
     function release() {
       if (done) return;
       done = true;
-      cancelAnimationFrame(raf);
-      root.style.scrollBehavior = prevBehaviour;
-      EVENTS.forEach(function (e) { window.removeEventListener(e, release); });
+      cancelAnimationFrame(id);
+      root.style.scrollBehavior = prev;
+      EV.forEach(function (e) { window.removeEventListener(e, release); });
     }
-    EVENTS.forEach(function (e) {
+    EV.forEach(function (e) {
       window.addEventListener(e, release, { passive: true });
     });
 
-    /* A trapezoid, not a bell: speed ramps up over the first 15%, holds flat
-       through the middle, ramps down over the last 15%.
-
-       Every ease-in-out curve is slowest exactly where the tower is doing the
-       most — it spends its time at the ends and rushes the middle. This holds
-       one speed for 70% of the move, which is what makes a building look like
-       it is being built rather than swung past. */
-    /* Asymmetric on purpose. A symmetric trapezoid decelerated through the
-       last second and a half — which is exactly the night-lit stretch, where
-       consecutive frames differ least anyway. Slowing down over the subtlest
-       part of the sequence reads as the page lagging, not as an ease.
-
-       So: a long ramp in, and barely any ramp out. The build holds speed
-       almost to the top and the 0.55s beat that follows does the settling. */
-    var IN = 0.15, OUT = 0.04;
-    var V = 1 / (1 - (IN + OUT) / 2);
+    /* Ramp on, hold, ramp off — a curve that eases the whole way is slowest
+       exactly where the building is passing. */
+    var IN = 0.22, OUT = 0.16, V = 1 / (1 - (IN + OUT) / 2);
     function ramp(t) {
-      if (t < IN)     return V * t * t / (2 * IN);
+      if (t < IN)      return V * t * t / (2 * IN);
       if (t > 1 - OUT) return 1 - V * (1 - t) * (1 - t) / (2 * OUT);
       return V * (t - IN / 2);
     }
@@ -266,154 +261,141 @@
     function step(now) {
       if (done) return;
       if (!t0) t0 = now;
-      var el = now - t0, y;
-
-      if (el < FILM_MS) {
-        y = from + (mid - from) * ramp(el / FILM_MS);
-      } else if (el < FILM_MS + HOLD_MS) {
-        y = mid;                             // the beat
-      } else {
-        var t = Math.min(1, (el - FILM_MS - HOLD_MS) / TEXT_MS);
-        /* Ease out only. It leaves the hold already moving, which is what
-           makes the words feel like they sweep up rather than crawl. */
-        y = mid + (target - mid) * (1 - Math.pow(1 - t, 3));
-        if (t >= 1) { window.scrollTo(0, target); release(); return; }
-      }
-
-      /* Sub-pixel kept — rounding to whole pixels quantises the motion into
-         visible steps at this speed. */
-      window.scrollTo(0, y);
-      raf = requestAnimationFrame(step);
+      /* 30s for the full descent. The five fact cards each hold a sixth of
+         the track, so this gives every one of them about five seconds on
+         screen — brisk, but long enough to read a figure and its line. Any
+         faster and the rail becomes decoration. */
+      var t = (now - t0) / 30000;
+      if (t >= 1) { window.scrollTo(0, target); release(); return; }
+      window.scrollTo(0, from + (target - from) * ramp(t));
+      id = requestAnimationFrame(step);
     }
-    raf = requestAnimationFrame(step);
+    id = requestAnimationFrame(step);
   }
 
-  function reveal() {
-    if (released) return;
-    released = true;
+  /* ---- Load -------------------------------------------------------------
+     Fetched rather than assigned to src, so the preloader can report real
+     bytes instead of a spinner pretending to be one.
+  ---------------------------------------------------------------------- */
 
-    ready = true;
-    fit();                                   // first paint before anything shows
-    document.documentElement.classList.remove('booting');
-    elBoot.classList.add('done');
-
-    /* Start with the dissolve, not after it. Waiting for the splash to finish
-       left a second of a still photograph on screen before anything moved,
-       which read as the page having stalled. The ramp means barely 60px pass
-       under the fading splash, so nothing of the build is lost. */
-    autoplay();
-
-    setTimeout(function () { elBoot.hidden = true; rotateHint(); }, 1000);
+  function report(pct) {
+    if (elFill) elFill.style.width = pct + '%';
+    if (elPct)  elPct.textContent = pct;
+    if (elBoot) elBoot.setAttribute('aria-valuenow', pct);
   }
 
-  /* A plate that neither loads nor errors would otherwise hold the page for
-     good. Show what there is instead — nearestLoaded already copes with gaps. */
-  setTimeout(reveal, 45000);
+  function loadPlate() {
+    var url = plate.currentSrc || plate.src;
 
-  /* Type is part of the first impression; releasing before it lands means the
-     headline reflows from the fallback a moment later. Never block on it. */
+    function decode() {
+      return plate.decode ? plate.decode().catch(function () {}) : Promise.resolve();
+    }
+    /* Already in cache and decoded: nothing to stream. */
+    if (plate.complete && plate.naturalWidth) { report(100); return decode(); }
+
+    if (!window.fetch) {
+      return new Promise(function (res) {
+        plate.onload = plate.onerror = function () { report(100); res(); };
+      });
+    }
+
+    return fetch(url).then(function (r) {
+      var total = +r.headers.get('content-length') || 0;
+      if (!r.body || !total) { report(100); return r.blob(); }
+      var reader = r.body.getReader(), got = 0, chunks = [];
+      return (function pump() {
+        return reader.read().then(function (res) {
+          if (res.done) return new Blob(chunks);
+          chunks.push(res.value);
+          got += res.value.length;
+          report(Math.min(99, Math.round(got / total * 100)));
+          return pump();
+        });
+      }());
+    }).then(function (blob) {
+      report(100);
+      /* The bytes are in the HTTP cache now, so pointing the element at the
+         same URL is a cache hit rather than a second download. */
+      return decode();
+    }).catch(function () { return decode(); });
+  }
+
   var fonts = (document.fonts && document.fonts.ready)
-    ? document.fonts.ready.catch(function () {})
-    : Promise.resolve();
+    ? document.fonts.ready.catch(function () {}) : Promise.resolve();
 
-  /* Show the wordmark the moment the real faces are available, without
-     waiting for the frames. If fonts.ready never settles — or the browser
-     has no Font Loading API — show it anyway rather than leave the splash
-     blank; a swapped face is still better than no logo at all. */
-  function showType() { elBoot.classList.add('fonts-in'); }
+  function showType() { if (elBoot) elBoot.classList.add('fonts-in'); }
   fonts.then(showType);
   setTimeout(showType, 2000);
 
-  /* The sequence runs about 3.2s from the first frame of the wordmark to the
-     count settling. On a warm cache the plates can be ready well before that,
-     and cutting a title card off halfway looks like a bug rather than speed. */
-  var TITLE_MS = 3200;
+  /* The title card runs about 3.2s; a warm cache would otherwise cut it off
+     part-way, which looks like a fault rather than like speed. */
   var titleDone = new Promise(function (res) {
-    fonts.then(function () { setTimeout(res, TITLE_MS); });
-    setTimeout(res, TITLE_MS + 2000);
+    fonts.then(function () { setTimeout(res, still ? 0 : 3200); });
+    setTimeout(res, 5400);
   });
 
-  fetch(MEDIA + 'frames.json')
-    .then(function (r) {
-      if (!r.ok) throw new Error('frames.json returned ' + r.status);
-      return r.json();
-    })
-    .then(function (data) {
-      manifest = data.frames;
+  Promise.all([loadPlate(), fonts, titleDone]).then(function () {
+    ready = true;
+    fit();
 
-      (data.marks || []).forEach(function (m) {
-        var t = document.createElement('i');
-        t.style.left = (m / (manifest.length - 1) * 100) + '%';
-        document.querySelector('.progress').appendChild(t);
-      });
+    document.documentElement.classList.remove('booting');
+    if (elBoot) {
+      elBoot.classList.add('done');
+      setTimeout(function () { elBoot.hidden = true; }, 1000);
+    }
+    /* The keyhole opens as the splash dissolves, not after it. */
+    setTimeout(function () {
+      openKeyhole(function () { rotateHint(); autoplay(); });
+    }, 620);
+  });
 
-      var done = 0;
-      return Promise.all(manifest.map(function (_, idx) {
-        return loadFrame(idx).then(function () {
-          progress(++done, manifest.length);
-        });
-      }));
-    })
-    .then(function () { return Promise.all([fonts, titleDone]); })
-    .then(function () { lastDrawn = -1; reveal(); draw(); })
-    .catch(function (err) {
-      var p = document.createElement('p');
-      p.className = 'boot-error';
-      p.textContent = 'Could not load the frame manifest — ' + err.message +
-        '. This page must be served over http, not opened from the filesystem.';
-      elBoot.querySelector('.boot-inner').appendChild(p);
-      document.documentElement.classList.remove('booting');
-    });
-
-  /* ---- Landscape button ------------------------------------------------
-     On Android this performs the rotation: fullscreen, then lock the
-     orientation. iOS Safari permits neither on a normal element, so there it
-     tells the viewer what to do rather than pretending to work.
+  /* ---- Landscape hint ---------------------------------------------------
+     On Android the button performs the rotation; iOS Safari allows neither
+     fullscreen nor an orientation lock here, so there it says what to do
+     rather than pretending to work.
   ---------------------------------------------------------------------- */
 
-  var rotDone = false;
-  var usedButton = false;
+  var rotDone = false, usedButton = false;
 
   function rotateHint() {
-    if (rotDone || !window.matchMedia('(pointer:coarse)').matches) return;
+    if (rotDone || !elRot) return;
+    if (!window.matchMedia('(pointer:coarse)').matches) return;
     var portrait = window.innerHeight > window.innerWidth;
     elRot.classList.toggle('show', portrait);
     if (!portrait) retireHint();
   }
   function retireHint() {
-    if (rotDone) return;
+    if (rotDone || !elRot) return;
     rotDone = true;
     elRot.classList.remove('show');
   }
 
-  elRot.addEventListener('click', function () {
-    usedButton = true;
-    var el = document.documentElement;
-    var req = el.requestFullscreen || el.webkitRequestFullscreen;
-    Promise.resolve()
-      .then(function () { return req ? req.call(el) : Promise.reject(); })
-      .then(function () {
-        if (screen.orientation && screen.orientation.lock) {
-          return screen.orientation.lock('landscape');
-        }
-        return Promise.reject();
-      })
-      .then(function () { elRot.classList.remove('show'); })
-      .catch(function () {
-        elRotT.textContent = 'Turn your phone sideways';
-        setTimeout(retireHint, 4000);
-      });
-  });
+  if (elRot) {
+    elRot.addEventListener('click', function () {
+      usedButton = true;
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      Promise.resolve()
+        .then(function () { return req ? req.call(el) : Promise.reject(); })
+        .then(function () {
+          if (screen.orientation && screen.orientation.lock) {
+            return screen.orientation.lock('landscape');
+          }
+          return Promise.reject();
+        })
+        .then(function () { elRot.classList.remove('show'); })
+        .catch(function () {
+          if (elRotT) elRotT.textContent = 'Turn your phone sideways';
+          setTimeout(retireHint, 4000);
+        });
+    });
+  }
 
-  /* The orientation lock only lives as long as fullscreen does. Leaving
-     fullscreen by any route releases it and the phone snaps back, so watch
-     for that and restore the button rather than stranding the viewer in the
-     narrow crop with no way back. */
   function onFsChange() {
     var inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
     if (!inFs && usedButton) {
       rotDone = false;
-      elRotT.textContent = 'View in landscape';
+      if (elRotT) elRotT.textContent = 'View in landscape';
     }
     setTimeout(function () { fit(); rotateHint(); }, 120);
   }
@@ -423,18 +405,16 @@
   window.addEventListener('orientationchange', function () {
     setTimeout(function () { fit(); rotateHint(); }, 260);
   });
-  window.addEventListener('scroll', function () {
-    /* Only retire the unsolicited hint. If they chose landscape and got
-       dropped out of it, the button stays available however far they are. */
-    if (!usedButton && window.scrollY > window.innerHeight * 1.5) retireHint();
-  }, { passive: true });
+  window.addEventListener('resize', function () { fit(); rotateHint(); });
 
   /* The router shows and hides whole pages without any scrolling happening,
-     so nothing else would prompt a recalculation. */
+     so nothing else would prompt a re-measure. */
   window.addEventListener('hashchange', function () {
-    setTimeout(function () { lastDrawn = -1; fit(); }, 0);
+    setTimeout(fit, 0);
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { fit(); rotateHint(); });
+  window.addEventListener('scroll', function () {
+    if (!usedButton && window.scrollY > window.innerHeight * 1.5) retireHint();
+  }, { passive: true });
 }());

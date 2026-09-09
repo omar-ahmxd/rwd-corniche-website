@@ -8,7 +8,7 @@
 <meta name="description" content="Ramky Wavoo Developers — building homes that upgrade lifestyles across Chennai since 2006.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0B0B0C;
@@ -303,11 +303,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- Everything above is the RWD site stylesheet, carried over unchanged.
      Below is only what the scroll hero adds to it. -->
 <link rel="stylesheet" href="assets/css/hero.css">
+<!-- Last, and scoped entirely to #page-home: the home page redesign wins over
+     both the inline sheet and hero.css without raising specificity anywhere. -->
+<link rel="stylesheet" href="assets/css/home.css">
 
-<!-- The first plate decides how soon anything appears, so ask for it early
-     rather than waiting for the manifest fetch to discover it. -->
-<link rel="preload" as="fetch" href="assets/media/frames.json" crossorigin>
-<link rel="preload" as="image" href="assets/media/frames/f_000.webp">
+<!-- The hero is one plate now, so it is the whole critical path. Asking for
+     it in the head means the fetch is already in flight while the stylesheet
+     and the scripts are still parsing. -->
+<link rel="preload" as="image" href="assets/media/hero/hero-lg.jpg"
+      imagesrcset="assets/media/hero/hero-sm.jpg 1800w, assets/media/hero/hero-lg.jpg 3600w"
+      imagesizes="(max-width:820px) 1800px, 3600px">
 </head>
 <body class="booting">
 
@@ -416,28 +421,119 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 <!-- ================= HOME ================= -->
 <section class="page" id="page-home">
-  <!-- ---- Scroll hero --------------------------------------------------
-       The site's home hero, with the background plate replaced by 181 frames
-       scrubbed on scroll. The canvas is fixed; the track below it is the
-       scroll distance that drives it; the curtain carries the hero's own
-       copy and rides up over the finished tower.
+  <!-- ---- The descent -------------------------------------------------
+       One 42.6MP plate of RWD Corniche instead of 181 frames. The keyhole
+       opens over it, and scrolling travels down the building at close
+       magnification: sky, crown, facade, entrance, street.
   ------------------------------------------------------------------- -->
-  <div class="track">
-    <div class="stage">
-      <canvas id="hero"></canvas>
+  <div class="track"></div>
+
+  <div class="frame" id="frame">
+    <img class="plate" id="plate" alt="RWD Corniche, Egmore, Chennai"
+         src="assets/media/hero/hero-lg.jpg"
+         srcset="assets/media/hero/hero-sm.jpg 1800w,
+                 assets/media/hero/hero-lg.jpg 3600w"
+         sizes="(max-width:820px) 1800px, 3600px">
+  </div>
+
+  <!-- Sits in the sky above the crown and travels up out of frame at 1.28x
+       the plate, so it is gone by the time the building arrives. Set in the
+       hero's own type, not the site's: this one surface screams. -->
+  <div class="sky" id="sky">
+    <p class="sky-line"><span>Building Lasting</span><span>Relationships</span></p>
+    <div class="sky-credit" aria-hidden="true">
+      <i></i>
+      <p class="sky-name">RWD Corniche</p>
+      <p class="sky-place">Egmore, Chennai</p>
     </div>
+  </div>
+
+  <!-- Timed to the descent: data-a and data-b are the scroll fractions the
+       card lives between, and hero.js fades and drifts it across that band.
+       Sides alternate so the eye is moved rather than parked. -->
+  <div class="facts" id="facts">
+
+    <article class="fact fact-r" data-a=".13" data-b=".29">
+      <div class="fact-in">
+        <p class="fact-label">The crown</p>
+        <p class="fact-fig">S + 14</p>
+        <p class="fact-note">Fourteen floors above stilt, roofed by a
+          futsal arena.</p>
+      </div>
+    </article>
+
+    <article class="fact fact-l" data-a=".30" data-b=".46">
+      <div class="fact-in">
+        <p class="fact-label">Twelfth floor</p>
+        <p class="fact-fig">Sea view</p>
+        <p class="fact-note">The gymnasium looks out from twelve floors up.</p>
+      </div>
+    </article>
+
+    <article class="fact fact-r" data-a=".47" data-b=".63">
+      <div class="fact-in">
+        <p class="fact-label">The homes</p>
+        <p class="fact-fig">127</p>
+        <p class="fact-note">Luxury apartments, three bedrooms each.</p>
+      </div>
+    </article>
+
+    <article class="fact fact-l" data-a=".64" data-b=".79">
+      <div class="fact-in">
+        <p class="fact-label">Each residence</p>
+        <p class="fact-fig">3 BHK</p>
+        <p class="fact-note">1,340 to 1,591 sq. ft.</p>
+      </div>
+    </article>
+
+    <article class="fact fact-r" data-a=".80" data-b=".94">
+      <div class="fact-in">
+        <p class="fact-label">The address</p>
+        <p class="fact-fig">1.43 acres</p>
+        <p class="fact-note">Egmore, at the heart of Chennai.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- An ink sheet with a keyhole cut out of it. Scaling the cut-out — not
+       the sheet — is what makes it read as moving through the hole rather
+       than the hole moving toward you. -->
+  <div class="keyhole" id="keyhole" aria-hidden="true">
+    <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100">
+      <defs>
+        <mask id="khmask">
+          <rect x="-500" y="-500" width="1100" height="1100" fill="#fff"/>
+          <!-- Seated at the start scale in the markup as well as in
+               hero.js: the sheet is on screen from first paint but the
+               animation does not run until the splash clears, and an
+               untransformed group renders at full size in between. -->
+          <g id="khhole" transform="translate(50,44.5) scale(0.22) translate(-50,-44.5)">
+            <circle cx="50" cy="40" r="9"/>
+            <polygon points="46.4,45 53.6,45 56.6,66 43.4,66"/>
+          </g>
+        </mask>
+      </defs>
+      <rect x="-500" y="-500" width="1100" height="1100"
+            fill="#0B0B0C" mask="url(#khmask)"/>
+    </svg>
   </div>
 
   <section class="curtain">
     <div class="curtain-inner">
-      <div class="eyebrow" data-reveal><span class="dots"><i></i><i></i></span> Chennai · Est. 2006 · RERA-Registered Developer</div>
-      <h1 data-reveal>Built on <span class="accent-g">Trust.</span><br>Designed for <span class="accent-b">Life.</span></h1>
-      <p class="hero-sub" data-reveal>Since 2006, RWD has been creating thoughtfully
-        planned homes and communities across Chennai &mdash; combining disciplined
-        execution, purposeful design and a relationship-first approach.</p>
-      <div class="hero-actions" data-reveal>
-        <a class="btn btn-solid" href="#projects">Explore Projects</a>
-        <a class="btn btn-ghost" href="#enquiry">Book a Site Visit</a>
+      <!-- A column, not a banner. Everything hangs off one left edge, with a
+           vertical hairline marking it. -->
+      <div class="ct-plate">
+        <p class="ct-eyebrow" data-reveal><span class="dots"><i></i><i></i></span>Chennai &middot; Est. 2006 &middot; RERA-Registered Developer</p>
+        <h1 data-reveal>Built on <em>Trust.</em><br>Designed for <em>Life.</em></h1>
+        <div class="ct-rule" data-reveal></div>
+        <p class="ct-sub" data-reveal>Since 2006, RWD has been creating thoughtfully
+          planned homes and communities across Chennai &mdash; combining disciplined
+          execution, purposeful design and a relationship-first approach.</p>
+        <div class="ct-act" data-reveal>
+          <a class="ct-btn ct-solid" href="#projects">Explore Projects</a>
+          <a class="ct-btn ct-line" href="#enquiry">Book a Site Visit</a>
+        </div>
       </div>
     </div>
   </section>
@@ -446,6 +542,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
        JavaScript; reveal.js zeroes them and counts them back up. -->
   <section class="stats">
     <div class="stats-inner">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> The Record</div>
       <div class="stat-band" data-reveal>
         <div class="stat"><div class="num"><span data-count="6500">6,500</span><em>+</em></div><div class="lbl">Happy Residents</div></div>
         <div class="stat"><div class="num"><span data-count="13.5" data-decimals="1">13.5</span><em>M</em></div><div class="lbl">Sq. Ft. Completed</div></div>
@@ -504,7 +601,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         </div>
         <div>
           <div class="eyebrow"><span class="dots"><i></i><i></i></span> Chairman's Message</div>
-          <p class="chair-quote" style="margin-top:22px">"As a home builder, the most important thing we build at RWD is a lasting <strong>relationship</strong> with you. Every venture begins with a relationship — and every relationship begins with <span class="b">trust</span> that relies on clear communication."</p>
+          <p class="chair-quote" style="margin-top:22px">As a home builder, the most important thing we build at RWD is a lasting <strong>relationship</strong> with you. Every venture begins with a relationship — and every relationship begins with <span class="b">trust</span> that relies on clear communication.</p>
           <div class="chair-meta">
             <div class="nm">Mr. W. S. Habib</div>
             <div class="rl">Chairman &amp; Managing Director, RWD</div>
@@ -1379,6 +1476,34 @@ function cardHTML(p){
   </a>`;
 }
 
+/* Drawn, not photographed. A plotted development gets a lattice of plots
+   either side of two avenues; anything else gets its own initial cut out in
+   outline. Both are obviously diagrams, which is the point — a card with no
+   render should look decided rather than unfinished, and it must never look
+   like a photograph of somewhere it is not. */
+function mark(p){
+  const plots = /plot/i.test(p.kind||'');
+  const glyph = plots
+    ? `<g class="og-plots">
+         <path d="M0 34H340M0 68H340M0 102H340M0 162H340M0 196H340"/>
+         <path d="M44 0V230M88 0V230M132 0V230M236 0V230M280 0V230M324 0V230"/>
+       </g>
+       <path class="og-ave" d="M0 132H340M186 0V230"/>`
+    : `<text class="og-init" x="170" y="150" text-anchor="middle">${(p.name||'R').replace(/^RWD\s*/,'').charAt(0)}</text>`;
+  return `<span class="og-mark" aria-hidden="true">
+    <svg viewBox="0 0 340 230" preserveAspectRatio="xMidYMid slice">${glyph}</svg>
+  </span>`;
+}
+
+/* The card was showing four lines when the project record held nine. These
+   are the same figures the project page opens with. */
+function miniFacts(p){
+  const f = (p.specs||[]).slice(0,3);
+  if(!f.length) return `<p class="og-spec">${p.spec||''}</p>`;
+  return `<ul class="og-mini">${
+    f.map(sp=>`<li><b>${sp[0]}</b><span>${sp[1]}</span></li>`).join('')}</ul>`;
+}
+
 /* The lead is whichever ongoing project actually has a render. Everything
    else stacks beside it, so adding a fourth never breaks the composition. */
 function ongoingHTML(){
@@ -1391,6 +1516,17 @@ function ongoingHTML(){
      it whatever it holds, so under-filling it just leaves a hole. */
   const facts = (lead.specs||[]).map(sp=>
     `<li><b>${sp[0]}</b><span>${sp[1]}</span></li>`).join('');
+
+  /* The card is as tall as the stacked pair beside it, and specs plus a RERA
+     line never reached the bottom of it. The amenities were in the project
+     record and shown nowhere on this page, so the hole is filled with the
+     thing a buyer actually reads next. Nine of twelve: enough to show the
+     range, short enough that the project page still has something to say. */
+  const amen = (lead.amenities||[]).length ? `
+        <div class="og-amen">
+          <p class="og-amen-h">On site</p>
+          <ul>${lead.amenities.slice(0,9).map(a=>`<li>${a}</li>`).join('')}</ul>
+        </div>` : '';
 
   const leadHTML = `
     <a class="og-lead rv" href="${lead.external || '#project/'+lead.id}"
@@ -1406,19 +1542,21 @@ function ongoingHTML(){
         ${lead.about ? `<p class="og-about">${lead.about}</p>` : ''}
         ${facts ? `<ul class="og-facts">${facts}</ul>` : ''}
         ${lead.rera ? `<p class="og-rera">${lead.rera}</p>` : ''}
+        ${amen}
         <span class="og-go">View project<i>→</i></span>
       </div>
     </a>`;
 
   const sideHTML = rest.map(p=>`
-    <a class="og-side rv${p.img ? ' has-shot' : ''}" href="${p.external || '#project/'+p.id}"
+    <a class="og-side rv${p.img ? ' has-shot' : ' has-mark'}" href="${p.external || '#project/'+p.id}"
        ${p.external ? 'target="_blank" rel="noopener"' : ''}>
       ${p.img ? `<img class="og-side-shot" src="${p.img}" alt="${p.name}" loading="lazy">
-                 <span class="og-side-scrim"></span>` : ''}
+                 <span class="og-side-scrim"></span>` : mark(p)}
       <p class="og-kind">${p.external ? 'Its own site' : 'Now selling'}</p>
       <h3>${p.name}</h3>
       <p class="og-loc">${p.loc}</p>
-      <p class="og-spec">${p.spec||''}</p>
+      ${p.tagline ? `<p class="og-line">${p.tagline}</p>` : ''}
+      ${p.img ? `<p class="og-spec">${p.spec||''}</p>` : miniFacts(p)}
       <span class="og-go">${p.external ? 'Visit project site' : 'View project'}<i>${p.external ? '↗' : '→'}</i></span>
     </a>`).join('');
 
@@ -1467,8 +1605,8 @@ function renderHome(){
   document.getElementById('home-completed').innerHTML =
     PROJECTS.filter(p=>['corniche','atlantis','palm'].includes(p.id)).map(cardHTML).join('');
   document.getElementById('testi-grid').innerHTML = TESTIMONIALS.map(t=>`
-    <div class="testi rv" style="background:var(--ink-soft);border-color:var(--line-dark);color:var(--white)">
-      <p class="q">"${t.q}"</p>
+    <div class="testi rv">
+      <p class="q">${t.q}</p>
       <div class="who"><span class="dots"><i></i><i></i></span><div><div class="nm">${t.nm}</div><div class="pj">${t.pj}</div></div></div>
     </div>`).join('');
 }
