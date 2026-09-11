@@ -649,38 +649,147 @@
 }
 
 
-/* ==== 9. Chennai footprint ===============================================
-   The chips were pills with a count in a circle. As a ruled list of places
-   with the count set beside each one in gold, the same data reads as an
-   index of holdings.
+/* ==== 9. Footprint =======================================================
+   Not a section: a scene. The map of Chennai and its corridors fills the
+   screen edge to edge and is held there (sticky, inside a track a little
+   under two screens tall) while the caption and its wash of the page's bone
+   give way and the view settles to fill the screen; then the page carries
+   on, and the map is the visitor's to move.
 ========================================================================= */
 
-#page-home .loc-rail{
-  display:grid; gap:0;
-  grid-template-columns:repeat(auto-fill, minmax(min(100%,260px), 1fr));
-  border-top:1px solid var(--rule);
+#page-home .tn-scene{ position:relative; height:170vh }
+#page-home .tn-stage{
+  position:sticky; top:0; height:100vh; height:100svh; overflow:hidden;
+  background:var(--bone-2);
 }
-#page-home .loc-chip{
-  display:flex; align-items:baseline; justify-content:space-between; gap:16px;
-  padding:clamp(17px,2.3vh,23px) clamp(4px,1vw,14px);
-  border:none; border-bottom:1px solid var(--rule);
-  background:transparent;
-  transition:padding-left .4s cubic-bezier(.22,.61,.36,1), color .3s ease;
-}
-#page-home .loc-chip:hover{
-  background:transparent; border-color:var(--gold);
-  padding-left:clamp(12px,1.8vw,26px);
-}
-#page-home .loc-chip span{
-  font:300 clamp(14px,1.05vw,16.5px)/1 var(--lux-sans); color:var(--ink-1);
-}
-#page-home .loc-chip b{
-  font:400 clamp(13px,1vw,15px)/1 var(--lux);
-  color:var(--gold); background:none; border-radius:0;
-  width:auto; height:auto; min-width:0; padding:0;
-  font-variant-numeric:tabular-nums;
+/* z-index:0 makes the map its own stacking context: Leaflet's panes carry
+   z-indexes up to 1000, and without this they would ride over the fixed
+   header. */
+#page-home .tn-map{ position:absolute; inset:0; z-index:0 }
+/* On a phone the action bar covers the foot of the screen; the zoom buttons
+   and the credit line sit above it. */
+@media (max-width:900px){
+  #page-home .tn-map .leaflet-bottom{ bottom:var(--bar-h, 0px) }
 }
 
+#page-home .tn-shade{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(90deg, rgba(243,240,233,.95) 0%, rgba(243,240,233,.8) 27%,
+             rgba(243,240,233,0) 54%);
+}
+@media (max-width:760px){
+  #page-home .tn-shade{
+    /* Solid well up past the caption's first line: a place name on the map
+       behind the section label reads as a typo in it. */
+    background:linear-gradient(0deg, rgba(243,240,233,.97) 0%, rgba(243,240,233,.93) 44%,
+               rgba(243,240,233,0) 64%);
+  }
+}
+
+/* The caption sits over the wash; clicks go through to the map. */
+#page-home .tn-captions{
+  position:absolute; z-index:2; top:0; bottom:0;
+  left:clamp(24px,5vw,84px); width:min(40vw,560px); pointer-events:none;
+}
+@media (max-width:760px){ #page-home .tn-captions{ left:22px; right:22px; width:auto } }
+#page-home .tn-cap{
+  position:absolute; left:0; right:0; top:50%;
+  transform:translateY(calc(-50% + var(--dy, 0px)));
+  will-change:transform, opacity;
+}
+@media (max-width:760px){
+  #page-home .tn-cap{ top:auto; bottom:calc(var(--bar-h, 0px) + 40px); transform:translateY(var(--dy, 0px)) }
+}
+#page-home .tn-cap-eyebrow{
+  display:flex; align-items:center; gap:11px; margin:0 0 clamp(14px,2vh,22px);
+  font:300 clamp(9.5px,.76vw,11px)/1 var(--lux-sans);
+  letter-spacing:.3em; text-transform:uppercase; color:var(--gold);
+}
+#page-home .tn-cap-eyebrow .dots{ gap:5px }
+#page-home .tn-cap-eyebrow .dots i{ width:6px; height:6px }
+#page-home .tn-cap h2{
+  margin:0; font:400 clamp(30px,3.8vw,62px)/1.06 var(--lux); color:var(--ink-1);
+  text-wrap:balance;
+}
+#page-home .tn-cap-text{
+  margin:clamp(16px,2.4vh,26px) 0 0; max-width:44ch;
+  padding-left:clamp(16px,1.6vw,26px); border-left:1px solid var(--gold);
+  font:300 clamp(14px,1.05vw,16.5px)/1.7 var(--lux-sans); color:var(--mute);
+}
+#page-home .tn-cap-count{
+  margin:clamp(14px,2vh,20px) 0 0;
+  font:300 11px/1.4 var(--lux-sans); letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
+}
+
+/* Pins in Google's red, since that is the red people read as "a place on a
+   map". */
+#page-home .tn-marker{ background:none; border:0 }
+#page-home .tn-marker svg{
+  display:block; overflow:visible;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.28));
+}
+#page-home .tn-marker path{ fill:#EA4335; stroke:#B31412; stroke-width:1.2 }
+#page-home .tn-marker circle{ fill:#8C1A10 }
+#page-home .tn-marker.is-soon path{ fill:#FFFFFF; stroke:#EA4335; stroke-width:2.4 }
+#page-home .tn-marker.is-soon circle{ fill:#EA4335 }
+/* Small at state scale (hero code sets .is-far below zoom 9), scaled from
+   the tip so each still points at its place. */
+#page-home .tn-marker svg{ transform-origin:50% 100%; transition:transform .25s ease }
+#page-home .tn-map.is-far .tn-marker svg{ transform:scale(.6) }
+
+/* A pin's card: the project's picture, its status, where and what it is.
+   With a mouse it comes up on hover (a Leaflet tooltip, so it never catches
+   the pointer) and the pin itself is the link; on a touch screen a tap
+   opens it as a popup, with the link in it. */
+#page-home .tn-map .tn-tip{
+  width:260px; padding:0; border:0; border-radius:2px; background:#fff;
+  white-space:normal;
+  box-shadow:0 22px 44px -16px rgba(28,22,16,.5), 0 2px 8px rgba(28,22,16,.14);
+}
+#page-home .tn-map .tn-pop .leaflet-popup-content-wrapper{ padding:0; border-radius:2px; overflow:hidden }
+#page-home .tn-map .tn-pop .leaflet-popup-content{ margin:0 }
+#page-home .tn-map .tn-pop a.leaflet-popup-close-button{
+  z-index:2; top:8px; right:8px; width:28px; height:28px; border-radius:50%;
+  font:400 20px/28px var(--lux-sans); color:#fff; background:rgba(20,16,12,.5);
+}
+#page-home .tn-card{ overflow:hidden; border-radius:2px; animation:tn-card-in .3s cubic-bezier(.22,.61,.36,1) both }
+@keyframes tn-card-in{ from{ opacity:0; transform:translateY(6px) } }
+#page-home .tn-card-media{ position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--ink-1) }
+#page-home .tn-card-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+#page-home .tn-card-media .og-mark{ opacity:1 }
+#page-home .tn-card-tag{
+  position:absolute; left:10px; top:10px; z-index:1;
+  display:inline-flex; align-items:center; gap:7px; padding:6px 10px 6px 9px;
+  background:rgba(20,16,12,.6); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  font:400 9.5px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase; color:#fff;
+}
+#page-home .tn-card-tag i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
+#page-home .tn-card-tag.is-soon i{ background:#EA4335 }
+#page-home .tn-card-body{ padding:14px 16px 16px }
+#page-home .tn-card-loc{
+  margin:0; font:400 9.5px/1.3 var(--lux-sans);
+  letter-spacing:.24em; text-transform:uppercase; color:var(--gold);
+}
+#page-home .tn-card-name{ margin:6px 0 0; font:400 21px/1.15 var(--lux); color:var(--ink-1) }
+#page-home .tn-card-spec{ margin:5px 0 0; font:300 12.5px/1.5 var(--lux-sans); color:var(--mute) }
+#page-home .tn-card-go{
+  display:inline-flex; align-items:center; gap:8px; margin-top:12px; text-decoration:none;
+  font:400 10.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+}
+#page-home .tn-card-go i{ font-style:normal }
+/* Coming-soon pins show their card but lead nowhere yet. */
+#page-home .tn-map .tn-marker.is-soon{ cursor:default }
+
+/* Without the map library the caption stands as an ordinary section. */
+#page-home .tn-scene.no-map{ height:auto }
+#page-home .tn-scene.no-map .tn-stage{
+  position:static; height:auto; background:none;
+  padding:clamp(84px,11vh,148px) clamp(24px,3.4vw,44px);
+}
+#page-home .tn-scene.no-map .tn-map,
+#page-home .tn-scene.no-map .tn-shade{ display:none }
+#page-home .tn-scene.no-map .tn-captions{ position:static; width:auto }
+#page-home .tn-scene.no-map .tn-cap{ position:static; transform:none }
 
 /* ==== 10. Landowners ===================================================== */
 
@@ -689,6 +798,45 @@
 #page-home .land p{
   font:300 clamp(14px,1.02vw,16px)/1.78 var(--lux-sans);
   color:var(--mute); max-width:52ch;
+}
+#page-home .land-lede{ margin-top:clamp(18px,2.4vh,26px) }
+/* Three ways in — land, talent and capital — a row each, the whole row the
+   link, numbered like the why list. */
+#page-home .land-ways{ list-style:none; margin:0; padding:0; border-top:1px solid var(--rule) }
+#page-home .land-ways li{ border-bottom:1px solid var(--rule) }
+#page-home .land-ways a{
+  display:grid; grid-template-columns:auto 1fr auto; gap:clamp(16px,2vw,30px);
+  align-items:baseline; padding:clamp(20px,3vh,30px) 0; color:inherit; text-decoration:none;
+}
+#page-home .lw-body{ display:grid; gap:6px }
+#page-home .lw-for{
+  font:400 10px/1.3 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold);
+}
+#page-home .lw-body b{
+  font:400 clamp(20px,1.7vw,26px)/1.15 var(--lux); color:var(--ink-1); transition:color .25s ease;
+}
+#page-home .lw-say{
+  font:300 clamp(13.5px,.98vw,15px)/1.7 var(--lux-sans); color:var(--mute); max-width:48ch;
+}
+/* Each row's action wears the site's solid button, so it reads as one at a
+   glance; pointing anywhere on the row turns it to the outline, as a solid
+   button does under the pointer. */
+#page-home .lw-go{
+  align-self:center; display:inline-flex; align-items:center; justify-content:center;
+  gap:12px; white-space:nowrap;
+  padding:clamp(14px,1.8vh,17px) clamp(20px,1.8vw,28px);
+  font:400 clamp(10.5px,.82vw,12px)/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  color:#F4F1EA; background:var(--ink-1); border:1px solid var(--ink-1);
+  transition:background .38s ease, color .38s ease;
+}
+#page-home .lw-go i{ font-style:normal; transition:transform .3s cubic-bezier(.22,.61,.36,1) }
+#page-home .land-ways a:hover .lw-body b{ color:var(--gold) }
+#page-home .land-ways a:hover .lw-go{ background:transparent; color:var(--ink-1) }
+#page-home .land-ways a:hover .lw-go i{ transform:translateX(4px) }
+#page-home .land-ways a:focus-visible{ outline:2px solid var(--gold); outline-offset:4px }
+@media (max-width:620px){
+  #page-home .land-ways a{ grid-template-columns:auto 1fr }
+  #page-home .lw-go{ grid-column:2; justify-self:start; margin-top:8px }
 }
 
 
@@ -814,7 +962,9 @@
   #page-home .group-strip.in li:nth-child(3){ animation-delay:.24s }
   #page-home .why.in li:nth-child(4),
   #page-home .group-strip.in li:nth-child(4){ animation-delay:.35s }
-  #page-home .why.in li:nth-child(5){ animation-delay:.46s }
+  #page-home .why.in li:nth-child(5),
+  #page-home .group-strip.in li:nth-child(5){ animation-delay:.46s }
+  #page-home .group-strip.in li:nth-child(6){ animation-delay:.57s }
 }
 
 @keyframes homeRise{

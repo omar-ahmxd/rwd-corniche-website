@@ -25,6 +25,19 @@
 
   var RATIO = 7314 / 5826;          // the plate's own aspect
 
+  /* The opening frame, measured off the framing asked for: in a 1720x1320
+     window the crown lands 41% of the way down the screen and the top floors
+     fill the rest. Sized off the width alone, a screen that is wide for its
+     height pushed the crown to the bottom edge and opened on empty sky. */
+  var CROWN    = 0.21;              // the crown's height on the plate, as a fraction of it
+  var CROWN_AT = 0.41;              // where it sits on the opening screen
+  var FLOORS   = 0.30;              // tower the opening must hold below it, as a fraction of the plate
+
+  /* How far a wide screen may pull back to fit those floors in. Past this
+     the plate's own edge comes into frame: with the tower centred at .49 the
+     plate has to be at least vw/.98 wide. */
+  var VISIBLE_MAX = 0.97;
+
   /* The sky line rides a little faster than the plate so it leaves the frame
      before the crown reaches it — parallax at parity would have the words
      still on screen when the timber arrives, and reading type over cladding
@@ -41,6 +54,9 @@
 
   var frame   = document.getElementById('frame');
   var plate   = document.getElementById('plate');
+  /* The plate and what lives on it (alive.js). This is what moves; the img
+     inside it only loads and fills it. */
+  var rig     = document.getElementById('rig') || plate;
   var track   = document.querySelector('.track');
   var keyhole = document.getElementById('keyhole');
   var hole    = document.getElementById('khhole');
@@ -70,7 +86,7 @@
   var still = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var ready = false, raf = 0, travel = 0;
+  var ready = false, raf = 0, travel = 0, lift = 0;
 
   /* ---- Layout -----------------------------------------------------------
      Width is set from the viewport rather than left to the image, because the
@@ -80,14 +96,32 @@
 
   function fit() {
     var vw = frame.clientWidth, vh = frame.clientHeight;
-    var w = vw / VISIBLE;
+    /* VISIBLE, unless that leaves too little of the tower on the opening
+       screen — then pulled back until FLOORS fit, as far as VISIBLE_MAX. */
+    var fitW = (1 - CROWN_AT) * vh / (FLOORS * RATIO);
+    var w = Math.max(vw / VISIBLE_MAX, Math.min(vw / VISIBLE, fitW));
     var h = w * RATIO;
 
-    plate.style.width = w + 'px';
-    plate.style.left  = Math.round(vw / 2 - w * TOWER_X) + 'px';
+    rig.style.width = w + 'px';
+    rig.style.left  = Math.round(vw / 2 - w * TOWER_X) + 'px';
 
     travel = Math.max(0, h - vh);
+    /* The sky above the crown that the opening skips, so the crown starts at
+       CROWN_AT rather than wherever the width put it. Never negative: a plate
+       pushed down would open on ink. */
+    lift = Math.max(0, Math.min(travel, h * CROWN - vh * CROWN_AT));
+    seatSky(h * CROWN - lift);
     place();
+  }
+
+  /* Centred in the band of sky between the header and the crown. Left to the
+     stylesheet where that band is too shallow to hold the block at all. */
+  function seatSky(crown) {
+    if (!sky) return;
+    var bar = document.querySelector('body>header');
+    var top = bar ? bar.offsetHeight : 0;
+    var room = crown - top - sky.offsetHeight;
+    sky.style.top = room > 0 ? Math.round(top + room / 2) + 'px' : '';
   }
 
   function progress() {
@@ -100,12 +134,14 @@
   function place() {
     if (!ready) return;
     var p = progress();
-    plate.style.transform = 'translate3d(0,' + (-p * travel).toFixed(2) + 'px,0)';
+    var run = travel - lift;          // the descent proper, from the opening frame
+    rig.style.transform =
+      'translate3d(0,' + (-(lift + p * run)).toFixed(2) + 'px,0)';
     if (elProg) elProg.style.width = (p * 100) + '%';
 
     if (sky) {
       sky.style.transform =
-        'translate3d(0,' + (-p * travel * SKY_RATE).toFixed(2) + 'px,0)';
+        'translate3d(0,' + (-p * run * SKY_RATE).toFixed(2) + 'px,0)';
       sky.style.opacity = p <= SKY_HOLD ? '1'
         : String(Math.max(0, 1 - (p - SKY_HOLD) / (SKY_OUT - SKY_HOLD)));
     }
@@ -155,7 +191,10 @@
      shape approaching rather than a threshold being crossed.
   ---------------------------------------------------------------------- */
 
-  var KEY_MS = 5200;
+  /* The opening proper, counted from the moment the key has turned. Shorter
+     than it was: the key's part now does the work of letting the shape
+     register as a keyhole before anything moves. */
+  var KEY_MS = 4200;
 
   /* The shape starts at the size a keyhole in a door actually is — about a
      hundred pixels tall — rather than as a half-screen stencil, and ends
@@ -165,55 +204,235 @@
      equal multiples per second feel like a constant rate, so adding a fixed
      amount of scale each frame from a small start would look like an
      explosion at the beginning and a crawl at the end. */
-  var KEY_FROM = 0.22;
+  var KEY_FROM = 0.15;
   var KEY_TO   = 53;
   var KEY_LOG  = Math.log(KEY_TO / KEY_FROM);
 
-  function setKey(s) {
+  /* The key's own size on the sheet, in the same terms, kept apart from the
+     hole's. The hole used to be drawn at this scale; it is smaller now, and
+     the key stays as it was, so it fits its lock the way a real one does —
+     not much narrower than the round it goes into. */
+  var KEY_SCALE = 0.22;
+
+  /* deg turns the hole about the centre of its round, which is where the
+     key's shaft sits: in a real lock the keyway is cut in the part that
+     turns with the key. */
+  function setKey(s, deg) {
     if (!hole) return;
     hole.setAttribute(
       'transform',
-      'translate(50,44.5) scale(' + s.toFixed(3) + ') translate(-50,-44.5)');
+      'translate(50,44.5) scale(' + s.toFixed(3) + ') translate(-50,-44.5)' +
+      (deg ? ' rotate(' + deg.toFixed(2) + ' 50 40)' : ''));
+  }
+
+  /* The keyway's angle: a quarter clockwise with the key's turn, on the same
+     curve, then back upright over the first half-second of the opening,
+     while the key is drawn and the hole is still small — so the camera goes
+     through an upright keyhole. Read at call time, so the timeline
+     constants further down are set by then. */
+  function keywayAt(ms) {
+    var io = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2; };
+    return 90 * io(band(ms, KEY_TURN)) * (1 - io(band(ms, [OPEN_AT, OPEN_AT + 500])));
   }
   /* Immediately, not when the animation starts: openKeyhole is held back
      until the splash has begun dissolving, and an untransformed group
      renders at full size in the meantime — which is the viewer watching the
      shape appear large and then shrink before it opens. */
+  /* How far below its drawn position the keyhole sits, in the sheet's
+     100-unit box. The drawing centres it at 44.5, a little high; 5 more
+     puts it at the middle of the screen. Set on a wrapper, so the hole's
+     own transform — the scale and the turn — is left alone. */
+  var KEY_DROP = 5;
+  var drop = document.getElementById('khdrop');
+  if (drop) drop.setAttribute('transform', 'translate(0,' + KEY_DROP + ')');
   setKey(KEY_FROM);
 
   function litSky() { if (sky) sky.classList.add('in'); }
 
+  /* ---- The key ----------------------------------------------------------
+     "Every home begins" above the keyhole, "with a key" below it, and a key
+     that glides in, seats and turns before the opening starts. Times are ms
+     from the moment the sheet is on screen.
+  ---------------------------------------------------------------------- */
+
+  var intro = document.getElementById('khintro');
+  var key   = document.getElementById('khkey');
+
+  /* The line round the keyhole is written on a letter at a time along its
+     curve, so each letter gets its own tspan and its own moment: the top
+     line first, then the bottom, done before the key turns. */
+  /* A word wrapped in the markup ("key", in .kh-hl) keeps its class on each
+     of its letters, so it can be set apart. */
+  [].forEach.call(document.querySelectorAll('.kh-arc textPath'), function (tp, line) {
+    var parts = [], n = 0;
+    [].forEach.call(tp.childNodes, function (node) {
+      parts.push({ text: node.textContent, cls: node.nodeType === 1 ? node.getAttribute('class') || '' : '' });
+    });
+    tp.textContent = '';
+    parts.forEach(function (part) {
+      for (var i = 0; i < part.text.length; i++) {
+        var c = part.text.charAt(i);
+        var ch = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+        ch.textContent = c;
+        if (c !== ' ') {
+          ch.setAttribute('class', ('kh-ch ' + part.cls).trim());
+          /* One steady hand across both lines, done by about 2.35s, so
+             "key" holds in gold while the key turns, before the opening
+             carries the line away. */
+          ch.style.transitionDelay = (line ? 1.3 + n * 0.085 : 0.15 + n * 0.085).toFixed(3) + 's';
+          n++;
+        }
+        tp.appendChild(ch);
+      }
+    });
+  });
+
+  var KEY_IN    = [600, 2000];      // the glide, decelerating into the lock
+  var KEY_TURN  = [2150, 2700];     // a quarter turn
+  var OPEN_AT   = 2750;             // the opening starts as the turn completes
+  var KEY_GLIDE = 2.2;              // how far it travels, in key-lengths
+
+  /* How much nearer the building comes while the opening runs. The hole is
+     the near thing and the tower the far one, so a hole racing open over a
+     tower that only creeps forward is what reads as moving through a door,
+     rather than a shape growing on a flat picture. Spent mostly while the
+     hole is small: by the time the opening reaches the edge of the screen
+     the plate is back to within a few pixels of covering it. */
+  var PUSH = 0.10;
+
+  /* The sheet is drawn in a 100-unit box sliced to cover the screen, so
+     where the hole sits in pixels follows from the viewport alone. Handed to
+     the stylesheet as custom properties; it does the layout. */
+  var khGeom = null;                // the hole in pixels, for the key in the round
+
+  function seatKey() {
+    if (!intro || !keyhole) return;
+    var vw = keyhole.clientWidth, vh = keyhole.clientHeight;
+    var s  = Math.max(vw, vh) / 100;
+    var ox = (vw - 100 * s) / 2, oy = (vh - 100 * s) / 2;
+    function at(y) { return oy + (44.5 + KEY_DROP + (y - 44.5) * KEY_FROM) * s; }
+    var cx = ox + 50 * s, r = 9 * KEY_FROM * s;
+    /* h is the key's reference size — the height the hole had when the
+       key was sized to it — not the hole's own height any more. */
+    var ref = 35 * KEY_SCALE * s;
+    khGeom = { vw: vw, vh: vh, cx: cx, cy: at(40), h: ref };
+    var st = intro.style;
+    /* The ring the line is set round: centred on the keyhole, and sized
+       from the key rather than the hole — the band of letters (r=70 in the
+       ring's 200-unit box) sits 1.3 key-sizes out, clear of the bow. */
+    st.setProperty('--kh-cx',   cx + 'px');
+    st.setProperty('--kh-mid',  (at(31) + at(66)) / 2 + 'px');
+    st.setProperty('--kh-ring', ref * 1.3 * 200 / 70 + 'px');
+    st.setProperty('--kh-cy',  at(40) + 'px');       // the centre of the round, where the key goes in
+    /* Just inside the rim, so the key vanishes into the hole rather than
+       into the sheet beside it — without drawing a pale key over pale sky. */
+    st.setProperty('--kh-rim', (cx - 0.85 * r) + 'px');
+    /* Long enough that the openwork in the bow reads, not just its outline. */
+    st.setProperty('--kh-kw',  ref * 2.3 + 'px');
+    st.transformOrigin = cx + 'px ' + at(44.5) + 'px';
+    /* In the plate's own box. The push composes after the descent's
+       translate, so only the horizontal term needs the plate's offset. */
+    rig.style.transformOrigin =
+      (cx - (parseFloat(rig.style.left) || 0)) + 'px ' + at(44.5) + 'px';
+  }
+
+  function band(ms, b) { return Math.max(0, Math.min(1, (ms - b[0]) / (b[1] - b[0]))); }
+
+  var flat = document.getElementById('khflat');
+  var turned = -1;
+
+  function playKey(ms) {
+    if (!key) return;
+    var g = band(ms, KEY_IN);
+    var r = band(ms, KEY_TURN);
+    var glide = 1 - Math.pow(1 - g, 3);
+    r = r < 0.5 ? 4 * r * r * r : 1 - Math.pow(2 - 2 * r, 3) / 2;
+    var gone = Math.max(0, Math.min(1, (ms - OPEN_AT) / 280));
+    key.style.opacity = String(Math.min(1, g / 0.35) * (1 - gone));
+    /* It settles a touch further in as it turns, which is the click. */
+    key.style.transform =
+      'translateX(' + ((-(1 - glide) * KEY_GLIDE + r * 0.04) * 100).toFixed(2) + '%)';
+    /* A quarter turn about its own shaft. The shaft and collar are turned
+       stock and keep their section; only the flat castings, bow and bit,
+       close up to an edge. Squashed about the shaft line, y=52 in the key's
+       own units, and never quite to nothing: edge-on, a casting is still a
+       sliver of metal. */
+    var k = Math.max(0.06, Math.cos(r * Math.PI / 2));
+    if (flat && k !== turned) {
+      turned = k;
+      flat.setAttribute('transform',
+        'translate(0 52) scale(1 ' + k.toFixed(3) + ') translate(0 -52)');
+    }
+  }
+
+  /* Before the splash starts to lift, so nothing moves behind the keyhole
+     as it clears. */
+  function primeKey() {
+    if (!keyhole || !hole || still) return;
+    seatKey();
+    window.addEventListener('resize', seatKey);
+    rig.style.scale = String(1 - PUSH);
+  }
+
   function openKeyhole(done) {
     if (!keyhole || !hole || still) {
       if (keyhole) keyhole.hidden = true;
+      if (intro) intro.hidden = true;
       litSky();
       return done();
     }
 
+    if (intro) intro.classList.add('on');
+
+    /* The key in the round if three.js arrived and WebGL is there; the flat
+       key otherwise. key3d.js draws its own frames when asked, on this
+       clock, so the two can never drift apart. */
+    var round = !!(window.rwdKey && window.rwdKey.ok && intro &&
+                   window.rwdKey.start(intro));
+    if (round && key) key.style.display = 'none';
+
     var t0 = 0;
     function step(now) {
       if (!t0) t0 = now;
-      var t = Math.min(1, (now - t0) / KEY_MS);
-      /* A hold, then a rush. The shape sits nearly still for the first two
-         seconds so it registers as a keyhole, drifts open through the
-         middle, and only accelerates hard at the end — which is where the
-         sense of passing through actually comes from.
+      var ms = now - t0;
+      if (!round) playKey(ms);
+      else if (ms < OPEN_AT + 320) window.rwdKey.frame(ms, khGeom);
 
-         The exponent is lower than it was because the growth is now
-         geometric: t^5 on top of an exponential curve held the shape at a
-         dot for four seconds and then crossed the whole screen in one. 3.2
-         puts the moment the opening clears the corners at t=0.9, which is
-         exactly where the sheet starts fading — no dead beat at the end
-         with the ink already gone and the clock still running. */
-      var e = Math.pow(t, 3.2);
+      var t = Math.max(0, Math.min(1, (ms - OPEN_AT) / KEY_MS));
+      /* A rush at the end, which is where the sense of passing through
+         actually comes from. The growth is geometric, so the exponent sits
+         low; it was 3.2 when the shape had to hold at a dot for two seconds
+         to register as a keyhole, which is now the key's job. */
+      var e = Math.pow(t, 2.4);
       /* While the opening is still committing, so the words resolve as the
          threshold is crossed rather than after it — but late enough that the
          1.2s fade is not spent behind ink. */
       if (t > 0.70) litSky();
-      setKey(KEY_FROM * Math.exp(KEY_LOG * e));
+      setKey(KEY_FROM * Math.exp(KEY_LOG * e), keywayAt(ms));
+      rig.style.scale = String(1 - PUSH * Math.pow(1 - e, 3));
+      /* Eyes adjusting to the day as the door opens (alive.js), on this
+         clock. */
+      if (window.rwdAlive) window.rwdAlive.intro({ t: t });
+      /* The line rides the push past the viewer: it grows away from the
+         hole as it fades, so it is passed rather than switched off. */
+      if (intro && t > 0) {
+        var u = Math.min(1, t / 0.4);
+        intro.style.opacity = String(1 - u);
+        intro.style.transform = 'scale(' + (1 + 0.3 * u * u).toFixed(4) + ')';
+      }
       keyhole.style.opacity = t > 0.90 ? String((1 - t) / 0.10) : '1';
       if (t < 1) requestAnimationFrame(step);
-      else { keyhole.hidden = true; done(); }
+      else {
+        keyhole.hidden = true;
+        if (intro) intro.hidden = true;
+        if (round) window.rwdKey.stop();
+        window.removeEventListener('resize', seatKey);
+        rig.style.scale = '';
+        rig.style.transformOrigin = '';
+        /* After the push is cleared, so the held camera starts from rest. */
+        if (window.rwdAlive) window.rwdAlive.settle();
+        done();
+      }
     }
     requestAnimationFrame(step);
   }
@@ -337,6 +556,7 @@
   Promise.all([loadPlate(), fonts, titleDone]).then(function () {
     ready = true;
     fit();
+    primeKey();
 
     document.documentElement.classList.remove('booting');
     if (elBoot) {

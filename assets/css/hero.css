@@ -24,11 +24,58 @@
 /* Deliberately wider than the viewport — the overflow is what there is to
    descend through. Width and offset are set by hero.js from the measured
    position of the tower. */
-.plate{
+.rig{
   position:absolute; top:0;
-  max-width:none; height:auto; display:block;
   transform:translate3d(0,0,0);
   will-change:transform;
+}
+.plate{ display:block; width:100%; max-width:none; height:auto }
+
+/* ---- What lives on the plate (alive.js) ---------------------------------
+   Both sized to the plate and masked by alive.js with maps keyed off the
+   plate itself: the clouds to its sky, the glint to its building. */
+.clouds, .glint{
+  position:absolute; inset:0; pointer-events:none;
+  -webkit-mask-size:100% 100%; mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+}
+/* A band of cloud along the top of the plate, tiled across and drifting.
+   Two tiles to the loop, so it comes round seamlessly. */
+.clouds{
+  opacity:0; transition:opacity 2.4s ease;
+  background-repeat:repeat-x; background-size:50% 30%; background-position:0 1%;
+  mix-blend-mode:screen;
+  animation:kh-drift 180s linear infinite;
+}
+.clouds.on{ opacity:.55 }
+@keyframes kh-drift{ from{ background-position:0% 1% } to{ background-position:200% 1% } }
+
+/* Sun across the facade: a soft band that sweeps once every thirteen
+   seconds and is otherwise not there. */
+.glint{
+  opacity:0; mix-blend-mode:screen;
+  background:linear-gradient(105deg, rgba(255,240,214,0) 42%,
+             rgba(255,240,214,.42) 50%, rgba(255,240,214,0) 58%) no-repeat;
+  background-size:250% 100%; background-position:130% 0;
+}
+.glint.on{ animation:kh-glint 13s ease-in-out infinite }
+@keyframes kh-glint{
+  0%   { opacity:0; background-position:130% 0 }
+  3%   { opacity:1 }
+  24%  { opacity:1; background-position:-30% 0 }
+  27%  { opacity:0; background-position:-30% 0 }
+  100% { opacity:0; background-position:-30% 0 }
+}
+@media (prefers-reduced-motion:reduce){ .clouds, .glint{ display:none } }
+
+/* Daylight flooding in as you step through the door. A warm white screened
+   over the whole picture — it lifts every channel together, so a bright
+   sky stays a sky instead of clipping to cyan. alive.js drives its
+   opacity, and it is otherwise not there. */
+.veil{
+  position:absolute; inset:0; pointer-events:none;
+  background:#FFF3E2; mix-blend-mode:screen;
+  opacity:0; will-change:opacity;
 }
 
 
@@ -39,10 +86,10 @@
    Its own two faces, not the site's: Archivo Black is a workhorse and reads
    as signage. A Didone at this size reads as expensive — the whole effect is
    the stroke contrast, so it wants size and a hairline rule under it, and
-   nothing else. Set full-span with even margins: 78% of the width, dropped to
-   14% of the height: the crown tops out 21% of the way down the plate, so
-   the block has to finish above that line at every viewport it can be read
-   at, header bar included.
+   nothing else. Set full-span with even margins, 78% of the width. The block
+   has to finish above the crown at every viewport it can be read at, header
+   bar included, so hero.js centres it in the band of sky between the two;
+   14% is only where it sits if that band is too shallow to hold it.
 ------------------------------------------------------------------------- */
 :root{
   --lux:'Playfair Display', 'Times New Roman', Georgia, serif;
@@ -69,7 +116,11 @@
 
 .sky-line{
   margin:0;
-  font:400 clamp(30px, 7.0vw, 132px)/.98 var(--lux);
+  /* Capped by height as well: a wide, short screen has the width for 7vw
+     but not the sky above the crown to put it in. The cap gives way faster
+     than the screen does, because the header takes the same 68px off a
+     short screen as a tall one. */
+  font:400 clamp(30px, min(7.0vw, 12vh - 30px), 132px)/.98 var(--lux);
   letter-spacing:.005em;
   text-shadow:0 2px 46px rgba(11,11,12,.30);
 }
@@ -123,8 +174,8 @@
 
 /* ---- The fact rail ------------------------------------------------------
    Four screens of scrolling with a column of empty sky down either side of
-   the tower. Corniche's own numbers go in it, one at a time, alternating
-   sides, each timed to the part of the building it describes.
+   the tower. RWD's own story goes in it — the company, not the building
+   on screen — one card at a time, alternating sides.
 
    Opacity and drift are driven straight off the scroll rather than by a CSS
    transition on a class: a card that fades on a timer after a threshold is
@@ -216,7 +267,12 @@
 html{ scrollbar-width:none; -ms-overflow-style:none }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar{ width:0; height:0; display:none }
-body{ overflow-x:hidden }
+/* clip, not hidden: overflow-x:hidden turns the body into a scroll container
+   of its own, and position:sticky anywhere on the page then sticks to that
+   box — which never scrolls — so nothing sticks at all (the footprint map,
+   the project sheet's title rail). clip trims the same overflow without
+   making a scroll container. hidden stays as the fallback. */
+body{ overflow-x:hidden; overflow-x:clip }
 
 /* ---- The keyhole --------------------------------------------------------
    An ink sheet with the shape cut out of it, sitting above the plate and
@@ -230,6 +286,71 @@ body{ overflow-x:hidden }
 .keyhole[hidden]{ display:none }
 .keyhole svg{ width:100%; height:100%; display:block }
 #khhole{ fill:#000 }          /* black in the mask = cut away */
+/* ---- The key -----------------------------------------------------------
+   Above the sheet, below the header. hero.js measures the hole and hands
+   its position over as custom properties; everything here hangs off them,
+   so the line and the key stay seated on the hole at any viewport.
+------------------------------------------------------------------------- */
+.kh-intro{
+  position:fixed; inset:0; z-index:61;
+  pointer-events:none;
+  color:#F3F0E9;
+  will-change:transform, opacity;
+}
+
+/* The line, set round the keyhole, in the sky line's face and in its
+   italic — the hand it would be written in. Everything inside is in the
+   ring's own units, so the words scale with it. */
+.kh-ring{
+  position:absolute;
+  width:var(--kh-ring); height:var(--kh-ring);
+  left:calc(var(--kh-cx) - var(--kh-ring) / 2);
+  top:calc(var(--kh-mid) - var(--kh-ring) / 2);
+  overflow:visible;
+}
+.kh-arc{
+  fill:currentColor;
+  font:italic 400 21px var(--lux);
+  letter-spacing:.02em;
+  /* A little air between the words: on a curve the gaps close up on the
+     inside of the ring, and the italic leans them together further. */
+  word-spacing:.2em;
+}
+
+/* Written on a letter at a time, left to right along each curve: hero.js
+   gives every letter its own tspan and its own delay. The top line first,
+   then the bottom, done just before the key turns. */
+.kh-ch{ fill-opacity:0; transition:fill-opacity .45s ease }
+.kh-intro.on .kh-ch{ fill-opacity:1 }
+
+/* "key", set apart in polished gold — the metal of the key turning above
+   it, with a glint travelling across the word (the gradient is in the
+   ring's defs) — and a size up. Plain gold where the gradient can't
+   resolve. */
+.kh-hl{ fill:url(#kh-gold) #CBAE80; font-size:24px }
+
+/* Everything right of the rim is inside the lock. */
+.kh-keyway{
+  position:absolute; inset:0;
+  clip-path:inset(0 calc(100% - var(--kh-rim)) 0 0);
+}
+/* The key in the round (key3d.js), when WebGL is there. Full screen, so the
+   camera can put the key anywhere between the eye and the hole. */
+.kh-3d{ position:absolute; inset:0; width:100%; height:100%; display:block }
+
+/* The flat key, which plays when it is not. Cast gold, the one warm object
+   on the ink. Seated with the bit and most
+   of the shaft past the rim; hero.js starts it back along the shaft line
+   and glides it home. The viewBox is 320 x 116 and centred on the shaft,
+   so centring the box on the hole's round centres the shaft on it. */
+.kh-key{
+  position:absolute;
+  width:var(--kh-kw); height:calc(var(--kh-kw) * .3625);
+  left:calc(var(--kh-rim) - var(--kh-kw) * .65);
+  top:calc(var(--kh-cy) - var(--kh-kw) * .18125);
+  overflow:visible; opacity:0;
+  will-change:transform, opacity;
+}
 
 /* ---- Preloader ----------------------------------------------------------
    Above everything, including the header. Nothing behind it is worth seeing
@@ -1237,13 +1358,15 @@ header.solid .mobile-menu a.active{ color:var(--green-deep) }
 #r2:checked ~ .rt-tabs label[for=r2],
 #r3:checked ~ .rt-tabs label[for=r3],
 #r4:checked ~ .rt-tabs label[for=r4],
-#r5:checked ~ .rt-tabs label[for=r5]{ color:var(--ink) }
+#r5:checked ~ .rt-tabs label[for=r5],
+#r6:checked ~ .rt-tabs label[for=r6]{ color:var(--ink) }
 
 #r1:checked ~ .rt-tabs label[for=r1]::after,
 #r2:checked ~ .rt-tabs label[for=r2]::after,
 #r3:checked ~ .rt-tabs label[for=r3]::after,
 #r4:checked ~ .rt-tabs label[for=r4]::after,
-#r5:checked ~ .rt-tabs label[for=r5]::after{ transform:scaleX(1) }
+#r5:checked ~ .rt-tabs label[for=r5]::after,
+#r6:checked ~ .rt-tabs label[for=r6]::after{ transform:scaleX(1) }
 
 /* The inputs are off-screen but still focusable, so the keyboard ring has to
    be put back on the label they control. */
@@ -1251,14 +1374,16 @@ header.solid .mobile-menu a.active{ color:var(--green-deep) }
 #r2:focus-visible ~ .rt-tabs label[for=r2],
 #r3:focus-visible ~ .rt-tabs label[for=r3],
 #r4:focus-visible ~ .rt-tabs label[for=r4],
-#r5:focus-visible ~ .rt-tabs label[for=r5]{ outline:2px solid var(--green); outline-offset:-2px }
+#r5:focus-visible ~ .rt-tabs label[for=r5],
+#r6:focus-visible ~ .rt-tabs label[for=r6]{ outline:2px solid var(--green); outline-offset:-2px }
 
 .rt-p{ display:none }
 #r1:checked ~ .rt-panels .p1,
 #r2:checked ~ .rt-panels .p2,
 #r3:checked ~ .rt-panels .p3,
 #r4:checked ~ .rt-panels .p4,
-#r5:checked ~ .rt-panels .p5{ display:grid }
+#r5:checked ~ .rt-panels .p5,
+#r6:checked ~ .rt-panels .p6{ display:grid }
 
 /* ---- Form --------------------------------------------------------------- */
 .f{
@@ -2083,18 +2208,19 @@ header.solid .mobile-menu a.active{ color:var(--green-deep) }
 
 
 /* ---- Beyond RWD ---------------------------------------------------------
-   Four marks in a row on the page ground, the way the group is shown on
-   rwd.in. No cards, no captions: every one of these logos already contains
-   its own company name and strapline, so anything set underneath repeats it.
+   The group's marks in a row on the page ground, the way the group is shown
+   on rwd.in. No cards, no captions: every one of these logos already
+   contains its own company name and strapline, so anything set underneath
+   repeats it.
 
-   The row is centred on a shared optical baseline because the four marks have
+   The row is centred on a shared optical baseline because the marks have
    very different proportions — NXG is squarish, Wavoo is tall, the two Ramky
-   marks are wide.
+   marks are wide. Columns go down to 150px so six still sit on one row.
 ------------------------------------------------------------------------- */
 .group-strip{
   list-style:none; margin:0; padding:0;
   display:grid; gap:clamp(28px,5vw,72px);
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
   align-items:center; justify-items:center;
 }
 .group-strip li{ display:grid; place-items:center; width:100% }
@@ -2105,10 +2231,16 @@ header.solid .mobile-menu a.active{ color:var(--green-deep) }
      of desaturation stops them sitting on a brighter patch than the page. */
   mix-blend-mode:multiply;
 }
+/* The others carry a wide white margin inside their files; Vistawh's runs
+   edge to edge, so at the same box it reads twice their weight. Held down
+   to sit level with them. */
+.group-strip img[src$="vistawh.png"]{ max-width:min(100%,175px) }
 
 @media (max-width:640px){
   .group-strip{ grid-template-columns:repeat(2,1fr); gap:34px }
   .group-strip img{ max-height:92px }
+  /* A mark left on its own in the last row is centred under the pair. */
+  .group-strip li:last-child:nth-child(odd){ grid-column:1 / -1 }
 }
 
 
