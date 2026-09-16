@@ -111,10 +111,10 @@
 #page-home .block-head{
   display:block;
   margin-bottom:clamp(42px,6vh,78px);
+  /* The padding stays — it is what sets the head off from the block under
+     it — but the rule that used to close it is gone. */
   padding-bottom:clamp(24px,3.2vh,38px);
-  border-bottom:1px solid var(--rule);
 }
-#page-home .band-dark .block-head{ border-bottom-color:var(--rule-i) }
 
 /* The one head whose second element is a button rather than a paragraph. */
 #page-home .block-head:has(> .btn){

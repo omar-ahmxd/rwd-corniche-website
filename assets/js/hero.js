@@ -88,6 +88,35 @@
 
   var ready = false, raf = 0, travel = 0, lift = 0;
 
+  /* ---- The bar waits for the door ---------------------------------------
+     The key travels into the lock and the opening takes the screen; until it
+     has, there is no page for a header to sit on and the bar over the plate
+     is just furniture in front of the shot. It is held one height above the
+     top edge for the length of the intro and dropped as the threshold is
+     crossed — CSS owns the movement, this owns the moment.
+
+     Marked on <html> from here rather than written into the markup, so the
+     bar is only ever hidden when the intro is actually going to play: a
+     reduced-motion visit, a page with no keyhole in it, or a script that
+     never arrives all leave the bar exactly where it has always been. The
+     preloader is over the whole screen at this point, so nothing of this is
+     visible as a change of mind.
+  ---------------------------------------------------------------------- */
+
+  var barHeld = !!(keyhole && hole && !still);
+  if (barHeld) document.documentElement.classList.add('key-intro');
+
+  function dropBar() {
+    if (!barHeld) return;
+    barHeld = false;
+    document.documentElement.classList.remove('key-intro');
+  }
+
+  /* Whatever happens to the sequence below — a plate that never decodes, a
+     three.js that never arrives — the bar comes back. It is the site's
+     navigation; it does not get to be lost with the intro. */
+  setTimeout(dropBar, 12000);
+
   /* ---- Layout -----------------------------------------------------------
      Width is set from the viewport rather than left to the image, because the
      magnification is the point: the plate is deliberately wider than the
@@ -565,7 +594,12 @@
     }
     /* The keyhole opens as the splash dissolves, not after it. */
     setTimeout(function () {
-      openKeyhole(function () { rotateHint(); autoplay(); });
+      openKeyhole(function () {
+        /* A beat after the threshold, so the bar arrives into the descent
+           rather than racing the opening for the same moment. */
+        setTimeout(dropBar, 180);
+        rotateHint(); autoplay();
+      });
     }, 620);
   });
 

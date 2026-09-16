@@ -22,10 +22,9 @@
        and Playfair. The bar looked like another site's chrome sitting on
        this one.
 
-   What does the separating now is a gold hairline rather than a colour
-   change. That is the cheaper and better instrument: it works on any ground,
-   it is one pixel, and it leaves the drama to the two states that already
-   have it — frosted over the descent, ink over the dark bands.
+   The bar separated itself from the page with a gold hairline for a while.
+   That line is gone as well: the bar is one brown plate meeting the page with
+   no seam, and the colour is what does the separating.
 
    The RWD dots stay green and blue throughout. A brand mark is not a colour
    scheme, and the one thing on this page nobody gets to restyle is the logo.
@@ -57,22 +56,60 @@
    and the phone bar, and the same material as the building the whole hero
    descends. It sits a shade warmer and lighter than the ink band under it,
    so the bar reads as a plate lying on the page rather than as a hole
-   punched through it — and the gold hairline finishes the edge.
+   punched through it.
 
    The frost over the descent warms with it. A cold grey veil over a plate
    that is mostly timber and evening light was the wrong temperature; nobody
    would name it, but it is the reason the bar looked stuck on.
 ------------------------------------------------------------------------- */
 
-body>header{ background:rgba(43,33,26,.42) }
+/* The bar no longer changes material under itself. It was frosted over the
+   scroll film, bark over the dark bands and paper everywhere else; it is now
+   bark from the top of the descent to the footer, on every page. One colour
+   is stated here on the bare element rather than on `.plate`, so the bar is
+   already brown in the first painted frame — before nav.js has run, and with
+   no state left that could put paper or frost back.
 
-body>header.plate{
+   backdrop-filter goes with it. hero.css blurs what is behind the bar for the
+   frosted state; behind an opaque plate that blur is invisible and still
+   costs a composited pass on every scrolled frame. */
+
+body>header,
+body>header.plate,
+body>header.solid{
   background:var(--bark-bar);
-  border-bottom-color:rgba(203,174,128,.26);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  border-bottom-color:transparent;
 }
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  body>header{ background:rgba(43,33,26,.82) }
+
+/* ---- The bar arrives ----------------------------------------------------
+   The key travels into the lock, the opening takes the screen, and only then
+   is there a page for a header to sit on. For the length of that sequence the
+   bar is held one height above the top edge; hero.js drops it as the
+   threshold is crossed, and it comes down on the same curve the opening uses.
+
+   Held by a class hero.js puts on <html>, not by a timer here, so the drop
+   cannot drift from the moment it belongs to — and the bar is only ever
+   hidden when the intro is actually going to play. A reduced-motion visit, a
+   page with no keyhole in it, or a script that never arrives all leave the
+   bar exactly where it has always been.
+------------------------------------------------------------------------- */
+
+body>header{
+  transition:transform .78s cubic-bezier(.22,.61,.36,1);
 }
+html.key-intro body>header{
+  transform:translateY(-100%);
+  /* Nothing to click at while it is off screen, and nothing for a tab key to
+     land on either. */
+  pointer-events:none; visibility:hidden;
+  transition:none;
+}
+
+/* hero.css slides this panel down from above as the paper state arrives, in
+   --ink. There is no paper state any more, but an open drawer still shows it,
+   so it is made of the same bark as the bar in front of it. */
+body>header::after{ background:var(--bark-bar) }
 
 /* The panel hangs off the bar, so it is made of the same thing. */
 body>header:not(.solid) .sub{
@@ -97,9 +134,6 @@ body>header:not(.solid) .mobile-menu a.active{ color:var(--gold-lt) }
    `solid` is the state on paper — everywhere that is not the descent and not
    a dark band.
 ------------------------------------------------------------------------- */
-
-body>header.solid{ border-bottom-color:var(--bar-rule) }
-body>header.solid::after{ background:var(--bar) }
 
 body>header.solid .brand .wordmark{ color:var(--bar-on) }
 body>header.solid .brand .lock-tag{ color:#8A857B }
