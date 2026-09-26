@@ -1,4 +1,9 @@
 node_modules/
+
+# Astro build output and generated types.
+dist/
+.astro/
+
 .DS_Store
 Thumbs.db
 *.log
@@ -20,3 +25,12 @@ Thumbs.db
 /artifact
 /_backup/
 /_source/
+
+# Client annotations and review screenshots. The rules above are root-anchored
+# so a subfolder of them slipped through; this catches it wherever it sits.
+/changes/
+
+# The 42.6MP Corniche plate the hero was cut from. 24MB, referenced by
+# nothing — the hero ships the resized hero-lg-r2.jpg. Keep it out of history.
+/public/assets/media/RWD Corniche Day Hi res.jpg.jpeg
+/public/assets/media/rwd logo.jpeg

@@ -1,0 +1,10 @@
+---
+/* A section of the project sheet: its rule, its label, its anchor. The id the
+   rail's nav scrolls to is derived here rather than written twice. */
+interface Props { id: string; label: string }
+const { id, label } = Astro.props;
+---
+<section class="pj-sec" id={`s-${id}`}>
+  <div class="pj-rule"><span set:html={label} /><i></i></div>
+  <slot />
+</section>

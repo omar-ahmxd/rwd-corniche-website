@@ -1,0 +1,377 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/project/Section.astro';
+import Provisional from '../../components/project/Provisional.astro';
+
+/* One route, fourteen pages, one per markdown file. This is the whole SEO
+   fix: `/projects/rwd-waterfront-kolathur/` is a real URL with its own
+   <title>, its own description and its own structured data, which
+   `#project/waterfront` could never be. */
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects
+    /* A project with its own domain is linked out to, not duplicated here. */
+    .filter((p) => !p.data.external)
+    .map((p) => ({ params: { slug: p.data.slug }, props: { entry: p } }));
+}
+
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+
+const statusLabel = { ongoing: 'Now Selling', upcoming: 'Coming Soon', completed: 'Delivered' }[p.status];
+const shortName = p.name.replace(/^RWD\s*/, '');
+const isProvisional = (id: string) => p.provisional.includes(id);
+
+const title = p.seoTitle ?? `${p.name} — ${p.kind} in ${p.loc}, ${p.locality}`;
+const description =
+  p.seoDescription ??
+  `${p.name}: ${p.spec ?? p.kind} in ${p.loc}, ${p.locality}.${p.rera ? ` RERA ${p.rera}.` : ''} View floor plans, amenities and location, or book a site visit.`;
+
+const photos = [...p.gallery.site, ...p.gallery.renders, ...p.gallery.amenities];
+
+/* Structured data. The Residence block is what can win a rich result for a
+   project name; the FAQPage block is what wins the expandable answers, and it
+   only works because the questions live in the content file as data rather
+   than as markup. */
+const schema: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Residence',
+    name: p.name,
+    description,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    ...(photos.length && { image: photos.slice(0, 6) }),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: p.loc,
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    ...(p.geo && {
+      geo: { '@type': 'GeoCoordinates', latitude: p.geo.lat, longitude: p.geo.lng },
+    }),
+    ...(p.specs.length && {
+      additionalProperty: p.specs.map(([value, name]) => ({
+        '@type': 'PropertyValue', name, value,
+      })),
+    }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: new URL('/projects/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: p.name },
+    ],
+  },
+];
+
+if (p.faqs.length) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: p.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+
+/* The rail's on-this-page nav and the sheet below it are generated from one
+   list, so they cannot drift apart — the same discipline the old renderDetail
+   used, kept. */
+const sections = [
+  { id: 'overview',     label: 'Overview',            on: true },
+  { id: 'reasons',      label: 'Why this project',    on: p.reasons.length > 0 },
+  { id: 'availability', label: 'Availability & Price', on: p.availability.length > 0 },
+  { id: 'plans',        label: 'Floor Plans',         on: p.plans.length > 0 },
+  { id: 'amenities',    label: 'Features & Amenities', on: p.amenities.length > 0 },
+  { id: 'specifications', label: 'Specifications',    on: p.specifications.length > 0 },
+  { id: 'location',     label: 'Location',            on: Boolean(p.mapEmbed) },
+  { id: 'gallery',      label: 'Gallery',             on: photos.length > 0 },
+  ...p.videos.map((v, i) => ({ id: `film${i}`, label: v.label, on: true })),
+  { id: 'construction', label: 'Construction Updates', on: p.construction.length > 0 },
+  { id: 'downloads',    label: 'Downloads',           on: p.downloads.length > 0 },
+  { id: 'faqs',         label: 'FAQ',                 on: p.faqs.length > 0 },
+  { id: 'enquire',      label: 'Enquire',             on: true },
+].filter((s) => s.on);
+
+const STATE_LABEL = { available: 'Available', 'few-left': 'Few left', 'sold-out': 'Sold out' };
+const monthName = (m: string) =>
+  new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base
+  title={title}
+  description={description}
+  nav="projects"
+  image={p.img ?? photos[0]}
+  css={['/assets/css/pages.css', '/assets/css/project.css']}
+  schema={schema}
+>
+<article class="pj">
+  <header class:list={['pj-hero', { 'has-shot': Boolean(p.img) }]}>
+    {p.img && (
+      <>
+        <img class="pj-plate" src={p.img} alt={`${p.name}, ${p.loc}`} />
+        <div class="pj-scrim"></div>
+      </>
+    )}
+    <div class="pj-hero-in">
+      <a class="pj-back" href="/projects/">← All projects</a>
+      <p class="pj-status"><i></i>{statusLabel} · {p.loc}</p>
+      <h1><em>RWD</em>{shortName}</h1>
+      {p.tagline && <p class="pj-tag">{p.tagline}</p>}
+    </div>
+  </header>
+
+  {p.specs.length > 0 && (
+    <div class="pj-facts">
+      {p.specs.map(([value, label]) => (
+        <div class="pj-fact"><b>{value}</b><span>{label}</span></div>
+      ))}
+    </div>
+  )}
+
+  <div class="pj-body">
+    <aside class="pj-rail">
+      <dl>
+        <dt>Location</dt><dd>{p.loc}</dd>
+        <dt>Status</dt><dd>{statusLabel}</dd>
+        {p.spec && (<><dt>Product</dt><dd>{p.spec}</dd></>)}
+        <dt>Price</dt><dd>{p.price}</dd>
+        {p.possession && (<><dt>Possession</dt><dd>{p.possession}</dd></>)}
+      </dl>
+      <nav class="pj-nav" aria-label="On this page">
+        <ul>{sections.map((s) => <li><button type="button" data-go={s.id}>{s.label}</button></li>)}</ul>
+      </nav>
+      <div class="pj-act">
+        <a class="pj-call" href="tel:+914440094009">Call sales · 044 4009 4009</a>
+      </div>
+      {p.rera && <p class="pj-rera">TN RERA No: {p.rera}</p>}
+    </aside>
+
+    <div class="pj-main">
+      <Section id="overview" label="Overview">
+        <div class="pj-lede"><Content /></div>
+      </Section>
+
+      {p.reasons.length > 0 && (
+        <Section id="reasons" label="Why this project">
+          <ol class="pj-reasons">{p.reasons.map((r) => <li>{r}</li>)}</ol>
+        </Section>
+      )}
+
+      {p.availability.length > 0 && (
+        <Section id="availability" label="Availability & Price">
+          <Provisional when={isProvisional('availability')} />
+          <table class="pj-avail">
+            <thead><tr><th>Configuration</th><th>Area</th><th>Price</th><th>Status</th></tr></thead>
+            <tbody>
+              {p.availability.map((u) => (
+                <tr>
+                  <td data-th="Configuration"><b>{u.config}</b></td>
+                  <td data-th="Area">{u.area}</td>
+                  <td data-th="Price">{u.price ?? p.price}</td>
+                  <td data-th="Status">
+                    <span class:list={['pj-pill', u.state]}>
+                      {STATE_LABEL[u.state]}{u.units !== undefined && u.state !== 'sold-out' ? ` · ${u.units}` : ''}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="pj-note">Availability moves daily. Confirm current inventory and the
+            payment plan with the sales desk before you book.</p>
+        </Section>
+      )}
+
+      {p.plans.length > 0 && (
+        <Section id="plans" label="Floor Plans">
+          <p class="pj-note">Each opens full size in a new tab; areas are indicative and
+            subject to the approved drawings.</p>
+          <div class="pj-plans">
+            {p.plans.map((pl) => (
+              <a class="pj-plan" href={pl.img} target="_blank" rel="noopener">
+                <img src={pl.img} alt={`${p.name} — ${pl.label}`} loading="lazy" />
+                <span>{pl.label}{pl.area ? ` · ${pl.area}` : ''}</span>
+              </a>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {p.amenities.length > 0 && (
+        <Section id="amenities" label="Features & Amenities">
+          <Provisional when={isProvisional('amenities')} note="Grouping carried over from the old site — RWD to confirm the categories." />
+          <div class="pj-groups">
+            {p.amenities.map((g) => (
+              <div class="pj-group">
+                <h3>{g.group}</h3>
+                <ul class="pj-amen">{g.items.map((a) => <li>{a}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {p.specifications.length > 0 && (
+        <Section id="specifications" label="Specifications">
+          <Provisional when={isProvisional('specifications')} />
+          <dl class="pj-specs">
+            {p.specifications.map((s) => (<><dt>{s.head}</dt><dd>{s.body}</dd></>))}
+          </dl>
+        </Section>
+      )}
+
+      {p.mapEmbed && (
+        <Section id="location" label="Location">
+          <p class="pj-note">{p.name} is in {p.loc}. Drag the map to look around the neighbourhood.</p>
+          <div class="pj-map">
+            <iframe src={p.mapEmbed} title={`Map showing ${p.name}, ${p.loc}`}
+              loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          {p.geo && (
+            <a class="pj-dir" target="_blank" rel="noopener"
+               href={`https://www.google.com/maps/search/?api=1&query=${p.geo.lat},${p.geo.lng}`}>
+              Open in Google Maps ↗
+            </a>
+          )}
+          {p.nearby.length > 0 && (
+            <>
+              <Provisional when={isProvisional('nearby')} note="Landmarks are correct; drive times are not yet confirmed by RWD." />
+              <div class="pj-groups pj-near">
+                {p.nearby.map((g) => (
+                  <div class="pj-group">
+                    <h3>{g.group}</h3>
+                    <ul>
+                      {g.items.map((it) => (
+                        <li>{it.name}{it.mins !== undefined && <span class="pj-mins">{it.mins} min</span>}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </Section>
+      )}
+
+      {photos.length > 0 && (
+        <Section id="gallery" label="Gallery">
+          {(['site', 'renders', 'amenities'] as const).map((k) =>
+            p.gallery[k].length > 0 && (
+              <div class="pj-galgroup">
+                <h3>{{ site: 'Actual site', renders: 'Renders', amenities: 'Amenities' }[k]}</h3>
+                <div class="pj-shots">
+                  {p.gallery[k].map((g, i) => (
+                    <figure class:list={['pj-shot', { lead: i === 0 && k === 'renders' }]}>
+                      <img src={g} alt={`${p.name} — ${k} ${i + 1}`} loading="lazy" />
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )
+          )}
+        </Section>
+      )}
+
+      {p.videos.map((v, i) => (
+        <Section id={`film${i}`} label={v.label}>
+          <div class="pj-film">
+            <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+              title={`${p.name} ${v.label}`} loading="lazy" allowfullscreen
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </Section>
+      ))}
+
+      {p.construction.length > 0 && (
+        <Section id="construction" label="Construction Updates">
+          <Provisional when={isProvisional('construction')} />
+          <ol class="pj-timeline">
+            {p.construction.map((c) => (
+              <li>
+                <span class="pj-when">{monthName(c.month)}</span>
+                <div class="pj-what">
+                  <p class="pj-mile">{c.milestone}</p>
+                  {c.percent !== undefined && (
+                    <div class="pj-bar"><i style={`width:${c.percent}%`}></i><b>{c.percent}%</b></div>
+                  )}
+                  {c.gated
+                    ? <p class="pj-gate">Site photographs for this month are available to
+                        RWD customers. <a href="/customer/">Sign in to view →</a></p>
+                    : c.photos.length > 0 && (
+                        <div class="pj-shots">
+                          {c.photos.map((u, i) => (
+                            <figure class="pj-shot">
+                              <img src={u} alt={`${p.name} — ${monthName(c.month)} progress ${i + 1}`} loading="lazy" />
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+
+      {p.downloads.length > 0 && (
+        <Section id="downloads" label="Downloads">
+          <div class="pj-dl">
+            {p.downloads.map((d) => (
+              <a class:list={['pj-dl-item', { gated: d.gated }]}
+                 href={d.gated ? `/enquiry/?want=${encodeURIComponent(d.label)}&project=${p.slug}` : d.file}>
+                <b>{d.label}</b>
+                <span>{d.gated ? 'Share your details to download' : 'Download'}</span>
+              </a>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {p.faqs.length > 0 && (
+        <Section id="faqs" label="Frequently asked">
+          <div class="pj-faqs">
+            {p.faqs.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <section class="pj-sec pj-close" id="s-enquire">
+        <div class="pj-rule"><span>Enquire</span><i></i></div>
+        <h2>Come and see <em>{shortName}.</em></h2>
+        <p>Book a site visit, or talk to the sales desk about availability,
+          payment plans and possession.</p>
+        <div class="pj-close-act">
+          <a class="btn btn-solid" href={`/enquiry/?project=${p.slug}`}>Book a Site Visit</a>
+          <a class="btn btn-dark" target="_blank" rel="noopener"
+             href="https://api.whatsapp.com/send?phone=919500018201">WhatsApp</a>
+        </div>
+      </section>
+
+      <section class="pj-legal">
+        {p.rera && <p><b>TN RERA No:</b> {p.rera} · Verify on the TN RERA portal.</p>}
+        <p>Images marked as renders are artist's impressions. Plans, areas,
+          specifications and amenities are indicative and subject to the
+          approved drawings and to change by the competent authority. This is
+          the official RWD website; RWD is not responsible for information
+          offered on any other site.</p>
+      </section>
+    </div>
+  </div>
+</article>
+
+<script src="/assets/js/project-nav.js" is:inline></script>
+</Base>

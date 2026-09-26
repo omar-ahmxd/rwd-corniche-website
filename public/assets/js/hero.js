@@ -77,7 +77,6 @@
   var elBoot = document.getElementById('boot');
   var elFill = document.getElementById('bootfill');
   var elPct  = document.getElementById('bootpct');
-  var elProg = document.getElementById('progfill');
   var elRot  = document.getElementById('rotate');
   var elRotT = document.getElementById('rotatetext');
 
@@ -166,7 +165,6 @@
     var run = travel - lift;          // the descent proper, from the opening frame
     rig.style.transform =
       'translate3d(0,' + (-(lift + p * run)).toFixed(2) + 'px,0)';
-    if (elProg) elProg.style.width = (p * 100) + '%';
 
     if (sky) {
       sky.style.transform =

@@ -1,0 +1,62 @@
+---
+import { projectHref } from '../lib/urls';
+import type { CollectionEntry } from 'astro:content';
+
+/* Brief §02: "Make RWD project cards informative; do not force users to open
+   every project just to understand the basics." So the card carries status,
+   product, size and RERA — not just a name and a photograph. */
+interface Props { project: CollectionEntry<'projects'>['data'] }
+const { project: p } = Astro.props;
+
+const href = projectHref(p);
+const isExternal = Boolean(p.external);
+const statusLabel = { ongoing: 'Ongoing', upcoming: 'Coming Soon', completed: 'Completed' }[p.status];
+const shot = p.thumb ?? p.img ?? p.gallery.renders[0] ?? p.gallery.site[0];
+const initial = p.name.replace(/^RWD\s*/, '').charAt(0);
+const isPlots = /plot/i.test(p.kind);
+---
+<a class="proj-card rv" href={href}
+   target={isExternal ? '_blank' : undefined}
+   rel={isExternal ? 'noopener' : undefined}>
+  {shot ? (
+    <div class="proj-media">
+      <img src={shot} alt={p.name} loading="lazy" />
+      <span class:list={['proj-status', p.status === 'ongoing' ? 'on' : 'done']}><i></i>{statusLabel}</span>
+    </div>
+  ) : (
+    /* Drawn, not photographed. A card with no render should look decided
+       rather than unfinished, and must never look like a photograph of
+       somewhere it is not. */
+    <div class:list={['proj-media', 'type-card', p.typeCard]} data-initial={initial}>
+      <span class:list={['proj-status', p.status === 'ongoing' ? 'on' : 'done']}><i></i>{statusLabel}</span>
+      <span class="tc-loc">{p.loc}</span>
+      <span class="og-mark" aria-hidden="true">
+        <svg viewBox="0 0 340 230" preserveAspectRatio="xMidYMid slice">
+          {isPlots ? (
+            <>
+              <g class="og-plots">
+                <path d="M0 34H340M0 68H340M0 102H340M0 162H340M0 196H340" />
+                <path d="M44 0V230M88 0V230M132 0V230M236 0V230M280 0V230M324 0V230" />
+              </g>
+              <path class="og-ave" d="M0 132H340M186 0V230" />
+            </>
+          ) : (
+            <text class="og-init" x="170" y="150" text-anchor="middle">{initial}</text>
+          )}
+        </svg>
+      </span>
+    </div>
+  )}
+  <div class="proj-body">
+    <h3>{p.name}</h3>
+    <div class="loc">{p.loc}</div>
+    {p.spec && <div class="spec">{p.spec}</div>}
+    <div class="proj-meta">
+      <span>{p.price}</span>
+      {p.rera && <span class="proj-rera">RERA {p.rera.split('·')[0].trim()}</span>}
+    </div>
+    <span class="go">
+      {isExternal ? <>Visit Project Site <span class="ext-badge">↗ external</span></> : 'View Project'}
+    </span>
+  </div>
+</a>

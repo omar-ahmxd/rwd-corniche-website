@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Descent from '../components/home/Descent.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const all = await getCollection('projects');
+const ongoing = all.filter((p) => p.data.status === 'ongoing').map((p) => p.data);
+const featured = all
+  .filter((p) => ['rwd-corniche-egmore', 'rwd-atlantis-nungambakkam', 'rwd-palm-medavakkam'].includes(p.data.slug))
+  .map((p) => p.data);
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'RWD',
+  legalName: 'Ramky Wavoo Developers Pvt. Ltd.',
+  url: 'https://www.rwd.in/',
+  slogan: 'Builds Lasting Relationships',
+  foundingDate: '2006',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Level 5, Diamond Dune, #323, Poonamallee High Road, Aminjikarai',
+    addressLocality: 'Chennai',
+    postalCode: '600029',
+    addressRegion: 'Tamil Nadu',
+    addressCountry: 'IN',
+  },
+  contactPoint: [{
+    '@type': 'ContactPoint',
+    telephone: '+91-44-4009-4009',
+    contactType: 'sales',
+    areaServed: 'IN',
+    availableLanguage: ['en', 'ta'],
+  }],
+  sameAs: [
+    'https://www.facebook.com/rwd.ind',
+    'https://twitter.com/rwdchennai',
+    'https://www.youtube.com/channel/UCWIf-0nKxnmUGEe2VqGqjzA',
+  ],
+}];
+---
+<Base
+  title="RWD — Builds Lasting Relationships | Property Developers in Chennai"
+  description="RWD builds apartments, villas and plotted communities across Chennai. Since 2006 — thoughtfully planned homes, disciplined delivery and a relationship-first approach."
+  nav="home"
+  css={['/assets/css/hero.css', '/assets/css/home.css', '/assets/css/pages.css']}
+  schema={schema}
+>
+<Descent />
+
+<section class="page" id="page-home-rest">
+  <section class="block">
+    <div class="block-head">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Ongoing</div>
+        <h2>Places we are shaping now.</h2>
+      </div>
+    </div>
+    <div class="proj-grid">
+      {ongoing.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="block-head">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Delivered</div>
+        <h2>Built, handed over, lived in.</h2>
+      </div>
+      <a class="btn btn-line" href="/projects/">All projects</a>
+    </div>
+    <div class="proj-grid">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+</section>
+
+<!-- Leaflet, for the footprint map on a real OpenStreetMap base. -->
+<!-- three.js, for the key in the round. A module, so it loads in parallel and
+     never holds the page up; hero.js looks for it when the keyhole opens and
+     plays the flat SVG key if it is not there. -->
+<script type="importmap" is:inline>
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="/assets/js/key3d.js" is:inline></script>
+<script src="/assets/js/alive.js" is:inline></script>
+<script src="/assets/js/hero.js" is:inline></script>
+</Base>

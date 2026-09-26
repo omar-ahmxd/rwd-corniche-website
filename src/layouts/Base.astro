@@ -1,0 +1,104 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /* Which primary nav item is lit. */
+  nav?: string;
+  /* Open Graph image, absolute or site-relative. Real estate links are shared
+     on WhatsApp more than anywhere else, and a link with no card is a link
+     nobody taps — the old site had no og: tags at all. */
+  image?: string;
+  /* Stylesheets this page needs beyond the shell. Keeping them per-page is
+     the reason a content page no longer downloads the 2185-line hero.css. */
+  css?: string[];
+  /* JSON-LD blocks. Rendered into <head> as application/ld+json. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  nav = '',
+  image = '/assets/media/hero/hero-lg-r2.jpg',
+  css = [],
+  schema = [],
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta name="theme-color" content="#0B0B0C" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RWD" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="en_IN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+  rel="stylesheet"
+/>
+
+<link rel="stylesheet" href="/assets/css/shell.css" />
+{css.map((href) => <link rel="stylesheet" href={href} />)}
+<!-- Last of the shell: the header, the Projects panel, the drawer and the
+     phone action bar. Scoped to body>header and those two bars, so it reaches
+     no content and can safely sit after the page's own sheet. -->
+<link rel="stylesheet" href="/assets/css/chrome.css" />
+
+{schema.map((block) => (
+  <script type="application/ld+json" set:html={JSON.stringify(block)} />
+))}
+</head>
+<body>
+<Header nav={nav} />
+
+<main>
+  <slot />
+</main>
+
+<Footer />
+
+<!-- Brief: non-negotiable. Most sales traffic arrives on a phone from
+     WhatsApp, campaigns and search, and the next action has to be one thumb
+     away on every page. -->
+<nav class="actionbar" aria-label="Quick contact">
+  <a href="tel:+914440094009">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+    Call
+  </a>
+  <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4m-3.3 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4z"/></svg>
+    WhatsApp
+  </a>
+  <a href="/enquiry/" class="ab-cta">Enquire</a>
+</nav>
+
+<script src="/assets/js/nav.js" is:inline></script>
+<script src="/assets/js/reveal.js" is:inline></script>
+</body>
+</html>

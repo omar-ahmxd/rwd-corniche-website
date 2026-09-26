@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const all = await getCollection('projects');
+const projects = all.map((p) => p.data).sort((a, b) => {
+  const rank = { ongoing: 0, upcoming: 1, completed: 2 };
+  return rank[a.status] - rank[b.status] || a.name.localeCompare(b.name);
+});
+
+/* Brief §07: filter by type, status and location. The filtering itself is a
+   few lines of client script over the rendered cards — every card is in the
+   HTML, so the list is fully crawlable and works with JavaScript off. */
+const kinds = [...new Set(projects.map((p) => p.kind))].sort();
+const locs = [...new Set(projects.map((p) => p.loc))].sort();
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'RWD Projects',
+  url: new URL('/projects/', Astro.site).href,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.name,
+      url: p.external ?? new URL(`/projects/${p.slug}/`, Astro.site).href,
+    })),
+  },
+}];
+---
+<Base
+  title="Projects in Chennai — Apartments, Plots & Villas | RWD"
+  description="Explore RWD's apartments, plotted communities and villa projects across Chennai and its growth corridors. Filter by location, property type and status."
+  nav="projects"
+  css={['/assets/css/pages.css']}
+  schema={schema}
+>
+<section class="page-hero">
+  <div class="inner">
+    <p class="eyebrow"><span class="dots"><i></i><i></i></span>Projects</p>
+    <h1>Find your next RWD address.</h1>
+    <p class="sub">Explore apartments, plotted communities and upcoming developments
+      across Chennai and its growth corridors. Filter by location, property type
+      and project status to find the right fit.</p>
+  </div>
+</section>
+
+<section class="block">
+  <form class="proj-filter" id="proj-filter">
+    <label>Property type
+      <select name="kind">
+        <option value="all">All types</option>
+        {kinds.map((k) => <option value={k}>{k}</option>)}
+      </select>
+    </label>
+    <label>Location
+      <select name="loc">
+        <option value="all">All locations</option>
+        {locs.map((l) => <option value={l}>{l}</option>)}
+      </select>
+    </label>
+    <label>Status
+      <select name="status">
+        <option value="all">Any status</option>
+        <option value="ongoing">Ongoing</option>
+        <option value="completed">Completed</option>
+      </select>
+    </label>
+    <p class="proj-count" aria-live="polite"><b id="proj-n">{projects.length}</b> projects</p>
+  </form>
+
+  <div class="proj-grid" id="all-projects">
+    {projects.map((p) => (
+      <div class="proj-slot" data-kind={p.kind} data-loc={p.loc} data-status={p.status}>
+        <ProjectCard project={p} />
+      </div>
+    ))}
+  </div>
+  <p class="proj-empty" id="proj-empty" hidden>No projects match that combination.
+    <button type="button" id="proj-reset">Clear the filters</button></p>
+</section>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('proj-filter');
+    var slots = Array.prototype.slice.call(document.querySelectorAll('.proj-slot'));
+    var count = document.getElementById('proj-n');
+    var empty = document.getElementById('proj-empty');
+    if (!form) return;
+
+    function apply() {
+      var k = form.kind.value, l = form.loc.value, s = form.status.value, n = 0;
+      slots.forEach(function (el) {
+        var ok = (k === 'all' || el.dataset.kind === k)
+              && (l === 'all' || el.dataset.loc === l)
+              && (s === 'all' || el.dataset.status === s);
+        el.hidden = !ok;
+        if (ok) n++;
+      });
+      count.textContent = n;
+      empty.hidden = n > 0;
+    }
+
+    form.addEventListener('change', apply);
+    document.getElementById('proj-reset').addEventListener('click', function () {
+      form.reset();
+      apply();
+    });
+
+    /* The homepage finder hands its choice over in the query string, so
+       /projects/?kind=Plots&loc=Oragadam opens already filtered — and unlike
+       the old one-shot global, it survives a reload and can be shared. */
+    var q = new URLSearchParams(location.search);
+    ['kind', 'loc', 'status'].forEach(function (f) {
+      var v = q.get(f);
+      if (v && form[f].querySelector('option[value="' + CSS.escape(v) + '"]')) form[f].value = v;
+    });
+    if (q.toString()) apply();
+  }());
+</script>
+</Base>

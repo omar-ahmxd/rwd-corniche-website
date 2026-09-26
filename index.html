@@ -306,6 +306,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- Last, and scoped entirely to #page-home: the home page redesign wins over
      both the inline sheet and hero.css without raising specificity anywhere. -->
 <link rel="stylesheet" href="assets/css/home.css">
+<!-- The same system on the About page, scoped entirely to #page-about. -->
+<link rel="stylesheet" href="assets/css/about.css">
+<!-- Projects, the project sheet, Careers, Contact, Book a Site Visit and the
+     footer, on the same system. -->
+<link rel="stylesheet" href="assets/css/pages.css">
 <!-- The header, the Projects panel, the drawer and the phone action bar. Last,
      and scoped to body>header and those two bars, so it reaches no content. -->
 <link rel="stylesheet" href="assets/css/chrome.css">
@@ -885,43 +890,48 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </section>
 
 <!-- ================= ABOUT ================= -->
+<!-- On the home page's terms: bone and bark, one gold accent, Playfair over
+     Jost, hairlines instead of boxes, one left edge. about.css holds all of
+     it, scoped to #page-about. -->
 <section class="page" id="page-about">
   <article class="ab">
 
-    <!-- Reversed opening, bottom-set, the same language the project sheet
-         uses — so arriving here from a project feels like the same site. -->
-    <section class="ab-hero">
-      <!-- RWD Lemongraz at Ambattur — delivered, and Times Business Awards
-           Most Sustainable Project of the Year 2021. Corniche is the home
-           page's hero, so About gets a different building. Dusk-toned, so it
-           sits on the ink ground without a scrim doing the work.
+    <!-- A spread rather than a banner: the words on bark, the building bled
+         to the right edge. RWD Lemongraz at Ambattur — delivered, and Times
+         Business Awards Most Sustainable Project of the Year 2021. The render
+         is portrait, so it is given a column, never the full width.
 
-           Cropped above the parked cars in the source render: their number
-           plates read EVERMOTION, the 3D asset library they came from. -->
+         Cropped above the parked cars in the source render: their number
+         plates read EVERMOTION, the 3D asset library they came from. -->
+    <section class="ab-hero">
+      <div class="ab-hero-words">
+        <div class="ab-plate">
+          <p class="ab-eyebrow"><span class="dots"><i></i><i></i></span>About RWD &middot; Chennai &middot; Est. 2006</p>
+          <h1>Relationships built into <em>every square foot.</em></h1>
+          <div class="ab-rule"></div>
+          <p class="ab-sub">A Chennai-based developer creating residential
+            communities, premium homes and plotted developments &mdash; with a
+            focus on thoughtful planning, disciplined delivery and long-term
+            customer value.</p>
+        </div>
+      </div>
       <figure class="ab-shot">
         <img src="assets/media/about-lemongraz.jpg"
-             alt="RWD Lemongraz at dusk, Ambattur, Chennai" loading="lazy">
+             alt="RWD Lemongraz at dusk, Ambattur, Chennai">
         <figcaption>RWD Lemongraz &middot; Ambattur</figcaption>
       </figure>
-      <div class="ab-in">
-        <p class="ab-kicker"><i></i>Chennai &middot; Established 2006</p>
-        <h1>Relationships built into<br><em>every square foot.</em></h1>
-        <p class="ab-sub">A Chennai-based developer creating residential
-          communities, premium homes and plotted developments &mdash; with a
-          focus on thoughtful planning, disciplined delivery and long-term
-          customer value.</p>
-      </div>
     </section>
 
-    <!-- The year sits in the margin, so the eye meets the date before the
-         paragraph that explains it. -->
-    <section class="ab-open">
-      <div class="ab-in ab-open-in">
-        <p class="ab-margin">1997</p>
-        <div class="ab-open-text">
-          <div class="pj-rule"><span>Our story</span><i></i></div>
-          <p class="ab-big">RWD&rsquo;s story is rooted in a simple belief:
-            real estate is ultimately a relationship business.</p>
+    <!-- The year the story reaches back to stands behind it as an outline,
+         the device the home page's legacy band uses. -->
+    <section class="block ab-story">
+      <div class="ab-head rv">
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Our Story</div>
+        <h2>Real estate is, in the end, <em>a relationship business.</em></h2>
+      </div>
+      <div class="ab-story-body rv">
+        <p class="ab-story-year" aria-hidden="true">1997</p>
+        <div class="ab-story-text">
           <p>The journey began with hands-on development experience in Chennai
             in 1997 and evolved into the formation of RWD in 2006. Over the
             years, the brand has worked across multiple residential formats and
@@ -937,92 +947,119 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       </div>
     </section>
 
-    <!-- The spine. -->
-    <section class="ab-time">
-      <div class="ab-in">
-        <div class="pj-rule"><span>The journey</span><i></i></div>
-        <ol class="ab-rail">
-        <li><p class="ab-year">1997</p><h3>Roots</h3><p class="ab-j-say">Real-estate roots established through Wavoo Realty &amp; Investments &mdash; hands-on market and execution experience in Chennai.</p></li>
-        <li><p class="ab-year">2006</p><h3>RWD founded</h3><p class="ab-j-say">RWD established, marking a new phase of scaled residential development.</p></li>
-        <li><p class="ab-year">2012</p><h3>Platform widens</h3><p class="ab-j-say">The development platform expands through NXG Homes, widening product and market experience.</p></li>
-        <li><p class="ab-year">2024</p><h3>Next phase</h3><p class="ab-j-say">Focused growth: brand consolidation, sharper project selection and technology-enabled processes.</p></li>
-        </ol>
-        <p class="ab-caveat">Entity descriptions and dates are pending legal
-          and corporate confirmation.</p>
+    <!-- The same four figures the home page counts up. -->
+    <section class="ab-record">
+      <div class="ab-record-in">
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> The Record</div>
+        <div class="ab-figs" data-reveal>
+          <div><p class="ab-fig"><span data-count="6500">6,500</span><em>+</em></p><p class="ab-fig-l">Happy Residents</p></div>
+          <div><p class="ab-fig"><span data-count="13.5" data-decimals="1">13.5</span><em>M</em></p><p class="ab-fig-l">Sq. Ft. Completed</p></div>
+          <div><p class="ab-fig"><span data-count="15">15</span><em>+</em></p><p class="ab-fig-l">Years of Trust</p></div>
+          <div><p class="ab-fig"><span data-count="200">200</span><em>+</em></p><p class="ab-fig-l">Premium Projects</p></div>
+        </div>
       </div>
     </section>
 
-    <!-- Three panels, stepped down rather than sitting in a flat row. -->
-    <section class="ab-pvm">
-      <div class="ab-in ab-pvm-in">
-        <div><p class="ab-p-lbl">Our purpose</p><p>To create places that
-          improve everyday living and generate long-term value for customers,
-          partners and the communities around them.</p></div>
-        <div><p class="ab-p-lbl">Vision</p><p>To be a trusted, future-ready
-          real-estate developer known for thoughtful urban development,
-          disciplined execution and lasting stakeholder relationships.</p></div>
-        <div><p class="ab-p-lbl">Mission</p><p>To identify the right
-          opportunities, plan with purpose, execute with rigour, communicate
-          transparently and continuously improve through technology, measurable
-          goals and customer feedback.</p></div>
+    <!-- The spine: one gold hairline, a mark on it for every year. -->
+    <section class="block ab-time">
+      <div class="ab-head rv">
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> The Journey</div>
+        <h2>From Chennai roots <em>to the next phase.</em></h2>
       </div>
+      <ol class="ab-rail rv">
+        <li><p class="ab-year">1997</p><h3>Roots</h3><p>Real-estate roots established through Wavoo Realty &amp; Investments &mdash; hands-on market and execution experience in Chennai.</p></li>
+        <li><p class="ab-year">2006</p><h3>RWD founded</h3><p>RWD established, marking a new phase of scaled residential development.</p></li>
+        <li><p class="ab-year">2012</p><h3>Platform widens</h3><p>The development platform expands through NXG Homes, widening product and market experience.</p></li>
+        <li><p class="ab-year">2024</p><h3>Next phase</h3><p>Focused growth: brand consolidation, sharper project selection and technology-enabled processes.</p></li>
+      </ol>
+      <p class="ab-caveat">Entity descriptions and dates are pending legal
+        and corporate confirmation.</p>
     </section>
 
-    <section class="ab-vals">
-      <div class="ab-in">
-        <div class="pj-rule"><span>Values</span><i></i></div>
-        <ul class="ab-values">
-        <li><span class="ab-v-n">01</span>
-          <h3>Integrity</h3><p>Do what we say, document what we commit, and protect the long-term trust attached to the RWD name.</p></li>
-        <li><span class="ab-v-n">02</span>
-          <h3>Transparency</h3><p>Communicate clearly with customers, partners, employees and stakeholders.</p></li>
-        <li><span class="ab-v-n">03</span>
-          <h3>Quality</h3><p>Treat quality as a system and a process, not a finishing-stage activity.</p></li>
-        <li><span class="ab-v-n">04</span>
-          <h3>Innovation</h3><p>Adopt better ideas, tools and methods when they improve the product or the customer experience.</p></li>
-        <li><span class="ab-v-n">05</span>
-          <h3>Discipline</h3><p>Build strong fundamentals around planning, cost, time, safety, documentation and execution.</p></li>
-        <li><span class="ab-v-n">06</span>
-          <h3>Long-term value</h3><p>Make decisions with the life of the project &mdash; and the relationship &mdash; in mind.</p></li>
-        </ul>
+    <!-- Purpose leads as a statement; vision and mission sit under it as the
+         two things that follow from it. -->
+    <div class="band-dark">
+      <section class="block ab-pvm rv">
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Our Purpose</div>
+        <p class="ab-purpose">To create places that improve everyday living
+          and generate long-term value for customers, partners and the
+          communities around them.</p>
+        <div class="ab-vm">
+          <div><p class="ab-vm-h">Vision</p><p>To be a trusted, future-ready
+            real-estate developer known for thoughtful urban development,
+            disciplined execution and lasting stakeholder relationships.</p></div>
+          <div><p class="ab-vm-h">Mission</p><p>To identify the right
+            opportunities, plan with purpose, execute with rigour, communicate
+            transparently and continuously improve through technology,
+            measurable goals and customer feedback.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="block ab-vals">
+      <div class="ab-head rv">
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Values</div>
+        <h2>What stays constant <em>while the market moves.</em></h2>
       </div>
+      <ul class="ab-values rv">
+        <li><span class="ab-n">01</span><h3>Integrity</h3><p>Do what we say, document what we commit, and protect the long-term trust attached to the RWD name.</p></li>
+        <li><span class="ab-n">02</span><h3>Transparency</h3><p>Communicate clearly with customers, partners, employees and stakeholders.</p></li>
+        <li><span class="ab-n">03</span><h3>Quality</h3><p>Treat quality as a system and a process, not a finishing-stage activity.</p></li>
+        <li><span class="ab-n">04</span><h3>Innovation</h3><p>Adopt better ideas, tools and methods when they improve the product or the customer experience.</p></li>
+        <li><span class="ab-n">05</span><h3>Discipline</h3><p>Build strong fundamentals around planning, cost, time, safety, documentation and execution.</p></li>
+        <li><span class="ab-n">06</span><h3>Long-term value</h3><p>Make decisions with the life of the project &mdash; and the relationship &mdash; in mind.</p></li>
+      </ul>
     </section>
 
-    <!-- Portrait bled to the edge; the quote gets the room instead of a card. -->
-    <section class="ab-chair">
-      <figure class="ab-face"><img src="assets/media/habib.jpg" alt="Mr. W. S. Habib"></figure>
-      <div class="ab-words">
-        <p class="ab-p-lbl">Founder &amp; Chairman</p>
-        <blockquote>As a home builder, the most important thing we build at RWD
-          is a lasting <em>relationship</em> with you. Every venture begins with
-          a relationship &mdash; and every relationship begins with
-          <b>trust</b> that relies on clear communication.</blockquote>
-        <p class="ab-bio">A first-generation entrepreneur whose real-estate
-          journey began in Chennai in 1997, combining property insight,
-          development experience and a relationship-led philosophy across
-          multiple ventures.</p>
-        <p class="ab-name">Mr. W. S. Habib<span>President, CREDAI Tamil Nadu</span></p>
+    <!-- A frontispiece facing a page, as on the home page, with the
+         chairman's own background added under the quotation. -->
+    <div class="band-dark">
+      <section class="block ab-chair rv">
+        <figure class="ab-face"><img src="assets/media/habib.jpg" alt="Mr. W. S. Habib, Founder &amp; Chairman, RWD" loading="lazy"></figure>
+        <div class="ab-words">
+          <div class="eyebrow"><span class="dots"><i></i><i></i></span> Founder &amp; Chairman</div>
+          <blockquote>As a home builder, the most important thing we build at RWD
+            is a lasting relationship with you. Every venture begins with a
+            relationship &mdash; and every relationship begins with trust that
+            relies on clear communication.</blockquote>
+          <p class="ab-bio">A first-generation entrepreneur whose real-estate
+            journey began in Chennai in 1997, combining property insight,
+            development experience and a relationship-led philosophy across
+            multiple ventures.</p>
+          <div class="ab-name"><p>Mr. W. S. Habib</p><p>President, CREDAI Tamil Nadu</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- The head holds its place while the five steps pass it. -->
+    <section class="block ab-how">
+      <div class="ab-how-head rv">
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Our Approach</div>
+        <h2>How a project <em>gets built.</em></h2>
+        <p class="lead">Five disciplines, in the order they are applied &mdash;
+          from the first look at a site to the updates a buyer receives.</p>
       </div>
+      <ol class="ab-steps rv">
+        <li><span class="ab-n">01</span><div><h3>Research before acquisition</h3><p>Study market depth, access, competing supply, infrastructure, legal feasibility and product-market fit.</p></div></li>
+        <li><span class="ab-n">02</span><div><h3>Design with an operating mindset</h3><p>Plan homes and common areas for usability, maintenance and lifecycle value, not only launch-day appearance.</p></div></li>
+        <li><span class="ab-n">03</span><div><h3>Plan before execution</h3><p>Define design, approvals, cost, procurement, sequencing and milestones early.</p></div></li>
+        <li><span class="ab-n">04</span><div><h3>Measure what matters</h3><p>Track progress, quality, customer commitments and key project risks.</p></div></li>
+        <li><span class="ab-n">05</span><div><h3>Communicate</h3><p>Keep buyers and partners informed with timely, structured updates.</p></div></li>
+      </ol>
     </section>
 
-    <!-- Each step indents past the one above it: the sequence is the content. -->
-    <section class="ab-how">
-      <div class="ab-in">
-        <div class="pj-rule"><span>How a project gets built</span><i></i></div>
-        <ol class="ab-approach">
-        <li><span class="ab-a-n">01</span>
-          <div><h3>Research before acquisition</h3><p>Study market depth, access, competing supply, infrastructure, legal feasibility and product-market fit.</p></div></li>
-        <li><span class="ab-a-n">02</span>
-          <div><h3>Design with an operating mindset</h3><p>Plan homes and common areas for usability, maintenance and lifecycle value, not only launch-day appearance.</p></div></li>
-        <li><span class="ab-a-n">03</span>
-          <div><h3>Plan before execution</h3><p>Define design, approvals, cost, procurement, sequencing and milestones early.</p></div></li>
-        <li><span class="ab-a-n">04</span>
-          <div><h3>Measure what matters</h3><p>Track progress, quality, customer commitments and key project risks.</p></div></li>
-        <li><span class="ab-a-n">05</span>
-          <div><h3>Communicate</h3><p>Keep buyers and partners informed with timely, structured updates.</p></div></li>
-        </ol>
-      </div>
-    </section>
+    <div class="cta-band">
+      <div class="cta-dots"></div>
+      <section class="block">
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Build with RWD</div>
+        <h2>Every venture begins with <span>a relationship.</span></h2>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#projects">Explore Projects</a>
+          <a class="btn btn-ghost" href="#contact">Talk to Our Team</a>
+          <a class="btn btn-ghost" href="#careers">Careers at RWD</a>
+        </div>
+      </section>
+    </div>
 
   </article>
 </section>
@@ -1031,7 +1068,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="page-hero">
     <div class="inner">
       <div class="eyebrow"><span class="dots"><i></i><i></i></span> Projects</div>
-      <h1>Find your next RWD address.</h1>
+      <h1>Find your next <em>RWD address.</em></h1>
       <p class="sub">Explore apartments, plotted communities and upcoming
         developments across Chennai and its growth corridors. Filter by location,
         property type and project status to find the right fit.</p>
@@ -1055,7 +1092,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="page-hero">
     <div class="inner">
       <div class="eyebrow"><span class="dots"><i></i><i></i></span> Careers</div>
-      <h1>Build places. Build capability. Build your future.</h1>
+      <h1>Build places. Build capability. <em>Build your future.</em></h1>
       <p class="sub">RWD brings together people across development, design,
         engineering, sales, finance, customer experience and operations. We value
         ownership, discipline, curiosity and the willingness to improve how real
@@ -1126,7 +1163,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="ct-hero">
     <div class="ct-in">
       <div class="eyebrow"><span class="dots"><i></i><i></i></span> Contact</div>
-      <h1>Let's talk about what you are looking for.</h1>
+      <h1>Let&rsquo;s talk about <em>what you are looking for.</em></h1>
       <p class="ct-lede">Whether you are looking for a home, a plot, project
         support, a development partnership or an investment opportunity, choose the right route below and
         our team will connect with you.</p>
@@ -1338,7 +1375,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="eq-hero">
     <div class="eq-in">
       <p class="eq-kicker"><i></i>Site visits</p>
-      <h1>Book a site visit.</h1>
+      <h1>Book a <em>site visit.</em></h1>
       <p class="eq-sub">Pick the project and a time that suits you. The sales
         team will call to confirm the slot before you travel.</p>
     </div>
@@ -1443,8 +1480,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   </svg>
   <span id="rotatetext">View in landscape</span>
 </button>
-
-<div class="progress"><u id="progfill"></u></div>
 
 <!-- Leaflet, for the footprint map on a real OpenStreetMap base. A plain
      script, so it is in place before the page script that draws the map. -->
@@ -1796,8 +1831,17 @@ const mapLatLng = url => {
   const m = /!2d(-?[\d.]+)!3d(-?[\d.]+)/.exec(url || '');
   return m ? [+m[2], +m[1]] : null;
 };
-const TN_PIN = '<svg viewBox="0 0 28 40" width="28" height="40" aria-hidden="true">'
-  + '<path d="M14 39S2 22.6 2 14a12 12 0 0 1 24 0c0 8.6-12 25-12 25z"/><circle cx="14" cy="14" r="4.6"/></svg>';
+/* The pin is the logo, not a generic marker: the RWD badge — wordmark under
+   the green and blue dots — set in a disc that tapers to a point, so it still
+   points at a place the way a pin has to. Geometry is a circle and the two
+   tangents from the tip, so the taper meets the disc cleanly at any size. */
+const TN_PIN = '<svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true">'
+  + '<path class="tn-ring" d="M5.78 27.32A17 17 0 1 1 34.22 27.32L20 49Z"/>'
+  + '<path class="tn-body" d="M8.01 25.61A14.2 14.2 0 1 1 31.99 25.61L20 44.5Z"/>'
+  + '<circle class="tn-dot-g" cx="17.2" cy="13" r="2"/>'
+  + '<circle class="tn-dot-b" cx="22.8" cy="13" r="2"/>'
+  + '<text class="tn-word" x="20" y="25" text-anchor="middle"'
+  + ' textLength="20" lengthAdjust="spacingAndGlyphs">RWD</text></svg>';
 
 function renderLocations(){
   const scene = document.getElementById('tn-scene'), box = document.getElementById('tn-map'),
@@ -1818,7 +1862,7 @@ function renderLocations(){
      apart at every zoom. */
   pins.forEach(p => {
     const mates = pins.filter(q => Math.hypot(q.at[0] - p.at[0], q.at[1] - p.at[1]) < 0.012);
-    p.dx = mates.length > 1 ? Math.round((mates.indexOf(p) - (mates.length - 1) / 2) * 24) : 0;
+    p.dx = mates.length > 1 ? Math.round((mates.indexOf(p) - (mates.length - 1) / 2) * 32) : 0;
   });
 
   const built = pins.filter(p => !p.soon).length, soon = pins.length - built;
@@ -1838,7 +1882,7 @@ function renderLocations(){
   let map = null, from = null, to = null, driving = false, free = false, raf = 0, last = '';
   const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const icon = p => L.divIcon({ className:'tn-marker ' + (p.soon ? 'is-soon' : 'is-built'), html:TN_PIN,
-    iconSize:[28, 40], iconAnchor:[14 - p.dx, 39], popupAnchor:[p.dx, -34], tooltipAnchor:[p.dx, -38] });
+    iconSize:[40, 50], iconAnchor:[20 - p.dx, 49], popupAnchor:[p.dx, -44], tooltipAnchor:[p.dx, -48] });
   const STATUS = { ongoing:'Ongoing', completed:'Completed' };
   /* A pin's card: the project's picture, its status, where and what it is.
      The picture is the project's thumb where it has one (Corniche's render
@@ -1870,7 +1914,7 @@ function renderLocations(){
   };
   /* A card goes above its pin, unless that would run it under the header,
      when it goes below; by either edge of the screen it goes to the side
-     with room. Leaflet measures from the pin's tooltip anchor, 38px above
+     with room. Leaflet measures from the pin's tooltip anchor, 48px above
      the tip, hence the offsets. */
   const HOVER = matchMedia('(hover:hover) and (pointer:fine)').matches, CARD_W = 260, CARD_H = 290;
   const aim = m => {
@@ -1878,9 +1922,9 @@ function renderLocations(){
     const hd = document.querySelector('header'), head = hd ? hd.getBoundingClientRect().bottom : 0;
     const y = box.getBoundingClientRect().top + pt.y;
     const dir = pt.x < CARD_W / 2 + 20 ? 'right' : pt.x > w - CARD_W / 2 - 20 ? 'left'
-              : y - 44 - CARD_H < head + 12 ? 'bottom' : 'top';
+              : y - 54 - CARD_H < head + 12 ? 'bottom' : 'top';
     t.options.direction = dir;
-    t.options.offset = { top:[0, 0], bottom:[0, 42], right:[16, 12], left:[-16, 12] }[dir];
+    t.options.offset = { top:[0, 0], bottom:[0, 52], right:[18, 14], left:[-18, 14] }[dir];
   };
 
   /* The two ends of the move, for this screen: Chennai's pins fitted beside
@@ -2110,7 +2154,7 @@ function renderDetail(id){
            <span>Plan ${String(i+1).padStart(2,'0')}</span></a>`).join('')}</div>` },
 
     { id:'enquire', label:'Enquire', on:true, html:
-      `<h2>Come and see ${shortName}.</h2>
+      `<h2>Come and see <em>${shortName}.</em></h2>
        <p>Book a site visit, or talk to the sales desk about availability,
          payment plans and possession.</p>
        <div class="pj-close-act">

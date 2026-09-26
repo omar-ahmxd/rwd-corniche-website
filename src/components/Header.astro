@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import { COMING_SOON } from '../data/coming-soon';
+import { projectHref } from '../lib/urls';
+
+interface Props { nav?: string }
+const { nav = '' } = Astro.props;
+
+/* The dropdown is built from the collection, so adding a project markdown
+   file puts it in the menu. The old markup listed all fourteen by hand in
+   three <ul>s, which is how the menu and the project data drifted apart. */
+const all = await getCollection('projects');
+const byStatus = (s: string) =>
+  all.filter((p) => p.data.status === s)
+     .sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+const ongoing = byStatus('ongoing');
+const completed = byStatus('completed');
+---
+<header>
+  <div class="nav-inner">
+    <a href="/" class="brand" aria-label="RWD home">
+      <span class="lock">
+        <span class="lock-mark">RWD<i class="lock-dots" aria-hidden="true"></i></span>
+        <span class="lock-tag">Builds Lasting Relationships</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Primary">
+      <a href="/" data-nav="home" class:list={[{ active: nav === 'home' }]}>Home</a>
+      <a href="/about/" data-nav="about" class:list={[{ active: nav === 'about' }]}>About</a>
+      <span class="has-sub" id="projects">
+        <button class="subtoggle" type="button" data-nav="projects"
+                class:list={[{ active: nav === 'projects' }]}
+                aria-expanded="false" aria-controls="projectpanel">
+          Projects
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5"></path>
+          </svg>
+        </button>
+        <div class="sub" id="projectpanel">
+          <div class="col">
+            <p class="colhead">Ongoing Projects</p>
+            <ul>
+              {ongoing.map((p) => (
+                <li>
+                  <a href={projectHref(p.data)}
+                     target={p.data.external ? '_blank' : undefined}
+                     rel={p.data.external ? 'noopener' : undefined}>
+                    {p.data.name} – {p.data.loc}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="col">
+            <p class="colhead">Completed Projects</p>
+            <ul>
+              {completed.map((p) => (
+                <li><a href={projectHref(p.data)}>{p.data.name} – {p.data.loc}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div class="col">
+            <p class="colhead">Coming Soon</p>
+            <ul>
+              {COMING_SOON.map((c) => (
+                <li><a href="/projects/">{c.name} – {c.place}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </span>
+      <a href="/careers/" data-nav="careers" class:list={[{ active: nav === 'careers' }]}>Careers</a>
+      <a href="/contact/" data-nav="contact" class:list={[{ active: nav === 'contact' }]}>Contact</a>
+      <a href="/enquiry/" class="nav-cta">Enquire Now</a>
+    </nav>
+    <button class="burger" aria-label="Menu"
+            onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/projects/">Projects</a>
+    <a href="/careers/">Careers</a>
+    <a href="/contact/">Contact</a>
+    <a href="/enquiry/">Enquire Now</a>
+  </div>
+</header>

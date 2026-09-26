@@ -1,0 +1,270 @@
+---
+/* The descent, the curtain and the record band — lifted out of the old
+   index.html verbatim.
+
+   This is the island argument in one file: hero.js and key3d.js are a
+   thousand lines of hand-tuned imperative WebGL and rAF scroll work, with
+   measured constants (VISIBLE = 0.84, TOWER_X = 0.49) and a timeline in
+   milliseconds. None of it is ported. The markup is the same markup, the
+   scripts are the same scripts, and they are loaded by the one page that
+   uses them instead of by every page on the site.
+
+   The #page-home wrapper stays: hero.css and home.css are scoped to it, so
+   it is what makes 3,200 lines of stylesheet apply without a single edit.
+   The two links are the only change — the hash router they pointed at is
+   gone, so they point at the real pages. */
+---
+<section class="page" id="page-home">
+  <!-- ---- The descent -------------------------------------------------
+       One 42.6MP plate of RWD Corniche instead of 181 frames. The keyhole
+       opens over it, and scrolling travels down the building at close
+       magnification: sky, crown, facade, entrance, street.
+  ------------------------------------------------------------------- -->
+  <div class="track"></div>
+
+  <div class="frame" id="frame">
+    <!-- The rig carries the plate and what lives on it — the clouds in its
+         sky and the glint on its facade (alive.js) — so all three move,
+         push and breathe as one picture. -->
+    <div class="rig" id="rig">
+      <img class="plate" id="plate" alt="RWD Corniche, Egmore, Chennai"
+           src="assets/media/hero/hero-lg-r2.jpg"
+           srcset="assets/media/hero/hero-sm-r2.jpg 1800w,
+                   assets/media/hero/hero-lg-r2.jpg 3600w"
+           sizes="(max-width:820px) 1800px, 3600px">
+      <div class="clouds" id="clouds" aria-hidden="true"></div>
+      <div class="glint" id="glint" aria-hidden="true"></div>
+    </div>
+    <!-- Daylight flooding in as you step through (alive.js). -->
+    <div class="veil" id="veil" aria-hidden="true"></div>
+  </div>
+
+  <!-- Sits in the sky above the crown and travels up out of frame at 1.28x
+       the plate, so it is gone by the time the building arrives. Set in the
+       hero's own type, not the site's: this one surface screams. -->
+  <div class="sky" id="sky">
+    <p class="sky-line"><span>Building Lasting</span><span>Relationships</span></p>
+    <div class="sky-credit" aria-hidden="true">
+      <i></i>
+      <p class="sky-name">RWD Corniche</p>
+      <p class="sky-place">Egmore, Chennai</p>
+    </div>
+  </div>
+
+  <!-- Timed to the descent: data-a and data-b are the scroll fractions the
+       card lives between, and hero.js fades and drifts it across that band.
+       Sides alternate so the eye is moved rather than parked. -->
+  <div class="facts" id="facts">
+
+    <article class="fact fact-r" data-a=".13" data-b=".29">
+      <div class="fact-in">
+        <p class="fact-label">Our roots</p>
+        <p class="fact-fig">1997</p>
+        <p class="fact-note">Building in Chennai nine years before the
+          RWD name existed.</p>
+      </div>
+    </article>
+
+    <article class="fact fact-l" data-a=".30" data-b=".46">
+      <div class="fact-in">
+        <p class="fact-label">Across Chennai</p>
+        <p class="fact-fig">Homes &amp; plots</p>
+        <p class="fact-note">Apartments, villas and plotted communities,
+          from Egmore to OMR.</p>
+      </div>
+    </article>
+
+    <article class="fact fact-r" data-a=".47" data-b=".63">
+      <div class="fact-in">
+        <p class="fact-label">Recognition</p>
+        <p class="fact-fig">2021</p>
+        <p class="fact-note">Most Sustainable Project of the Year, Times
+          Business Awards &mdash; RWD Lemongraz.</p>
+      </div>
+    </article>
+
+    <article class="fact fact-l" data-a=".64" data-b=".79">
+      <div class="fact-in">
+        <p class="fact-label">Leadership</p>
+        <p class="fact-fig">CREDAI TN</p>
+        <p class="fact-note">Our chairman, Mr. W. S. Habib, is President of
+          CREDAI Tamil Nadu.</p>
+      </div>
+    </article>
+
+    <article class="fact fact-r" data-a=".80" data-b=".94">
+      <div class="fact-in">
+        <p class="fact-label">What we build</p>
+        <p class="fact-fig">Relationships</p>
+        <p class="fact-note">Every venture begins with one, and every one
+          begins with trust.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- An ink sheet with a keyhole cut out of it. Scaling the cut-out — not
+       the sheet — is what makes it read as moving through the hole rather
+       than the hole moving toward you. -->
+  <div class="keyhole" id="keyhole" aria-hidden="true">
+    <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100">
+      <defs>
+        <mask id="khmask">
+          <rect x="-500" y="-500" width="1100" height="1100" fill="#fff"/>
+          <!-- Seated at the start scale in the markup as well as in
+               hero.js: the sheet is on screen from first paint but the
+               animation does not run until the splash clears, and an
+               untransformed group renders at full size in between. -->
+          <!-- hero.js sets this wrapper's drop (KEY_DROP), which moves the
+               whole keyhole down without touching its own scale and turn. -->
+          <g id="khdrop">
+            <g id="khhole" transform="translate(50,44.5) scale(0.15) translate(-50,-44.5)">
+              <circle cx="50" cy="40" r="9"/>
+              <polygon points="46.4,45 53.6,45 56.6,66 43.4,66"/>
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <rect x="-500" y="-500" width="1100" height="1100"
+            fill="#0B0B0C" mask="url(#khmask)"/>
+    </svg>
+  </div>
+
+  <!-- The line the keyhole completes, and the key that opens it. Drawn over
+       the ink sheet rather than cut from it: hero.js seats both on the hole,
+       plays the key in and turns it, then carries them off as the opening
+       starts. -->
+  <div class="kh-intro" id="khintro" aria-hidden="true">
+    <!-- The line, set round the keyhole: "Every home begins" over the top,
+         "with a key" under the foot, both reading left to right. The box is
+         centred on the keyhole and sized by hero.js (--kh-ring). The
+         letters sit in a band at r=70: the top baseline runs just inside
+         it and the bottom one just outside, so the two read as one ring. -->
+    <svg class="kh-ring" viewBox="-100 -100 200 200">
+      <defs>
+        <path id="kharc-top" d="M-62.6 0A62.6 62.6 0 0 1 62.6 0"/>
+        <path id="kharc-bot" d="M-77.4 0A77.4 77.4 0 0 0 77.4 0"/>
+        <!-- Polished gold for "key": deep amber to a hot highlight and back,
+             laid over the word where it sits on the lower right of the ring,
+             reflected so it tiles, and slid along two lengths every 2.6s so
+             a glint keeps crossing the word without a seam. -->
+        <linearGradient id="kh-gold" gradientUnits="userSpaceOnUse"
+                        x1="15" y1="40" x2="50" y2="75" spreadMethod="reflect">
+          <stop offset="0"   stop-color="#7A5518"/>
+          <stop offset=".35" stop-color="#D9AE52"/>
+          <stop offset=".5"  stop-color="#FFF2C2"/>
+          <stop offset=".65" stop-color="#E2B95E"/>
+          <stop offset="1"   stop-color="#8E6421"/>
+          <animateTransform attributeName="gradientTransform" type="translate"
+                            values="0 0; 70 70" dur="2.6s" repeatCount="indefinite"/>
+        </linearGradient>
+      </defs>
+      <!-- hero.js splits each line into letters and writes them on. -->
+      <text class="kh-arc"><textPath href="#kharc-top" startOffset="50%" text-anchor="middle">Every home begins</textPath></text>
+      <text class="kh-arc"><textPath href="#kharc-bot" startOffset="50%" text-anchor="middle">with a <tspan class="kh-hl">key</tspan></textPath></text>
+    </svg>
+    <div class="kh-keyway">
+      <!-- An antique cast key: openwork bow on a loop, ribbed collar, turned
+           shaft, and a bit cut through with a double cross. The viewBox is
+           centred on the shaft line, which is the axis it turns about. -->
+      <svg class="kh-key" id="khkey" viewBox="0 -6 320 116">
+        <defs>
+          <!-- Lit from the upper left, as the plate is. -->
+          <linearGradient id="khgold" gradientUnits="userSpaceOnUse" x1="4" y1="14" x2="84" y2="94">
+            <stop offset="0" stop-color="#FBE4A6"/>
+            <stop offset=".32" stop-color="#DDB25A"/>
+            <stop offset=".62" stop-color="#A97B27"/>
+            <stop offset="1" stop-color="#6A4A14"/>
+          </linearGradient>
+          <linearGradient id="khplate" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F4D68D"/>
+            <stop offset=".45" stop-color="#C4943B"/>
+            <stop offset="1" stop-color="#6E4E16"/>
+          </linearGradient>
+          <!-- Turned stock: dark at both edges, a hot line just above centre. -->
+          <linearGradient id="khrod" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5A3F10"/>
+            <stop offset=".26" stop-color="#C99A3E"/>
+            <stop offset=".42" stop-color="#FFF1C4"/>
+            <stop offset=".58" stop-color="#E0B55B"/>
+            <stop offset=".86" stop-color="#8A6320"/>
+            <stop offset="1" stop-color="#4B340C"/>
+          </linearGradient>
+          <!-- The bevel that makes the openwork read as cast metal rather
+               than as lines: a specular pass over the blurred silhouette. -->
+          <filter id="khcast" x="-8%" y="-8%" width="116%" height="116%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
+            <feSpecularLighting in="b" surfaceScale="2.4" specularConstant=".85"
+                                specularExponent="18" lighting-color="#FFF4D6" result="s">
+              <feDistantLight azimuth="225" elevation="50"/>
+            </feSpecularLighting>
+            <feComposite in="s" in2="SourceAlpha" operator="in" result="s"/>
+            <feComposite in="SourceGraphic" in2="s" operator="arithmetic" k2="1" k3=".75"/>
+          </filter>
+        </defs>
+        <!-- The flat castings, bow and bit. These are what close up as the
+             key turns; hero.js squashes this group about the shaft line. -->
+        <g id="khflat" filter="url(#khcast)">
+          <!-- The bow: one scalloped rim round four lobes, placed as the
+               reference key has them — two either side of the loop, two
+               either side of the neck — with scrolls curling into each
+               lobe and a tulip neck into the collar. The rim is the outer
+               boundary of four r=11.5 circles set 14 out from (38,52),
+               joined at their intersections. Drawn a fifth up about the
+               neck, which is where the casting has its weight. -->
+          <g transform="translate(52 52) scale(1.2) translate(-52 -52)">
+            <g fill="none" stroke="url(#khgold)" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9.5" cy="52" r="5.5" stroke-width="3.2"/>
+              <path d="M50.85 43.07A11.5 11.5 0 0 0 30.15 33.05A11.5 11.5 0 0 0 18.3 52A11.5 11.5 0 0 0 30.15 70.95A11.5 11.5 0 0 0 50.85 60.93" stroke-width="4.4"/>
+              <path d="M50 47C44 44 40 40 41 35C42 31 47 31 47 35M50 57C44 60 40 64 41 69C42 73 47 73 47 69M38 52C32 50 26 50 24 46C23 42 28 40 30 43M38 52C32 54 26 54 24 58C23 62 28 64 30 61" stroke-width="2.6"/>
+            </g>
+            <circle cx="38" cy="52" r="3.2" fill="url(#khgold)"/>
+            <path d="M50.85 43.07C62 47 72 47.5 86 47V57C72 56.5 62 57 50.85 60.93C56 56 56 48 50.85 43.07Z" fill="url(#khgold)"/>
+          </g>
+          <path fill="url(#khplate)" fill-rule="evenodd"
+                d="M246 56H296V70H290V76H296V88H290V94H296V108H288V100H282V108H260V100H254V108H246Z
+                   M268 62h6v7h10v4h-10v7h14v5h-14v15h-6v-15h-14v-5h14v-7h-10v-4h10Z"/>
+        </g>
+        <!-- The turned parts, which keep their section whichever way the
+             key faces. -->
+        <rect x="84" y="44" width="34" height="16" rx="3" fill="url(#khrod)"/>
+        <path d="M89 44.5v15M93.5 44.5v15M98 44.5v15M102.5 44.5v15M107 44.5v15M111.5 44.5v15"
+              stroke="#3B2808" stroke-opacity=".55" stroke-width="1.3"/>
+        <rect x="114" y="46.5" width="190" height="11" rx="5.5" fill="url(#khrod)"/>
+      </svg>
+    </div>
+  </div>
+
+  <section class="curtain">
+    <div class="curtain-inner">
+      <!-- A column, not a banner. Everything hangs off one left edge, with a
+           vertical hairline marking it. -->
+      <div class="ct-plate">
+        <p class="ct-eyebrow" data-reveal><span class="dots"><i></i><i></i></span>Chennai &middot; Est. 2006 &middot; RERA-Registered Developer</p>
+        <h1 data-reveal>Built on <em>Trust.</em><br>Designed for <em>Life.</em></h1>
+        <div class="ct-rule" data-reveal></div>
+        <p class="ct-sub" data-reveal>Since 2006, RWD has been creating thoughtfully
+          planned homes and communities across Chennai &mdash; combining disciplined
+          execution, purposeful design and a relationship-first approach.</p>
+        <div class="ct-act" data-reveal>
+          <a class="ct-btn ct-solid" href="/projects/">Explore Projects</a>
+          <a class="ct-btn ct-line" href="/enquiry/">Book a Site Visit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Figures written out in full so the page reads correctly with no
+       JavaScript; reveal.js zeroes them and counts them back up. -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> The Record</div>
+      <div class="stat-band" data-reveal>
+        <div class="stat"><div class="num"><span data-count="6500">6,500</span><em>+</em></div><div class="lbl">Happy Residents</div></div>
+        <div class="stat"><div class="num"><span data-count="13.5" data-decimals="1">13.5</span><em>M</em></div><div class="lbl">Sq. Ft. Completed</div></div>
+        <div class="stat"><div class="num"><span data-count="15">15</span><em>+</em></div><div class="lbl">Years of Trust</div></div>
+        <div class="stat"><div class="num"><span data-count="200">200</span><em>+</em></div><div class="lbl">Premium Projects</div></div>
+      </div>
+    </div>
+  </section>
+</section>

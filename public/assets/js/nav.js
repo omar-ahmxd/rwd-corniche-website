@@ -60,24 +60,6 @@
     });
   }
 
-  /* ---- The scrub bar ----------------------------------------------------
-     It belongs to the hero; retire it past the track.
-  ---------------------------------------------------------------------- */
-
-  var track = document.querySelector('.track');
-  var prog  = document.querySelector('.progress');
-
-  if (prog && track) {
-    var tick = 0;
-    window.addEventListener('scroll', function () {
-      if (tick) return;
-      tick = requestAnimationFrame(function () {
-        tick = 0;
-        prog.classList.toggle('done', track.getBoundingClientRect().bottom <= 0);
-      });
-    }, { passive: true });
-  }
-
   /* An open drawer needs something solid behind the bar whatever the scroll
      position is. The drawer is the inline script's business; this only
      watches it. */

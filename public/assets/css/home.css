@@ -721,17 +721,25 @@
   font:300 11px/1.4 var(--lux-sans); letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
 }
 
-/* Pins in Google's red, since that is the red people read as "a place on a
-   map". */
+/* Every pin is the RWD badge. A white collar carries it over the map's own
+   greens and greys, which a bare dark disc would sink into; built projects
+   are the badge as printed, coming-soon ones the same badge reversed, so the
+   two still read apart at a glance without a second colour. */
 #page-home .tn-marker{ background:none; border:0 }
 #page-home .tn-marker svg{
   display:block; overflow:visible;
-  filter:drop-shadow(0 2px 2px rgba(0,0,0,.28));
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.34));
 }
-#page-home .tn-marker path{ fill:#EA4335; stroke:#B31412; stroke-width:1.2 }
-#page-home .tn-marker circle{ fill:#8C1A10 }
-#page-home .tn-marker.is-soon path{ fill:#FFFFFF; stroke:#EA4335; stroke-width:2.4 }
-#page-home .tn-marker.is-soon circle{ fill:#EA4335 }
+#page-home .tn-marker .tn-ring{ fill:#FFFFFF }
+#page-home .tn-marker .tn-body{ fill:#0B0B0C }
+#page-home .tn-marker .tn-dot-g{ fill:#76BC21 }
+#page-home .tn-marker .tn-dot-b{ fill:#2BA9E0 }
+#page-home .tn-marker .tn-word{
+  fill:#FFFFFF; font-family:'Archivo Black','Archivo',sans-serif; font-size:10px;
+}
+#page-home .tn-marker.is-soon .tn-ring{ fill:#0B0B0C }
+#page-home .tn-marker.is-soon .tn-body{ fill:#FFFFFF }
+#page-home .tn-marker.is-soon .tn-word{ fill:#0B0B0C }
 /* Small at state scale (hero code sets .is-far below zoom 9), scaled from
    the tip so each still points at its place. */
 #page-home .tn-marker svg{ transform-origin:50% 100%; transition:transform .25s ease }

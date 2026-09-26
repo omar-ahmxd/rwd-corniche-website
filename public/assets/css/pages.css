@@ -1,0 +1,707 @@
+@charset "UTF-8";
+/* RWD — the inner pages
+   ==========================================================================
+   Projects, a project sheet, Careers, Contact, Book a Site Visit, and the
+   footer every page ends on — brought onto the terms the home and about
+   pages set: bone ground, ink and bark for the dark plates, one muted gold
+   for every label, rule and numeral, Playfair for what is read as a voice,
+   Jost for what is read as a label. Emphasis by italic, never by colour;
+   hairlines, never boxes.
+
+   The structures underneath are hero.css's and are left alone — the sheet's
+   title block, the route tabs that work with no JavaScript, the booking
+   split. Only the material changes.
+
+   Load order: after about.css, before chrome.css. Rules are scoped to the
+   five page ids and to the footer, so nothing here reaches Home, About or
+   the header.
+   ========================================================================= */
+
+
+/* ---- Tokens -------------------------------------------------------------
+   On the root, so the footer (outside every page) can reach them. home.css
+   and about.css still state their own copies on their page ids; the values
+   are the same, and those sheets' promise not to reach past their own page
+   is why they are not simply deleted there.
+------------------------------------------------------------------------- */
+
+:root{
+  --bone:#F3F0E9;
+  --bone-2:#EAE5D9;
+  --ink-1:#100F0E;
+  --bark:#2B211A;
+  --gold:#B08D57;
+  --gold-lt:#CBAE80;
+  --rule:rgba(16,15,14,.14);
+  --rule-i:rgba(255,255,255,.13);
+  --say:#2E2B27;
+  --mute:#6C6860;
+  --mute-i:#A7A199;
+  --paper-i:#F4F1EA;
+}
+
+:is(#page-projects,#page-detail,#page-careers,#page-contact,#page-enquiry){
+  background:var(--bone); color:var(--say);
+}
+
+
+/* ---- Shared: labels, heads, actions ------------------------------------- */
+
+:is(#page-projects,#page-careers,#page-contact,#page-enquiry) .eyebrow{
+  font:300 clamp(9.5px,.76vw,11px)/1 var(--lux-sans);
+  letter-spacing:.3em; text-transform:uppercase;
+  color:var(--gold); gap:11px;
+}
+:is(#page-projects,#page-careers,#page-contact,#page-enquiry) .eyebrow .dots{ gap:5px }
+:is(#page-projects,#page-careers,#page-contact,#page-enquiry) .eyebrow .dots i{ width:6px; height:6px }
+
+/* The page title: mixed-case Playfair with its second half in italic. */
+:is(#page-projects,#page-careers) .page-hero h1,
+#page-contact .ct-hero h1,
+#page-enquiry .eq-hero h1{
+  margin:clamp(18px,2.6vh,28px) 0 0; max-width:18ch;
+  font:400 clamp(38px,5.2vw,84px)/1.06 var(--lux);
+  letter-spacing:0; text-transform:none; text-wrap:balance;
+}
+:is(#page-projects,#page-careers,#page-contact,#page-enquiry) h1 em,
+:is(#page-projects,#page-detail,#page-careers,#page-contact,#page-enquiry) h2 em{
+  font-style:italic; font-weight:400; color:inherit;
+}
+
+/* A bone opening: the title on the page's own ground, hung off the same
+   gold hairline the lead paragraphs use. */
+:is(#page-projects,#page-careers) .page-hero,
+#page-contact .ct-hero{
+  background:var(--bone); color:var(--ink-1);
+  padding:clamp(96px,14vh,160px) 0 clamp(48px,7vh,84px);
+}
+:is(#page-projects,#page-careers) .page-hero .inner,
+#page-contact .ct-in{ max-width:1280px; width:auto; padding:0 clamp(24px,3.4vw,44px) }
+/* hero.css styles a bare `.sub` as the Projects dropdown — absolute, centred
+   by a transform, 1140px wide, and hidden until opened. This paragraph shares
+   the class, so it had been invisible on both pages. Undone here, because
+   renaming the dropdown's class would reach into the header. */
+:is(#page-projects,#page-careers) .page-hero .sub{
+  position:static; left:auto; top:auto; width:auto;
+  display:block; padding:0 0 0 clamp(18px,2vw,30px);
+  background:none; border:0; border-left:1px solid var(--gold); box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  opacity:1; visibility:visible; transform:none;
+}
+:is(#page-projects,#page-careers) .page-hero .sub,
+#page-contact .ct-lede{
+  margin:clamp(24px,3.4vh,38px) 0 0; max-width:56ch;
+  padding-left:clamp(18px,2vw,30px); border-left:1px solid var(--gold);
+  font:300 clamp(14px,1.08vw,17px)/1.78 var(--lux-sans); color:var(--mute);
+}
+
+:is(#page-projects,#page-careers) section.block{
+  max-width:1280px;
+  padding:clamp(40px,6vh,72px) clamp(24px,3.4vw,44px) clamp(84px,11vh,148px);
+}
+
+/* Actions: ink on bone, paper on a dark plate; both invert on hover. */
+:is(#page-detail,#page-careers,#page-contact,#page-enquiry) .btn{
+  padding:clamp(15px,2vh,19px) clamp(26px,2.6vw,40px);
+  font:400 clamp(10.5px,.82vw,12px)/1 var(--lux-sans);
+  letter-spacing:.22em; text-transform:uppercase;
+  border:1px solid transparent; gap:12px;
+  transition:background .38s ease, color .38s ease, border-color .38s ease;
+}
+:is(#page-detail,#page-careers,#page-contact,#page-enquiry) .btn-solid{
+  background:var(--ink-1); color:var(--paper-i); border-color:var(--ink-1);
+}
+:is(#page-detail,#page-careers,#page-contact,#page-enquiry) .btn-solid:hover{
+  background:transparent; color:var(--ink-1);
+}
+:is(#page-detail,#page-careers,#page-contact,#page-enquiry) .btn-dark{
+  background:transparent; color:var(--ink-1); border-color:rgba(16,15,14,.28);
+}
+:is(#page-detail,#page-careers,#page-contact,#page-enquiry) .btn-dark:hover{
+  background:var(--ink-1); color:var(--paper-i); border-color:var(--ink-1);
+}
+
+/* The sheet's section label — a tracked gold word and a hairline to the
+   edge — used by the project sheet and the booking form alike. */
+:is(#page-detail,#page-enquiry) .pj-rule{ gap:16px }
+:is(#page-detail,#page-enquiry) .pj-rule span{
+  font:300 clamp(9.5px,.76vw,11px)/1 var(--lux-sans);
+  letter-spacing:.3em; text-transform:uppercase; color:var(--gold);
+}
+:is(#page-detail,#page-enquiry) .pj-rule i{ background:var(--rule) }
+
+/* Form fields: a line to write on rather than a box to fill. */
+:is(#page-contact .f, #page-enquiry .eq-grid) label span{
+  font:300 10px/1 var(--lux-sans); letter-spacing:.26em;
+  text-transform:uppercase; color:var(--mute);
+}
+:is(#page-contact .f, #page-enquiry .eq-grid) :is(input,select,textarea){
+  padding:12px 0 11px;
+  font:300 16px/1.4 var(--lux-sans); color:var(--ink-1);
+  background:transparent;
+  border:0; border-bottom:1px solid rgba(16,15,14,.26); border-radius:0;
+  transition:border-color .3s ease;
+}
+:is(#page-contact .f, #page-enquiry .eq-grid) select{ cursor:pointer }
+:is(#page-contact .f, #page-enquiry .eq-grid) textarea{ padding-top:10px }
+:is(#page-contact .f, #page-enquiry .eq-grid) :is(input,select,textarea)::placeholder{ color:rgba(108,104,96,.7) }
+:is(#page-contact .f, #page-enquiry .eq-grid) :is(input,select,textarea):focus{
+  outline:none; border-bottom-color:var(--gold);
+}
+:is(#page-contact .f, #page-enquiry .eq-grid) :is(input,select,textarea):focus-visible{
+  outline:none; border-bottom:1px solid var(--gold); box-shadow:0 1px 0 var(--gold);
+}
+:is(#page-contact,#page-enquiry) .form-ok{
+  background:var(--bark); color:var(--paper-i);
+  font:300 14.5px/1.5 var(--lux-sans);
+}
+:is(#page-contact,#page-enquiry) .form-ok .dots i{ width:6px; height:6px }
+
+
+/* ==== PROJECTS ===========================================================
+   The home page's completed cards, at listing length: no box, the render
+   carrying the card, the words underneath it.
+========================================================================= */
+
+#page-projects .filter-row{
+  gap:0 clamp(22px,2.6vw,38px); margin-bottom:clamp(40px,6vh,64px);
+  border-bottom:1px solid var(--rule);
+}
+#page-projects .filter-btn{
+  position:relative; padding:0 0 16px;
+  background:none; border:0;
+  font:400 clamp(10.5px,.82vw,12px)/1 var(--lux-sans);
+  letter-spacing:.24em; text-transform:uppercase; color:var(--mute);
+  transition:color .3s ease;
+}
+#page-projects .filter-btn::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  background:var(--gold); transform:scaleX(0); transform-origin:left;
+  transition:transform .4s cubic-bezier(.22,.61,.36,1);
+}
+#page-projects .filter-btn:hover,
+#page-projects .filter-btn.active{ background:none; color:var(--ink-1) }
+#page-projects .filter-btn.active::after{ transform:scaleX(1) }
+
+#page-projects .proj-grid{ gap:clamp(44px,6vh,72px) clamp(18px,2.2vw,30px) }
+#page-projects .proj-card{ background:transparent; border:none }
+#page-projects .proj-card:hover{ transform:none; box-shadow:none }
+#page-projects .proj-media{ aspect-ratio:4/5 }
+#page-projects .proj-media img{ transition:transform 1.5s cubic-bezier(.22,.61,.36,1) }
+#page-projects .proj-card:hover .proj-media img{ transform:scale(1.055) }
+
+#page-projects .proj-media.type-card::before{ -webkit-text-stroke-color:rgba(176,141,87,.30) }
+#page-projects .proj-media.type-card,
+#page-projects .proj-media.type-card.alt-g,
+#page-projects .proj-media.type-card.alt-b{
+  background:linear-gradient(160deg, var(--bark) 46%, rgba(176,141,87,.30));
+}
+#page-projects .proj-media.type-card .tc-loc{
+  font:300 10px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold-lt);
+}
+#page-projects .proj-status{
+  background:rgba(43,33,26,.80);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  font:300 10px/1 var(--lux-sans); letter-spacing:.24em;
+}
+#page-projects .proj-status.on i,
+#page-projects .proj-status.done i{ background:var(--gold) }
+
+#page-projects .proj-body{ padding:clamp(18px,2.4vh,24px) 0 0 }
+#page-projects .proj-body h3{
+  font:400 clamp(18px,1.6vw,23px)/1.16 var(--lux);
+  text-transform:none; letter-spacing:0; color:var(--ink-1);
+}
+#page-projects .proj-body .loc{
+  font:300 10.5px/1 var(--lux-sans); letter-spacing:.28em;
+  text-transform:uppercase; color:var(--gold);
+}
+#page-projects .proj-body .spec{ font:300 13.5px/1.6 var(--lux-sans); color:var(--mute) }
+#page-projects .proj-body .go{
+  font:400 10.5px/1 var(--lux-sans);
+  letter-spacing:.24em; text-transform:uppercase; color:var(--ink-1);
+}
+#page-projects .proj-card:hover .go{ color:var(--gold) }
+#page-projects .ext-badge{
+  font:300 9.5px/1 var(--lux-sans); letter-spacing:.14em; color:var(--gold);
+}
+
+
+/* ==== PROJECT SHEET ====================================================== */
+
+/* ---- Hero --------------------------------------------------------------- */
+#page-detail .pj-hero{ background:var(--bark) }
+#page-detail .pj-scrim{
+  background:linear-gradient(180deg,
+    rgba(16,15,14,.55) 0%, rgba(16,15,14,.08) 34%, rgba(16,15,14,.84) 100%);
+}
+#page-detail .pj-hero-in{ max-width:1280px; padding-inline:clamp(24px,3.4vw,44px) }
+#page-detail .pj-back{
+  font:300 10.5px/1 var(--lux-sans); letter-spacing:.26em;
+  text-transform:uppercase; color:rgba(244,241,234,.72);
+  transition:color .3s ease;
+}
+#page-detail .pj-back:hover{ color:var(--gold-lt) }
+#page-detail .pj-status{
+  font:300 clamp(9.5px,.78vw,11.5px)/1.4 var(--lux-sans);
+  letter-spacing:.3em; color:rgba(244,241,234,.86);
+}
+#page-detail .pj-status i{ width:6px; height:6px; background:var(--gold) }
+
+/* The developer as a tracked gold line over the name; the name in Playfair. */
+#page-detail .pj-hero h1{
+  font:400 clamp(44px,7vw,112px)/1 var(--lux);
+  text-transform:none; letter-spacing:-.005em;
+  text-shadow:0 2px 40px rgba(16,15,14,.35);
+}
+#page-detail .pj-hero h1 em{
+  font:300 clamp(10.5px,.95vw,13px)/1 var(--lux-sans);
+  letter-spacing:.42em; text-transform:uppercase;
+  color:var(--gold-lt); margin-bottom:clamp(14px,2vh,22px);
+}
+#page-detail .pj-tag{
+  margin-top:clamp(16px,2.4vh,24px);
+  font:400 clamp(17px,1.7vw,24px)/1.45 var(--lux); font-style:italic;
+  color:rgba(244,241,234,.9);
+}
+
+/* ---- Facts -------------------------------------------------------------- */
+#page-detail .pj-facts{ background:var(--ink-1); border-bottom:0 }
+#page-detail .pj-fact{
+  padding:clamp(26px,3.6vh,38px) clamp(20px,2.4vw,36px) clamp(28px,4vh,42px);
+  border-right-color:var(--rule-i);
+}
+#page-detail .pj-fact b{
+  font:400 clamp(24px,2.6vw,40px)/1 var(--lux); color:var(--paper-i);
+}
+#page-detail .pj-fact span{
+  margin-top:12px;
+  font:300 10px/1.4 var(--lux-sans); letter-spacing:.26em; color:var(--gold-lt);
+}
+
+/* ---- Title block -------------------------------------------------------- */
+#page-detail .pj-body{ max-width:1280px; padding-inline:clamp(24px,3.4vw,44px) }
+/* Below 900px the sheet is one column, and a grid item's automatic minimum
+   width let the widest thing in it — the floor-plan rail — stretch that
+   column to ~1480px, so a phone scrolled sideways. */
+@media (max-width:900px){
+  #page-detail .pj-body{ grid-template-columns:minmax(0,1fr) }
+}
+#page-detail .pj-main,
+#page-detail .pj-rail{ min-width:0 }
+#page-detail .pj-rail dl{ border-top:1px solid var(--gold) }
+#page-detail .pj-rail dt{
+  margin-top:20px;
+  font:300 10px/1 var(--lux-sans); letter-spacing:.28em; color:var(--gold);
+}
+#page-detail .pj-rail dd{
+  margin-top:8px; font:400 16.5px/1.4 var(--lux); color:var(--ink-1);
+}
+#page-detail .pj-nav ul{ border-top-color:var(--rule) }
+#page-detail .pj-nav li{ border-bottom-color:var(--rule) }
+#page-detail .pj-nav button{
+  font:300 14px/1.35 var(--lux-sans); color:var(--mute);
+}
+#page-detail .pj-nav button::before{ width:1px; background:var(--gold) }
+#page-detail .pj-nav button:hover{ color:var(--ink-1) }
+#page-detail .pj-nav button.on{ color:var(--ink-1); font-weight:400 }
+#page-detail .pj-nav button:focus-visible{ outline:1px solid var(--gold) }
+#page-detail .pj-call{
+  font:300 12.5px/1.5 var(--lux-sans); letter-spacing:.08em;
+  color:var(--mute); border-bottom-color:var(--rule);
+}
+#page-detail .pj-call:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
+#page-detail .pj-rera{
+  background:transparent; border:0; border-left:1px solid var(--gold);
+  padding:4px 0 4px 14px;
+  font:300 11.5px/1.65 var(--lux-sans); color:var(--mute);
+}
+
+/* ---- The sheet ---------------------------------------------------------- */
+#page-detail .pj-lede{
+  max-width:40ch;
+  font:400 clamp(19px,1.9vw,27px)/1.52 var(--lux); color:var(--ink-1);
+}
+#page-detail .pj-note{ font:300 14.5px/1.7 var(--lux-sans); color:var(--mute) }
+
+#page-detail .pj-map{ border-color:var(--rule); background:var(--bone-2) }
+#page-detail .pj-dir{
+  font:400 10.5px/1 var(--lux-sans); letter-spacing:.24em;
+  color:var(--ink-1); border-bottom:1px solid var(--gold);
+}
+#page-detail .pj-dir:hover{ color:var(--gold); border-bottom-color:var(--gold) }
+
+#page-detail .pj-shot{ background:var(--bark) }
+#page-detail .pj-shot img{ transition-duration:1.5s }
+
+#page-detail .pj-film{ background:var(--ink-1) }
+
+#page-detail .pj-amen li{
+  border-bottom-color:var(--rule);
+  font:300 15px/1.5 var(--lux-sans); color:var(--say);
+}
+#page-detail .pj-amen li::before,
+#page-detail .pj-amen li:nth-child(even)::before{
+  width:5px; height:5px; background:var(--gold);
+}
+
+#page-detail .pj-plan{ background:transparent; border-color:var(--rule) }
+#page-detail .pj-plan:hover{ border-color:var(--gold) }
+#page-detail .pj-plan img{ background:#fff }
+#page-detail .pj-plan span{
+  border-top-color:var(--rule);
+  font:300 10px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold);
+}
+
+#page-detail .pj-close{ padding-top:clamp(40px,6vh,64px); border-top:1px solid var(--rule) }
+#page-detail .pj-close .pj-rule{ display:none }
+#page-detail .pj-close h2{
+  font:400 clamp(30px,3.8vw,58px)/1.08 var(--lux);
+  text-transform:none; letter-spacing:0; color:var(--ink-1);
+}
+#page-detail .pj-close p{
+  max-width:46ch; font:300 clamp(14px,1.05vw,16.5px)/1.76 var(--lux-sans); color:var(--mute);
+}
+#page-detail .pj-close-act{ margin-top:clamp(28px,4vh,40px); gap:13px }
+
+
+/* ==== CAREERS ============================================================ */
+
+/* Five reasons as a line of words between gold marks, not five boxes. */
+#page-careers .cr-why{ margin-top:clamp(30px,4.4vh,46px); gap:12px 0 }
+#page-careers .cr-why li{
+  display:flex; align-items:center;
+  padding:0; border:0;
+  font:300 10.5px/1.4 var(--lux-sans); letter-spacing:.24em;
+  text-transform:uppercase; color:var(--say);
+}
+#page-careers .cr-why li + li::before{
+  content:""; width:4px; height:4px; border-radius:50%;
+  background:var(--gold); margin:0 clamp(14px,1.6vw,22px);
+}
+/* Once it wraps, a separator starts the second line and the first item has
+   none. Stacked instead, every item with its own mark. */
+@media (max-width:760px){
+  #page-careers .cr-why{ flex-direction:column; gap:12px }
+  #page-careers .cr-why li::before,
+  #page-careers .cr-why li + li::before{
+    content:""; width:4px; height:4px; border-radius:50%;
+    background:var(--gold); margin:0 14px 0 0; flex:none;
+  }
+}
+
+#page-careers .block-head{
+  display:block; margin-bottom:clamp(36px,5vh,60px);
+  padding-top:clamp(40px,6vh,72px); border-top:1px solid var(--rule);
+}
+#page-careers .block-head .eyebrow::after{ display:none }
+#page-careers .block-head h2{
+  margin-top:clamp(16px,2.2vh,24px);
+  font:400 clamp(29px,3.6vw,58px)/1.09 var(--lux);
+  letter-spacing:0; text-transform:none; color:var(--ink-1);
+}
+#page-careers .block-head .lead{
+  max-width:56ch; margin:clamp(20px,2.8vh,30px) 0 0;
+  padding-left:clamp(18px,2vw,30px); border-left:1px solid var(--gold);
+  font:300 clamp(14px,1.05vw,16.5px)/1.76 var(--lux-sans); color:var(--mute);
+}
+#page-careers .block-head .lead a{ color:var(--ink-1); border-bottom:1px solid var(--gold) }
+
+/* Roles: an index in two columns, a hairline over every one. */
+#page-careers .roles{
+  gap:0 clamp(28px,5vw,90px);
+  background:transparent; border:0; border-bottom:1px solid var(--rule);
+}
+#page-careers .role{
+  background:transparent; padding:clamp(26px,3.6vh,40px) 0;
+  border-top:1px solid var(--rule);
+}
+#page-careers .role-fn{
+  margin-bottom:12px;
+  font:300 10px/1 var(--lux-sans); letter-spacing:.28em; color:var(--gold);
+}
+#page-careers .role h3{
+  font:400 clamp(21px,2vw,30px)/1.15 var(--lux); letter-spacing:0; color:var(--ink-1);
+}
+#page-careers .role-req{
+  margin-top:12px; max-width:44ch;
+  font:300 14.5px/1.76 var(--lux-sans); color:var(--mute);
+}
+#page-careers .role-apply{
+  margin-top:clamp(18px,2.6vh,26px);
+  font:400 10.5px/1 var(--lux-sans); letter-spacing:.24em;
+  color:var(--ink-1); border-bottom:1px solid var(--gold); padding-bottom:6px;
+  transition:color .3s ease;
+}
+#page-careers .role-apply:hover{ color:var(--gold); border-bottom-color:var(--gold) }
+
+/* Open applications: a bark plate, the home page's material for an object
+   sitting on the page. */
+#page-careers .career-card{
+  margin-top:clamp(48px,7vh,80px)!important;
+  background:var(--bark); color:var(--paper-i);
+  border:0; border-top:1px solid var(--gold);
+  padding:clamp(32px,4.4vw,64px);
+}
+#page-careers .career-card .eyebrow{ color:var(--gold-lt); margin-bottom:clamp(16px,2.2vh,22px)!important }
+#page-careers .career-card h3{
+  font:400 clamp(24px,2.6vw,40px)/1.12 var(--lux);
+  text-transform:none; letter-spacing:0; color:var(--paper-i);
+}
+#page-careers .career-card p{
+  margin-top:14px; max-width:52ch;
+  font:300 clamp(14px,1.05vw,16px)/1.76 var(--lux-sans); color:var(--mute-i);
+}
+#page-careers .career-card .btn-dark{
+  color:var(--paper-i); border-color:rgba(244,241,234,.4);
+}
+#page-careers .career-card .btn-dark:hover{
+  background:var(--paper-i); color:var(--ink-1); border-color:var(--paper-i);
+}
+
+
+/* ==== CONTACT ============================================================ */
+
+/* The four direct lines, reversed out on ink, numbers in Playfair. */
+#page-contact .ct-lines{ background:var(--ink-1); border-bottom:0 }
+#page-contact .ct-lines a{
+  padding:clamp(28px,4vh,42px) clamp(22px,3vw,44px) clamp(30px,4.4vh,46px);
+  border-right-color:var(--rule-i);
+  transition:background .4s ease;
+}
+#page-contact .ct-lines a:hover{ background:var(--bark) }
+#page-contact .ct-lines a:focus-visible{ outline:1px solid var(--gold); outline-offset:-4px }
+#page-contact .ct-lines span{
+  margin-bottom:14px;
+  font:300 10px/1 var(--lux-sans); letter-spacing:.28em; color:var(--gold-lt);
+}
+#page-contact .ct-lines b{
+  font:400 clamp(19px,1.9vw,28px)/1.2 var(--lux); color:var(--paper-i);
+  transition:color .3s ease;
+}
+#page-contact .ct-lines a:hover b{ color:var(--gold-lt) }
+
+#page-contact .ct-body{
+  width:auto; max-width:1280px;
+  padding:clamp(64px,9vh,110px) clamp(24px,3.4vw,44px);
+}
+
+/* Route tabs: tracked words over one hairline, the chosen one underlined in
+   gold. */
+#page-contact .rt-tabs{
+  gap:0 clamp(22px,2.6vw,38px);
+  border-bottom-color:var(--rule); margin-bottom:clamp(36px,5vh,56px);
+}
+#page-contact .rt-tabs label{
+  padding:0 0 16px;
+  font:400 clamp(10px,.8vw,11.5px)/1.3 var(--lux-sans);
+  letter-spacing:.22em; color:var(--mute);
+}
+#page-contact .rt-tabs label:hover{ color:var(--ink-1) }
+#page-contact .rt-tabs label::after{ height:1px; background:var(--gold) }
+@media (max-width:620px){
+  #page-contact .rt-tabs{ gap:0 12px }
+  #page-contact .rt-tabs label{ padding:14px 6px; letter-spacing:.14em }
+}
+
+#page-contact .f{ gap:clamp(26px,3.6vh,36px) clamp(24px,3.4vw,52px) }
+#page-contact .f-note{
+  padding-left:clamp(18px,2vw,30px); border-left:1px solid var(--gold);
+  font:300 clamp(14px,1.05vw,16px)/1.7 var(--lux-sans); color:var(--mute);
+}
+#page-contact .f-act{ margin-top:clamp(6px,1vh,12px) }
+#page-contact .rt-say{
+  font:400 clamp(19px,1.8vw,25px)/1.5 var(--lux); color:var(--ink-1);
+}
+
+/* Office: no card, a gold hairline and the address set like a colophon. */
+#page-contact .ct-office{ background:var(--bone); padding-bottom:clamp(84px,11vh,148px) }
+#page-contact .ct-office-in{
+  width:auto; max-width:1280px; padding:0 clamp(24px,3.4vw,44px);
+  gap:clamp(32px,5vw,90px);
+}
+#page-contact .ct-card{
+  background:transparent; border:0; border-top:1px solid var(--gold);
+  padding:clamp(28px,4vh,40px) 0 0;
+}
+#page-contact .ct-card h2{
+  margin-bottom:clamp(24px,3.4vh,34px);
+  font:400 clamp(26px,2.6vw,40px)/1.1 var(--lux);
+  text-transform:none; letter-spacing:0; color:var(--ink-1);
+}
+#page-contact .ct-row{ font:300 15px/1.75 var(--lux-sans); color:var(--say); gap:16px }
+#page-contact .ct-row svg{ width:15px; height:15px; margin-top:5px; fill:var(--gold) }
+#page-contact .ct-row b{ font:400 17px/1.5 var(--lux); color:var(--ink-1) }
+#page-contact .ct-row a{ color:var(--say); border-bottom-color:var(--rule) }
+#page-contact .ct-row a:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
+#page-contact .pj-dir{
+  font:400 10.5px/1 var(--lux-sans); letter-spacing:.24em;
+  color:var(--ink-1); border-bottom:1px solid var(--gold);
+}
+#page-contact .pj-dir:hover{ color:var(--gold) }
+#page-contact .ct-social{ border-top-color:var(--rule) }
+#page-contact .ct-social a{
+  font:300 10.5px/1 var(--lux-sans); letter-spacing:.24em; color:var(--mute);
+}
+#page-contact .ct-social a:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
+#page-contact .ct-map{ border-color:var(--rule); background:var(--bone-2) }
+
+
+/* ==== BOOK A SITE VISIT ================================================== */
+
+#page-enquiry .eq-in{ width:auto; max-width:1280px; padding-inline:clamp(24px,3.4vw,44px) }
+
+/* Bark, like the About opening: the page where a visitor commits to coming
+   and seeing gets a plate of the building's own material. */
+#page-enquiry .eq-hero{
+  position:relative; overflow:hidden;
+  background:var(--bark); color:var(--paper-i);
+  padding:clamp(96px,14vh,160px) 0 clamp(56px,8vh,96px);
+}
+#page-enquiry .eq-hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(60% 80% at 0% 100%, rgba(176,141,87,.16), transparent 70%);
+}
+#page-enquiry .eq-hero .eq-in{ position:relative }
+#page-enquiry .eq-kicker{
+  gap:12px; margin-bottom:0;
+  font:300 clamp(9.5px,.78vw,11.5px)/1 var(--lux-sans);
+  letter-spacing:.3em; color:var(--gold-lt);
+}
+#page-enquiry .eq-kicker i{ width:6px; height:6px; background:var(--gold) }
+#page-enquiry .eq-sub{
+  margin-top:clamp(24px,3.4vh,38px); max-width:48ch;
+  padding-left:clamp(18px,2vw,30px); border-left:1px solid var(--gold);
+  font:300 clamp(14px,1.08vw,17px)/1.78 var(--lux-sans); color:rgba(244,241,234,.78);
+}
+
+#page-enquiry .eq-body{
+  gap:clamp(40px,6vw,110px);
+  padding-block:clamp(64px,9vh,110px) clamp(84px,11vh,148px);
+}
+#page-enquiry .eq-grid{ gap:clamp(26px,3.6vh,36px) clamp(24px,3vw,44px); margin-top:30px }
+#page-enquiry .eq-form .pj-rule[style]{ margin-top:clamp(48px,7vh,72px)!important }
+#page-enquiry .eq-act{ margin-top:clamp(40px,6vh,56px); gap:26px }
+#page-enquiry .eq-alt{
+  font:300 12.5px/1 var(--lux-sans); letter-spacing:.08em;
+  color:var(--mute); border-bottom-color:var(--rule);
+}
+#page-enquiry .eq-alt:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
+
+/* The project being booked: a bark card, as the home page's ongoing pair. */
+#page-enquiry .eq-card{
+  background:var(--bark); color:var(--paper-i);
+  border:0; border-top:1px solid var(--gold);
+}
+#page-enquiry .eq-shot{ background:var(--ink-1) }
+#page-enquiry .eq-card-in{ padding:clamp(26px,2.8vw,38px) }
+#page-enquiry .eq-card-plain{ padding-top:4px }
+#page-enquiry .eq-card-plain .pj-rule span{ color:var(--gold-lt) }
+#page-enquiry .eq-card-plain .pj-rule i{ background:var(--rule-i) }
+#page-enquiry .eq-say{
+  font:400 clamp(17px,1.4vw,20px)/1.55 var(--lux); font-style:italic;
+  color:rgba(244,241,234,.9);
+}
+#page-enquiry .eq-loc{
+  margin-bottom:10px;
+  font:300 10px/1.3 var(--lux-sans); letter-spacing:.28em; color:var(--gold-lt);
+}
+#page-enquiry .eq-card h2{
+  font:400 clamp(24px,2.3vw,34px)/1.1 var(--lux);
+  text-transform:none; letter-spacing:0; color:var(--paper-i);
+}
+#page-enquiry .eq-tag{
+  margin-top:12px;
+  font:400 clamp(15px,1.2vw,18px)/1.5 var(--lux); font-style:italic;
+  color:rgba(244,241,234,.86);
+}
+#page-enquiry .eq-facts{ margin-top:clamp(22px,3vh,30px); border-top-color:rgba(203,174,128,.34) }
+#page-enquiry .eq-facts > div{ padding:16px 14px 6px 0 }
+#page-enquiry .eq-facts b{ font:400 clamp(19px,1.6vw,24px)/1 var(--lux); color:var(--paper-i) }
+#page-enquiry .eq-facts span{
+  margin-top:8px;
+  font:300 9.5px/1.4 var(--lux-sans); letter-spacing:.24em; color:rgba(244,241,234,.55);
+}
+#page-enquiry .eq-rera{ font:300 11px/1.65 var(--lux-sans); color:var(--mute-i) }
+#page-enquiry .eq-more{
+  font:400 10.5px/1 var(--lux-sans); letter-spacing:.24em;
+  color:var(--paper-i); border-bottom:1px solid var(--gold);
+}
+#page-enquiry .eq-more:hover{ color:var(--gold-lt) }
+#page-enquiry .eq-lines{ border-top-color:var(--rule-i) }
+#page-enquiry .eq-lines a{ border-right-color:var(--rule-i); transition:background .4s ease }
+#page-enquiry .eq-lines a:hover{ background:rgba(255,255,255,.05) }
+#page-enquiry .eq-lines span{
+  font:300 9.5px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold-lt);
+}
+#page-enquiry .eq-lines b{ font:400 15.5px/1.25 var(--lux); color:var(--paper-i) }
+
+
+/* ==== FOOTER =============================================================
+   Every page ends here, Home included. Warm ink rather than true black, the
+   same labels and links as the pages above it.
+========================================================================= */
+
+body > footer{ background:var(--ink-1); color:var(--mute-i) }
+body > footer .foot-inner{
+  max-width:1280px;
+  padding:clamp(72px,10vh,120px) clamp(24px,3.4vw,44px) clamp(30px,4vh,44px);
+}
+body > footer .foot-top{ gap:clamp(36px,4vw,64px); border-bottom-color:var(--rule-i) }
+body > footer .lock{ color:var(--paper-i) }
+body > footer .foot-brand p{
+  margin-top:clamp(20px,3vh,28px); max-width:30ch;
+  font:400 clamp(15px,1.1vw,17px)/1.55 var(--lux); font-style:italic;
+  color:rgba(244,241,234,.7);
+}
+body > footer .foot-social{ gap:22px; margin-top:clamp(22px,3vh,30px) }
+body > footer .foot-social a{
+  font:300 10px/1 var(--lux-sans); letter-spacing:.26em; color:var(--mute-i);
+}
+body > footer .foot-social a:hover{ color:var(--paper-i); border-bottom-color:var(--gold) }
+body > footer .foot-col h5{
+  margin-bottom:clamp(18px,2.6vh,24px);
+  font:300 10px/1 var(--lux-sans); letter-spacing:.3em; color:var(--gold-lt);
+}
+body > footer .foot-col a{
+  padding:6px 0;
+  font:300 14.5px/1.5 var(--lux-sans); color:rgba(244,241,234,.82);
+  transition:color .3s ease;
+}
+body > footer .foot-col a:hover{ color:var(--gold-lt) }
+body > footer .foot-col .addr{ font:300 14.5px/1.8 var(--lux-sans); color:rgba(244,241,234,.72) }
+body > footer .foot-bottom{
+  font:300 10px/1.4 var(--lux-sans); letter-spacing:.2em;
+  text-transform:uppercase; color:rgba(244,241,234,.45);
+}
+
+
+/* ==== Motion: the home page's ============================================ */
+
+@media (prefers-reduced-motion: no-preference){
+  :is(#page-projects,#page-careers) .rv{
+    transform:translateY(26px);
+    transition:opacity .9s ease, transform 1.05s cubic-bezier(.22,.61,.36,1);
+  }
+  :is(#page-projects,#page-careers) .rv.in{ transform:none }
+  #page-projects .proj-grid .proj-card.rv:nth-child(3n+2){ transition-delay:.13s }
+  #page-projects .proj-grid .proj-card.rv:nth-child(3n){ transition-delay:.26s }
+
+  :is(#page-projects,#page-careers) .page-hero .inner > *,
+  #page-contact .ct-hero .ct-in > *,
+  #page-enquiry .eq-hero .eq-in > *{
+    animation:pgRise 1.05s cubic-bezier(.22,.61,.36,1) both;
+  }
+  :is(#page-projects,#page-careers) .page-hero .inner > :nth-child(2),
+  #page-contact .ct-hero .ct-in > :nth-child(2),
+  #page-enquiry .eq-hero .eq-in > :nth-child(2){ animation-delay:.10s }
+  :is(#page-projects,#page-careers) .page-hero .inner > :nth-child(3),
+  #page-contact .ct-hero .ct-in > :nth-child(3),
+  #page-enquiry .eq-hero .eq-in > :nth-child(3){ animation-delay:.22s }
+  #page-careers .page-hero .inner > :nth-child(4){ animation-delay:.34s }
+}
+
+@keyframes pgRise{
+  from{ opacity:0; transform:translateY(20px) }
+  to  { opacity:1; transform:none }
+}

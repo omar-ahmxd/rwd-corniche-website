@@ -1,0 +1,15 @@
+---
+/* The brief marks a number of figures CONFIRM BEFORE GO-LIVE. Rather than let
+   structure-only placeholder content quietly turn into production content,
+   any section listed in a project's `provisional:` prints this, and the build
+   lists every one of them. Deleting the id from the content file is what
+   publishes the section. */
+interface Props { when: boolean; note?: string }
+const { when, note } = Astro.props;
+---
+{when && (
+  <p class="pj-prov" role="note">
+    <b>Pending confirmation</b>
+    {note ?? 'Shown to establish the layout. RWD to supply the confirmed figures before go-live.'}
+  </p>
+)}
