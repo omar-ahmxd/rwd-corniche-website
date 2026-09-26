@@ -248,6 +248,15 @@ form.enq input,form.enq select,form.enq textarea{font-family:var(--body);font-si
 form.enq input:focus,form.enq select:focus,form.enq textarea:focus{outline:none;border-color:var(--green)}
 .form-ok{display:none;background:var(--ink);color:var(--white);padding:20px;font-size:14px;align-items:center;gap:12px}
 .form-ok.show{display:flex}
+/* Shown when the lead could not be delivered. Deliberately not styled as an
+   error the visitor caused: it tells them the enquiry did not reach us and
+   hands them a phone number, because a lead they know was lost is one they
+   can still recover. */
+.form-fail{display:none;grid-column:1/-1;padding:16px 18px;border-left:3px solid #C0502F;
+  background:#FBEFEA;color:#6B2C17;font-size:14px;line-height:1.6}
+.form-fail.show{display:block}
+.form-fail b{display:block;margin-bottom:3px}
+.form-fail a{color:#6B2C17;font-weight:600;border-bottom:1px solid currentColor}
 
 /* footer */
 footer{background:var(--ink);color:#C9C9C4;margin-top:0}

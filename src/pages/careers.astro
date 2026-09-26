@@ -1,26 +1,121 @@
 ---
 import Base from '../layouts/Base.astro';
 
-/* Not yet migrated. The brief has finished copy for this page (§06, §11, §12)
-   — this stub exists so every link in the header and footer resolves while
-   the migration is proved on the project pages first. */
+/* Brief §12 Careers, plus the Employee Experience section the client asked
+   for ("Careers & Employee Experience", and on the marked-up screenshot:
+   "add employee experience inside").
+
+   The brief gives no employee-experience copy, so the five sections below are
+   the brief's own "Why RWD" list written out rather than anything invented
+   about RWD's HR practice. What cannot be written from the brief — people,
+   photographs, tenure, benefits, any named programme — is left as a slot for
+   RWD to fill, and says so on the page. */
+
+const roles = [
+  { fn: 'Manager',   title: 'Business Development', req: '10+ years in land acquisition and government coordination, preferably within real estate.' },
+  { fn: 'Executive', title: 'Liaising',             req: '10+ years of liaison work for a major homebuilder.' },
+  { fn: 'Manager',   title: 'Legal',                req: '10+ years in the real estate sector.' },
+  { fn: 'Manager',   title: 'Accounts',             req: '10+ years in real estate.' },
+];
+
+const experience = [
+  { n: '01', h: 'Real responsibility', p: 'Teams are small enough that the work you do is identifiable. You will own a scope rather than a slice of someone else\'s, and see it through to the thing that gets built.' },
+  { n: '02', h: 'Cross-functional exposure', p: 'Development, design, engineering, sales, finance, customer experience and operations sit close together. A project decision is usually made with all of them in the room.' },
+  { n: '03', h: 'Learning culture', p: 'Every site and every market cycle teaches something. The expectation is that what is learned on one project changes how the next one is planned.' },
+  { n: '04', h: 'Technology adoption', p: 'Better tools get adopted when they improve the product or the customer experience — not for their own sake, and not years after everyone else.' },
+  { n: '05', h: 'Growth with accountability', p: 'Progression follows demonstrated ownership: planning, cost, time, safety, documentation and execution are measured, and so is the person responsible for them.' },
+];
+
+const mail = (subject: string) => `mailto:info@rwd.in?subject=${encodeURIComponent(subject)}`;
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Careers at RWD',
+  url: new URL('/careers/', Astro.site).href,
+  description: 'Open roles and what it is like to work at RWD, a Chennai real-estate developer.',
+  /* JobPosting blocks are deliberately absent: Google requires datePosted and
+     validThrough, and inventing either would put a false date in a search
+     result. They go in as soon as RWD confirms when each role was opened. */
+}];
 ---
 <Base
-  title="Build places. Build capability. Build your future. | RWD Chennai"
-  description="RWD brings together people across development, design, engineering, sales, finance, customer experience and operations."
+  title="Careers at RWD — Work With a Chennai Property Developer"
+  description="Open roles at RWD across business development, liaising, legal and accounts — and what it is like to work at a Chennai real-estate developer building since 2006."
   nav="careers"
-  css={['/assets/css/pages.css']}
-  noindex={true}
+  css={['/assets/css/pages.css', '/assets/css/careers.css']}
+  schema={schema}
 >
-<section class="page-hero">
-  <div class="inner">
-    <p class="eyebrow"><span class="dots"><i></i><i></i></span>Careers</p>
-    <h1>Build places. Build capability. Build your future.</h1>
-    <p class="sub">RWD brings together people across development, design, engineering, sales, finance, customer experience and operations.</p>
+<section class="page" id="page-careers">
+  <div class="page-hero">
+    <div class="inner">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> Careers</div>
+      <h1>Build places. Build capability. <em>Build your future.</em></h1>
+      <p class="sub">RWD brings together people across development, design,
+        engineering, sales, finance, customer experience and operations. We value
+        ownership, discipline, curiosity and the willingness to improve how real
+        estate is planned and delivered. If you want to work close to the action
+        and see your contribution take shape on the ground, explore opportunities
+        with us.</p>
+      <ul class="cr-why">
+        <li>Real responsibility</li>
+        <li>Cross-functional exposure</li>
+        <li>Learning culture</li>
+        <li>Technology adoption</li>
+        <li>Growth with accountability</li>
+      </ul>
+    </div>
   </div>
-</section>
-<section class="block">
-  <p class="pj-note">This page is next in the migration. Copy is ready in the
-    content brief; the layout follows the pattern proved on the project pages.</p>
+
+  <!-- Employee experience. The five points above, written out — the page
+       should say what those words mean before it asks anyone to apply. -->
+  <section class="block cx-how">
+    <div class="cx-head rv">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> Employee Experience</div>
+      <h2>What those five words <em>actually mean.</em></h2>
+      <p class="lead">Culture claims are cheap in a careers page. These are the
+        five we hold ourselves to, and what each one looks like in the week.</p>
+    </div>
+    <ol class="cx-steps rv">
+      {experience.map((e) => (
+        <li><span class="cx-n">{e.n}</span><div><h3>{e.h}</h3><p>{e.p}</p></div></li>
+      ))}
+    </ol>
+    <p class="cx-note">RWD to supply the people side of this section — team
+      photographs, employee stories, tenure, benefits and any named learning or
+      wellbeing programme. Written without them, it would not be true.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-head rv">
+      <div>
+        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Recruiting Now</div>
+        <h2>Open Roles</h2>
+      </div>
+      <p class="lead">Four positions are open for immediate recruitment. Send your
+        resume to <a href="mailto:info@rwd.in">info@rwd.in</a> quoting the role.</p>
+    </div>
+
+    <ul class="roles rv">
+      {roles.map((r) => (
+        <li class="role">
+          <p class="role-fn">{r.fn}</p>
+          <h3>{r.title}</h3>
+          <p class="role-req">{r.req}</p>
+          <a class="role-apply" href={mail(`${r.title} — ${r.fn}`)}>Apply by email</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="career-card rv" style="margin-top:28px">
+      <div>
+        <div class="eyebrow" style="margin-bottom:12px"><span class="dots"><i></i><i></i></span> Open Applications</div>
+        <h3>Nothing matching above?</h3>
+        <p>We hire across project execution, sales &amp; CRM, design, and corporate
+          functions. Share your resume and the team will reach out when a role opens.</p>
+      </div>
+      <a class="btn btn-dark" href={mail('Career Application — RWD')}>Email Your Resume</a>
+    </div>
+  </section>
 </section>
 </Base>

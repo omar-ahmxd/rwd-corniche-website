@@ -1,0 +1,75 @@
+@charset "UTF-8";
+/* RWD — the careers page
+   ==========================================================================
+   Only the Employee Experience block. The hero, the role cards and the open-
+   application card already come from pages.css and are left alone.
+
+   The tokens are restated rather than shared, which is the convention
+   about.css sets out and home.css follows: each sheet declares them on its
+   own page id and promises nothing reaches another page. If a value changes
+   here, change it there too.
+
+   Scoped entirely to #page-careers.
+   ========================================================================= */
+
+#page-careers{
+  --gold:#B08D57;
+  --ink-1:#100F0E;
+  --rule:rgba(16,15,14,.14);
+  --mute:#6C6860;
+  --lux:'Playfair Display',Georgia,serif;
+  --lux-sans:'Jost','Archivo',sans-serif;
+}
+
+/* The head holds its place while the five pass it — the same device the
+   about page's approach section uses, because it is the same shape of
+   content: one claim, then the list that evidences it. */
+#page-careers .cx-how{
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:clamp(36px,6vw,110px); align-items:start;
+  max-width:1280px; margin:0 auto;
+  padding:clamp(84px,11vh,148px) clamp(24px,3.4vw,44px);
+  border-top:1px solid var(--rule);
+}
+#page-careers .cx-head{ position:sticky; top:clamp(100px,14vh,140px) }
+#page-careers .cx-head h2{
+  margin:16px 0 0;
+  font:400 clamp(27px,3vw,46px)/1.12 var(--lux); color:var(--ink-1);
+}
+#page-careers .cx-head h2 em{ font-style:italic; color:var(--gold) }
+#page-careers .cx-head .lead{
+  margin:18px 0 0; max-width:38ch;
+  font:300 14.5px/1.76 var(--lux-sans); color:var(--mute);
+}
+
+#page-careers .cx-steps{ list-style:none; margin:0; padding:0; border-bottom:1px solid var(--rule) }
+#page-careers .cx-steps li{
+  display:grid; grid-template-columns:clamp(44px,4.4vw,70px) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,24px);
+  padding:clamp(26px,3.6vh,40px) 0;
+  border-top:1px solid var(--rule);
+}
+#page-careers .cx-n{
+  padding-top:.3em;
+  font:400 12px/1 var(--lux-sans); letter-spacing:.2em; color:var(--gold);
+}
+#page-careers .cx-steps h3{
+  margin:0 0 10px;
+  font:400 clamp(19px,1.85vw,27px)/1.18 var(--lux); color:var(--ink-1);
+}
+#page-careers .cx-steps p{
+  margin:0; max-width:50ch;
+  font:300 14.5px/1.76 var(--lux-sans); color:var(--mute);
+}
+
+/* Set apart from the copy, and meant to come off before go-live. */
+#page-careers .cx-note{
+  grid-column:1/-1;
+  margin:clamp(30px,4vh,44px) 0 0;
+  font:300 12.5px/1.6 var(--lux-sans); color:var(--mute); font-style:italic;
+}
+
+@media (max-width:900px){
+  #page-careers .cx-how{ grid-template-columns:1fr }
+  #page-careers .cx-head{ position:static }
+}

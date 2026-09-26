@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+
+/* The contact page listed every project by hand in three separate <select>s.
+   Eleven options, written out three times, with no relationship to the
+   project data — so a new project meant four edits and a delivered one
+   quietly stayed on the "book a visit" list forever. One component, one
+   source. */
+interface Props { tail?: string }
+const { tail = 'Another RWD project' } = Astro.props;
+
+const all = await getCollection('projects');
+const byStatus = (s: string) =>
+  all.filter((p) => p.data.status === s)
+     .map((p) => p.data)
+     .sort((a, b) => a.name.localeCompare(b.name));
+
+const ongoing = byStatus('ongoing');
+const completed = byStatus('completed');
+---
+<optgroup label="Now selling">
+  {ongoing.map((p) => <option value={p.slug}>{p.name} — {p.loc}</option>)}
+</optgroup>
+<optgroup label="Delivered">
+  {completed.map((p) => <option value={p.slug}>{p.name} — {p.loc}</option>)}
+</optgroup>
+<option value="other">{tail}</option>

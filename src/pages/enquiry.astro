@@ -27,8 +27,7 @@ const completed = all.filter((p) => p.data.status === 'completed').map((p) => p.
 </section>
 
 <section class="block">
-  <form class="eq-form" method="post" action="/api/lead">
-    <input type="hidden" name="route" value="visit" />
+  <form class="eq-form f" method="post" action="/api/lead" data-route="visit">
     <label>Name<input name="name" required autocomplete="name" /></label>
     <label>Mobile<input name="phone" type="tel" required autocomplete="tel" /></label>
     <label>Email<input name="email" type="email" autocomplete="email" /></label>
@@ -44,12 +43,14 @@ const completed = all.filter((p) => p.data.status === 'completed').map((p) => p.
     <label>Preferred date<input name="date" type="date" /></label>
     <label>Message<textarea name="message" rows="4"></textarea></label>
     <button class="btn btn-solid" type="submit">Request a visit</button>
+    <div class="form-ok"><span class="dots"><i></i><i></i></span> Thanks — we will confirm your slot shortly.</div>
   </form>
 
   <p class="pj-note">Or call <a href="tel:+914440094009">044 4009 4009</a>, or message us on
     <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">WhatsApp</a>.</p>
 </section>
 
+<script src="/assets/js/lead-forms.js" is:inline></script>
 <script is:inline>
   /* /enquiry/?project=rwd-waterfront-kolathur arrives with the project chosen. */
   (function () {

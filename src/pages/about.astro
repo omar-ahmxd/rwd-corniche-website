@@ -1,26 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
+import Body from '../components/about/Body.astro';
 
-/* Not yet migrated. The brief has finished copy for this page (§06, §11, §12)
-   — this stub exists so every link in the header and footer resolves while
-   the migration is proved on the project pages first. */
+/* AboutPage plus the Organization block again, this time carrying the founder
+   and the founding date. Google reconciles the two by @id, so the same
+   organisation described on two pages is one entity rather than two. */
+const org = 'https://www.rwd.in/#organization';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: new URL('/about/', Astro.site).href,
+    name: 'About RWD',
+    description: 'RWD is a Chennai-based real-estate developer established in 2006, building residential communities, premium homes and plotted developments.',
+    mainEntity: { '@id': org },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': org,
+    name: 'RWD',
+    legalName: 'Ramky Wavoo Developers Pvt. Ltd.',
+    url: 'https://www.rwd.in/',
+    slogan: 'Builds Lasting Relationships',
+    foundingDate: '2006',
+    founder: { '@type': 'Person', name: 'W. S. Habib', jobTitle: 'Founder & Chairman' },
+    areaServed: { '@type': 'City', name: 'Chennai' },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Level 5, Diamond Dune, #323, Poonamallee High Road, Aminjikarai',
+      addressLocality: 'Chennai',
+      postalCode: '600029',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+  },
+];
 ---
 <Base
-  title="Relationships built into every square foot. | RWD Chennai"
-  description="RWD is a Chennai-based real-estate developer established in 2006, creating residential communities, premium homes and plotted developments."
+  title="About RWD — Chennai Property Developers Since 2006"
+  description="RWD is a Chennai-based real-estate developer established in 2006, building residential communities, premium homes and plotted developments with thoughtful planning and disciplined delivery."
   nav="about"
-  css={['/assets/css/pages.css']}
-  noindex={true}
+  image="/assets/media/about-lemongraz.jpg"
+  css={['/assets/css/pages.css', '/assets/css/about.css']}
+  schema={schema}
 >
-<section class="page-hero">
-  <div class="inner">
-    <p class="eyebrow"><span class="dots"><i></i><i></i></span>About RWD</p>
-    <h1>Relationships built into every square foot.</h1>
-    <p class="sub">RWD is a Chennai-based real-estate developer established in 2006, creating residential communities, premium homes and plotted developments.</p>
-  </div>
-</section>
-<section class="block">
-  <p class="pj-note">This page is next in the migration. Copy is ready in the
-    content brief; the layout follows the pattern proved on the project pages.</p>
+<section class="page" id="page-about">
+  <Body />
 </section>
 </Base>

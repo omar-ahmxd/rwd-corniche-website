@@ -1,26 +1,250 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectOptions from '../components/ProjectOptions.astro';
 
-/* Not yet migrated. The brief has finished copy for this page (§06, §11, §12)
-   — this stub exists so every link in the header and footer resolves while
-   the migration is proved on the project pages first. */
+/* Brief §12 Contact, with the routes the brief specifies. Two things changed
+   in the port:
+
+   1. The project <select>s are built from the collection instead of being
+      typed out three times.
+   2. Every field now has a name, and the forms post to /api/lead. The old
+      page's inputs had no name attributes at all and every form called
+      fakeSubmit(), which cleared the fields and showed "Thanks — the sales
+      team will call you back" without sending anything anywhere. That is
+      live on production today. Until api/lead.ts exists these now show a
+      fallback with the phone number rather than a false confirmation. */
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: new URL('/contact/', Astro.site).href,
+  name: 'Contact RWD',
+  mainEntity: {
+    '@type': 'Organization',
+    '@id': 'https://www.rwd.in/#organization',
+    name: 'RWD',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Level 5, Diamond Dune, #323, Poonamallee High Road, Aminjikarai',
+      addressLocality: 'Chennai',
+      postalCode: '600029',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    contactPoint: [
+      { '@type': 'ContactPoint', telephone: '+91-44-4009-4009', contactType: 'sales', areaServed: 'IN' },
+      { '@type': 'ContactPoint', telephone: '+91-44-4851-0842', contactType: 'customer support', areaServed: 'IN' },
+    ],
+  },
+}];
+
+const callback = ['Morning · 9am – 12pm', 'Afternoon · 12pm – 4pm', 'Evening · 4pm – 7pm'];
 ---
 <Base
-  title="Let's talk about what you are looking for. | RWD Chennai"
-  description="Whether you are looking for a home, a plot, project support or a development partnership, choose the right route and our team will connect with you."
+  title="Contact RWD — Sales, Site Visits & Customer Support | Chennai"
+  description="Talk to RWD about a home, a plot, project support, a land partnership or an investment. Sales 044 4009 4009, WhatsApp +91 95000 18201, Aminjikarai, Chennai."
   nav="contact"
   css={['/assets/css/pages.css']}
-  noindex={true}
+  schema={schema}
 >
-<section class="page-hero">
-  <div class="inner">
-    <p class="eyebrow"><span class="dots"><i></i><i></i></span>Contact</p>
-    <h1>Let's talk about what you are looking for.</h1>
-    <p class="sub">Whether you are looking for a home, a plot, project support or a development partnership, choose the right route and our team will connect with you.</p>
+<section class="page" id="page-contact">
+
+  <div class="ct-hero">
+    <div class="ct-in">
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span> Contact</div>
+      <h1>Let&rsquo;s talk about <em>what you are looking for.</em></h1>
+      <p class="ct-lede">Whether you are looking for a home, a plot, project
+        support, a development partnership or an investment opportunity, choose
+        the right route below and our team will connect with you.</p>
+    </div>
   </div>
+
+  <!-- Someone who already knows what they want should not have to fill in a
+       form to find a phone number. -->
+  <div class="ct-lines">
+    <a href="tel:+914440094009"><span>Sales</span><b>044 4009 4009</b></a>
+    <a href="tel:+914448510842"><span>Corporate office</span><b>044 4851 0842</b></a>
+    <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">
+      <span>WhatsApp</span><b>+91 95000 18201</b></a>
+    <a href="mailto:sales@rwd.in"><span>Email</span><b>sales@rwd.in</b></a>
+  </div>
+
+  <div class="ct-body">
+    <div class="rt">
+      <!-- Radio inputs, so the tabs work with no JavaScript. data-route names
+           each one for deep links: /contact/?route=land. -->
+      <input class="rt-in" type="radio" name="ctroute" id="r1" data-route="sales" checked />
+      <input class="rt-in" type="radio" name="ctroute" id="r2" data-route="visit" />
+      <input class="rt-in" type="radio" name="ctroute" id="r3" data-route="support" />
+      <input class="rt-in" type="radio" name="ctroute" id="r4" data-route="land" />
+      <input class="rt-in" type="radio" name="ctroute" id="r5" data-route="careers" />
+      <input class="rt-in" type="radio" name="ctroute" id="r6" data-route="invest" />
+
+      <div class="rt-tabs">
+        <label for="r1">Sales enquiry</label>
+        <label for="r2">Book a site visit</label>
+        <label for="r3">Customer support</label>
+        <label for="r4">Land &amp; partnership</label>
+        <label for="r6">Investors</label>
+        <label for="r5">Careers</label>
+      </div>
+
+      <div class="rt-panels">
+
+        <form class="rt-p p1 f" data-route="sales">
+          <p class="f-note">For availability, pricing and plans on a project you are considering.</p>
+          <label><span>Name</span><input name="name" type="text" required autocomplete="name" /></label>
+          <label><span>Mobile</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+91" /></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" /></label>
+          <label><span>Project</span><select name="project"><ProjectOptions /></select></label>
+          <label><span>Preferred callback time</span><select name="callback">
+            {callback.map((c) => <option>{c}</option>)}
+          </select></label>
+          <label class="wide"><span>Message</span><textarea name="message" rows="3" placeholder="What are you looking for?"></textarea></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Send enquiry</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Thanks — the sales team will call you back.</div>
+        </form>
+
+        <form class="rt-p p2 f" data-route="visit">
+          <p class="f-note">Visits run during office hours. We will confirm the slot by phone before you travel.</p>
+          <label><span>Name</span><input name="name" type="text" required autocomplete="name" /></label>
+          <label><span>Mobile</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+91" /></label>
+          <label><span>Project</span><select name="project"><ProjectOptions /></select></label>
+          <label><span>Preferred date</span><input name="date" type="date" /></label>
+          <label><span>Preferred time</span><select name="time">
+            <option>Morning</option><option>Afternoon</option><option>Evening</option>
+          </select></label>
+          <label><span>Visitors</span><input name="visitors" type="number" min="1" max="12" value="2" /></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Request a visit</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Thanks — we will confirm your slot shortly.</div>
+        </form>
+
+        <!-- Brief §11: a customer should never have to use the sales enquiry
+             form to raise a post-sale issue. Separate route, separate desk. -->
+        <form class="rt-p p3 f" data-route="support">
+          <p class="f-note">Already bought with RWD? This reaches the customer care desk, not sales.</p>
+          <label><span>Customer name</span><input name="name" type="text" required autocomplete="name" /></label>
+          <label><span>Mobile</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+91" /></label>
+          <label><span>Project</span><select name="project"><ProjectOptions /></select></label>
+          <label><span>Unit / plot no.</span><input name="unit" type="text" /></label>
+          <label class="wide"><span>Query category</span><select name="category">
+            <option>Construction update</option>
+            <option>Documentation &amp; registration</option>
+            <option>Payments &amp; statements</option>
+            <option>Handover &amp; possession</option>
+            <option>Snag or service request</option>
+            <option>Something else</option>
+          </select></label>
+          <label class="wide"><span>Message</span><textarea name="message" rows="3"></textarea></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Raise a request</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Logged — customer care will be in touch.</div>
+        </form>
+
+        <form class="rt-p p4 f" data-route="land">
+          <p class="f-note">Have land with development potential? Tell us where it is and we will come back on the options.</p>
+          <label><span>Name</span><input name="name" type="text" required autocomplete="name" /></label>
+          <label><span>Mobile</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+91" /></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" /></label>
+          <label><span>Land location</span><input name="land_location" type="text" placeholder="Locality, district" /></label>
+          <label><span>Extent</span><input name="extent" type="text" placeholder="Acres or sq. ft." /></label>
+          <label><span>Ownership</span><select name="ownership">
+            <option>Sole owner</option><option>Joint owners</option>
+            <option>Power of attorney</option><option>Other</option>
+          </select></label>
+          <label class="wide"><span>Message</span><textarea name="message" rows="3"></textarea></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Submit a land opportunity</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Received — the development team will review it.</div>
+        </form>
+
+        <form class="rt-p p6 f" data-route="invest">
+          <p class="f-note">Interested in investing in RWD developments? Tell us a little about yourself
+            and what you are looking for, and we will come back with the opportunities that fit.</p>
+          <label><span>Name</span><input name="name" type="text" required autocomplete="name" /></label>
+          <label><span>Mobile</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+91" /></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" /></label>
+          <label><span>Investing as</span><select name="investor_type">
+            <option>Individual</option><option>Family office</option>
+            <option>Fund or institution</option><option>Other</option>
+          </select></label>
+          <label><span>Indicative amount</span><select name="ticket">
+            <option>Under ₹1 crore</option><option>₹1 – 5 crore</option>
+            <option>₹5 – 25 crore</option><option>Above ₹25 crore</option>
+            <option>Prefer to discuss</option>
+          </select></label>
+          <label class="wide"><span>Message</span><textarea name="message" rows="3"
+            placeholder="Horizon, the kind of projects you prefer, anything else we should know"></textarea></label>
+          <div class="f-act"><button class="btn btn-solid" type="submit">Submit investment interest</button></div>
+          <div class="form-ok"><span class="dots"><i></i><i></i></span> Received — we will be in touch to take it forward.</div>
+        </form>
+
+        <div class="rt-p p5 rt-plain">
+          <p class="f-note">Careers are handled by HR, deliberately not through the sales form.</p>
+          <p class="rt-say">Four roles are open for immediate recruitment. Send your resume quoting the role.</p>
+          <div class="f-act">
+            <a class="btn btn-solid" href="/careers/">See open roles</a>
+            <a class="btn btn-dark" href="mailto:info@rwd.in?subject=Career%20Application%20%E2%80%94%20RWD">Email info@rwd.in</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <section class="ct-office">
+    <div class="ct-office-in">
+      <div class="ct-card">
+        <h2>Corporate Office</h2>
+        <p class="ct-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5"/></svg><span><b>RWD Private Limited</b><br />
+          Level 5, &ldquo;Diamond Dune&rdquo; #323,<br />
+          Poonamallee High Road,<br />
+          Aminjikarai, Chennai &mdash; 600 029</span></p>
+        <p class="ct-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><span>
+          <a href="tel:+914448510842">044 4851 0842</a><br />
+          <a href="tel:+914440094009">044 4009 4009</a><br />
+          <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">+91 95000 18201</a>
+        </span></p>
+        <p class="ct-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1m1.5 2L12 12l7.5-5z"/></svg><span>
+          <a href="mailto:sales@rwd.in">sales@rwd.in</a><br />
+          <a href="mailto:info@rwd.in">info@rwd.in</a>
+        </span></p>
+        <a class="pj-dir" href="https://www.google.com/maps/search/?api=1&query=RWD+Diamond+Dune+323+Poonamallee+High+Road+Aminjikarai+Chennai"
+           target="_blank" rel="noopener">Get directions &#8599;</a>
+        <ul class="ct-social">
+          <li><a href="https://www.facebook.com/rwd.ind" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://twitter.com/rwdchennai" target="_blank" rel="noopener">Twitter</a></li>
+          <li><a href="https://www.youtube.com/channel/UCWIf-0nKxnmUGEe2VqGqjzA" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+
+      <div class="ct-map">
+        <iframe src="https://maps.google.com/maps?q=RWD+Diamond+Dune+323+Poonamallee+High+Road+Aminjikarai+Chennai&z=16&output=embed"
+          title="Map showing the RWD corporate office"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
 </section>
-<section class="block">
-  <p class="pj-note">This page is next in the migration. Copy is ready in the
-    content brief; the layout follows the pattern proved on the project pages.</p>
-</section>
+
+<script src="/assets/js/lead-forms.js" is:inline></script>
+<script is:inline>
+  /* /contact/?route=land opens on that route, replacing the old
+     #contact/land. A real query string this time, so it survives a reload and
+     can be pasted into a campaign. Without JavaScript the tabs still work —
+     they are CSS-driven radios — you just land on the first one. */
+  (function () {
+    var want = new URLSearchParams(location.search).get('route');
+    if (!want) return;
+    var input = document.querySelector('.rt-in[data-route="' + CSS.escape(want) + '"]');
+    if (!input) return;
+    input.checked = true;
+    var head = document.querySelector('header');
+    var body = document.querySelector('.ct-body');
+    if (body) {
+      window.scrollTo({
+        top: body.getBoundingClientRect().top + window.scrollY - (head ? head.offsetHeight : 0),
+        behavior: 'instant'
+      });
+    }
+  }());
+</script>
 </Base>

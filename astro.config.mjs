@@ -20,7 +20,9 @@ export default defineConfig({
        page that does not exist or miss one that does. The pages still being
        migrated carry noindex and are filtered out here to match. */
     sitemap({
-      filter: (page) => !/\/(enquiry|customer|about|careers|contact)\/$/.test(page),
+      /* /enquiry/ is a form, and /customer/ is still a stub — both carry
+         noindex, so keeping them out of the sitemap matches. */
+      filter: (page) => !/\/(enquiry|customer)\/$/.test(page),
     }),
   ],
 });
