@@ -1,0 +1,263 @@
+@charset "UTF-8";
+/* RWD — editorial pages
+   ==========================================================================
+   The long-read pages: Landowners, Channel Partners, the NRI Guide and
+   Insights. One sheet for all four rather than one per page, because they are
+   the same kind of document — a proposition, then the substance, then a way
+   to start a conversation — and four sheets would drift the way the three
+   card designs did.
+
+   Scoped to .rwd-editorial, not to a page id. Every scoped-to-an-id sheet on
+   this site has now cost something: pages.css matched nothing on /projects/
+   because the wrapper was missing, projects.css could not dress the homepage,
+   and hero.css hid the site's own header everywhere but the homepage. A class
+   travels; an id does not.
+
+   The home page's system throughout: bone ground, one muted gold on every
+   label and rule, Playfair for anything read as a voice and Jost for anything
+   read as a label. Hairlines, never boxes. One left edge.
+   ========================================================================= */
+
+.rwd-editorial{
+  --bone:#F3F0E9;
+  --bone-2:#EAE5D9;
+  --ink-1:#100F0E;
+  --bark:#2B211A;
+  --gold:#B08D57;
+  --gold-lt:#CBAE80;
+  --rule:rgba(16,15,14,.14);
+  --rule-i:rgba(255,255,255,.14);
+  --say:#2E2B27;
+  --mute:#6C6860;
+  --mute-i:#A7A199;
+  --paper-i:#F4F1EA;
+
+  background:var(--bone);
+  color:var(--say);
+}
+
+.rwd-editorial .ed-in{
+  max-width:1180px; margin:0 auto;
+  padding-inline:clamp(24px,3.4vw,52px);
+}
+.rwd-editorial .ed-narrow{ max-width:760px }
+
+/* ---- Hero ---------------------------------------------------------------
+   Type on bone, not a picture: these pages are arguments, and a stock photo
+   at the top of an argument is an apology for it. */
+.rwd-editorial .ed-hero{
+  padding-block:clamp(56px,9vh,116px) clamp(34px,5vh,62px);
+  border-bottom:1px solid var(--rule);
+}
+.rwd-editorial .ed-eyebrow{
+  display:flex; align-items:center; gap:12px; margin:0 0 clamp(18px,2.4vh,26px);
+  font:500 11px/1 var(--lux-sans); letter-spacing:.26em; text-transform:uppercase;
+  color:var(--gold);
+}
+.rwd-editorial .ed-eyebrow .dots i{ width:6px; height:6px }
+.rwd-editorial .ed-hero h1{
+  margin:0; max-width:19ch;
+  font:400 clamp(34px,4.6vw,66px)/1.04 var(--lux);
+  letter-spacing:-.015em; color:var(--ink-1); text-wrap:balance;
+}
+.rwd-editorial .ed-hero h1 em{ font-style:italic; color:var(--gold) }
+.rwd-editorial .ed-lede{
+  margin:clamp(22px,3vh,32px) 0 0; max-width:62ch;
+  padding-left:20px; border-left:1px solid var(--gold);
+  font:300 clamp(15px,1.15vw,17.5px)/1.75 var(--lux-sans); color:var(--mute);
+}
+
+/* ---- Sections ----------------------------------------------------------- */
+.rwd-editorial .ed-sec{ padding-block:clamp(52px,8vh,104px) }
+.rwd-editorial .ed-sec + .ed-sec{ padding-top:0 }
+.rwd-editorial .ed-head{
+  display:flex; align-items:baseline; gap:clamp(14px,2vw,26px);
+  margin-bottom:clamp(26px,3.6vh,42px);
+  padding-bottom:16px; border-bottom:1px solid var(--rule);
+}
+.rwd-editorial .ed-n{
+  font:500 11px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold); flex:none;
+}
+.rwd-editorial .ed-head h2{
+  margin:0; font:400 clamp(23px,2.6vw,38px)/1.1 var(--lux); color:var(--ink-1);
+}
+.rwd-editorial .ed-head h2 em{ font-style:italic; color:var(--gold) }
+
+.rwd-editorial .ed-body p{
+  margin:0 0 clamp(16px,2vh,22px); max-width:66ch;
+  font:300 clamp(15px,1.1vw,16.5px)/1.78 var(--lux-sans); color:var(--say);
+}
+.rwd-editorial .ed-body p:last-child{ margin-bottom:0 }
+.rwd-editorial .ed-body strong{ font-weight:500; color:var(--ink-1) }
+.rwd-editorial .ed-body a{ color:var(--ink-1); border-bottom:1px solid var(--gold) }
+
+/* ---- Ruled list, numbered ------------------------------------------------ */
+.rwd-editorial .ed-steps{ list-style:none; counter-reset:s; margin:0; padding:0 }
+.rwd-editorial .ed-steps li{
+  counter-increment:s; position:relative;
+  display:grid; grid-template-columns:clamp(42px,4.2vw,66px) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,24px);
+  padding:clamp(20px,2.8vh,30px) 0; border-top:1px solid var(--rule);
+}
+.rwd-editorial .ed-steps li:last-child{ border-bottom:1px solid var(--rule) }
+.rwd-editorial .ed-steps li::before{
+  content:counter(s,decimal-leading-zero); padding-top:.32em;
+  font:500 11px/1 var(--lux-sans); letter-spacing:.2em; color:var(--gold);
+}
+.rwd-editorial .ed-steps h3{
+  margin:0 0 9px; font:400 clamp(18px,1.7vw,25px)/1.2 var(--lux); color:var(--ink-1);
+}
+.rwd-editorial .ed-steps p{
+  margin:0; max-width:58ch;
+  font:300 14.5px/1.76 var(--lux-sans); color:var(--mute);
+}
+
+/* ---- Plain ruled list ---------------------------------------------------- */
+.rwd-editorial .ed-list{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:0 clamp(24px,3vw,52px);
+}
+.rwd-editorial .ed-list li{
+  display:flex; align-items:baseline; gap:12px;
+  padding:14px 0; border-bottom:1px solid var(--rule);
+  font:300 15px/1.6 var(--lux-sans); color:var(--say);
+}
+.rwd-editorial .ed-list li::before{
+  content:''; flex:none; width:5px; height:5px; border-radius:50%;
+  background:var(--gold); transform:translateY(-3px);
+}
+
+/* ---- Question and answer -------------------------------------------------
+   The NRI guide is mostly this. Open by default: a guide whose answers are
+   all folded away is a guide that does not want to be read, and every answer
+   here is short enough to sit in the open. */
+.rwd-editorial .ed-qa{ margin:0 }
+.rwd-editorial .ed-qa > div{ padding:clamp(20px,2.8vh,30px) 0; border-top:1px solid var(--rule) }
+.rwd-editorial .ed-qa > div:last-child{ border-bottom:1px solid var(--rule) }
+.rwd-editorial .ed-qa h3{
+  margin:0 0 11px; max-width:52ch;
+  font:400 clamp(17px,1.5vw,22px)/1.3 var(--lux); color:var(--ink-1);
+}
+.rwd-editorial .ed-qa p{
+  margin:0 0 12px; max-width:64ch;
+  font:300 14.5px/1.78 var(--lux-sans); color:var(--mute);
+}
+.rwd-editorial .ed-qa p:last-child{ margin-bottom:0 }
+.rwd-editorial .ed-qa b{ font-weight:500; color:var(--say) }
+
+/* ---- Dark band ----------------------------------------------------------- */
+.rwd-editorial .ed-dark{ background:var(--ink-1); color:var(--paper-i) }
+.rwd-editorial .ed-dark .ed-head{ border-bottom-color:var(--rule-i) }
+.rwd-editorial .ed-dark .ed-head h2{ color:var(--paper-i) }
+.rwd-editorial .ed-dark .ed-n{ color:var(--gold-lt) }
+.rwd-editorial .ed-dark .ed-body p{ color:rgba(244,241,234,.8) }
+.rwd-editorial .ed-dark .ed-list li{ color:rgba(244,241,234,.86); border-bottom-color:var(--rule-i) }
+.rwd-editorial .ed-dark .ed-steps li{ border-top-color:var(--rule-i) }
+.rwd-editorial .ed-dark .ed-steps li:last-child{ border-bottom-color:var(--rule-i) }
+.rwd-editorial .ed-dark .ed-steps h3{ color:var(--paper-i) }
+.rwd-editorial .ed-dark .ed-steps p{ color:var(--mute-i) }
+
+/* ---- Forms ---------------------------------------------------------------
+   Underlined fields, not boxes — the same hairline logic as everything else.
+   A boxed form on a page of rules reads as an interruption. */
+.rwd-editorial .ed-form{
+  display:grid; gap:clamp(20px,2.6vw,32px) clamp(22px,3vw,44px);
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.rwd-editorial .ed-form label{ display:grid; gap:9px }
+.rwd-editorial .ed-form .wide{ grid-column:1/-1 }
+.rwd-editorial .ed-form label > span{
+  font:500 10.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  color:var(--mute);
+}
+.rwd-editorial .ed-form input,
+.rwd-editorial .ed-form select,
+.rwd-editorial .ed-form textarea{
+  width:100%; padding:10px 0; border:0; border-bottom:1px solid var(--rule);
+  background:transparent; color:var(--ink-1);
+  font:300 16px/1.5 var(--lux-sans); border-radius:0;
+}
+.rwd-editorial .ed-form textarea{ resize:vertical; min-height:96px }
+.rwd-editorial .ed-form input:focus,
+.rwd-editorial .ed-form select:focus,
+.rwd-editorial .ed-form textarea:focus{ outline:0; border-bottom-color:var(--gold) }
+.rwd-editorial .ed-form input[type="file"]{ padding:12px 0; font-size:13.5px; color:var(--mute) }
+.rwd-editorial .ed-form .ed-act{ grid-column:1/-1; display:flex; flex-wrap:wrap; gap:14px; align-items:center }
+.rwd-editorial .ed-form .f-note{
+  grid-column:1/-1; margin:0;
+  font:300 13.5px/1.7 var(--lux-sans); color:var(--mute);
+}
+
+/* ---- Buttons -------------------------------------------------------------
+   Stated here because every button style on this site is scoped to a page id
+   and none of those ids is on these pages — which is exactly how .btn-solid
+   came out signal green and .btn-line came out as plain text. */
+.rwd-editorial .btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:16px 32px; border:1px solid transparent;
+  font:500 11px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  transition:background .3s, border-color .3s, color .3s;
+}
+.rwd-editorial .btn-solid{ background:var(--ink-1); color:var(--paper-i); border-color:var(--ink-1) }
+.rwd-editorial .btn-solid:hover{ background:var(--gold); border-color:var(--gold); color:var(--ink-1) }
+.rwd-editorial .btn-line{ background:transparent; color:var(--ink-1); border-color:var(--rule) }
+.rwd-editorial .btn-line:hover{ border-color:var(--gold); color:var(--gold) }
+.rwd-editorial .ed-dark .btn-solid{ background:var(--paper-i); color:var(--ink-1); border-color:var(--paper-i) }
+.rwd-editorial .ed-dark .btn-solid:hover{ background:var(--gold); border-color:var(--gold) }
+.rwd-editorial .ed-dark .btn-line{ color:var(--paper-i); border-color:var(--rule-i) }
+.rwd-editorial .btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px }
+
+/* ---- Pending confirmation ------------------------------------------------
+   Same device the project sheet uses: deliberately plain and slightly
+   uncomfortable, so it is obvious in a client review and obvious that it is
+   meant to come off. */
+.rwd-editorial .ed-prov{
+  display:flex; gap:10px; align-items:baseline; flex-wrap:wrap;
+  margin:clamp(22px,3vh,32px) 0 0; padding:12px 16px;
+  border-left:3px solid #C9A227; background:#FBF6E4;
+  font:300 13.5px/1.65 var(--lux-sans); color:#5A4A12;
+}
+.rwd-editorial .ed-prov b{
+  font:500 10.5px/1 var(--lux-sans); letter-spacing:.14em; text-transform:uppercase;
+  color:#8A6D12;
+}
+
+/* ---- Empty index --------------------------------------------------------- */
+.rwd-editorial .ed-empty{
+  padding:clamp(40px,6vh,72px) 0; border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.rwd-editorial .ed-empty p{
+  margin:0 0 14px; max-width:60ch;
+  font:300 15.5px/1.75 var(--lux-sans); color:var(--mute);
+}
+
+/* ---- Close --------------------------------------------------------------- */
+.rwd-editorial .ed-close{
+  padding-block:clamp(56px,8vh,110px); text-align:center;
+  border-top:1px solid var(--rule);
+}
+.rwd-editorial .ed-dark .ed-close{ border-top-color:var(--rule-i) }
+.rwd-editorial .ed-close h2{
+  margin:0 auto; max-width:20ch;
+  font:400 clamp(25px,3vw,44px)/1.14 var(--lux); color:var(--ink-1);
+}
+.rwd-editorial .ed-dark .ed-close h2{ color:var(--paper-i) }
+.rwd-editorial .ed-close h2 em{ font-style:italic; color:var(--gold) }
+.rwd-editorial .ed-close-act{
+  display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
+  margin-top:clamp(24px,3.2vh,34px);
+}
+
+/* ---- Motion --------------------------------------------------------------
+   Both halves gated on html.js. Gating only the hiding rule gives it a type
+   selector its override does not have, which is how the homepage shipped
+   invisible. */
+@media (prefers-reduced-motion:no-preference){
+  html.js .rwd-editorial .rv{
+    transform:translateY(24px);
+    transition:opacity .8s ease, transform 1s cubic-bezier(.22,.61,.36,1);
+  }
+  html.js .rwd-editorial .rv.in{ transform:none }
+}

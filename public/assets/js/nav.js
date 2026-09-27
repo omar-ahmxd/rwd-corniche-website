@@ -24,41 +24,58 @@
   nav.classList.add('plate');
   nav.classList.remove('solid');
 
-  /* ---- Projects ---------------------------------------------------------
-     On a fine pointer CSS already opens this on hover; the class is for
-     keyboard, touch, and for holding it open after a deliberate click.
+  /* ---- Dropdowns --------------------------------------------------------
+     Every .has-sub in the bar, not just the Projects panel this used to look
+     up by id. There are two now — Projects and Partner — and a third would
+     have needed a third copy of this block.
+
+     On a fine pointer CSS already opens them on hover; the class is for
+     keyboard, touch, and for holding one open after a deliberate click.
   ---------------------------------------------------------------------- */
 
-  var proj   = document.getElementById('projects');
-  var subBtn = proj && proj.querySelector('.subtoggle');
+  var subs = [].slice.call(nav.querySelectorAll('.has-sub'));
 
-  function setSub(open) {
-    if (!proj) return;
-    proj.classList.toggle('open', open);
-    subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  function setSub(group, open) {
+    group.classList.toggle('open', open);
+    var btn = group.querySelector('.subtoggle');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
-  if (subBtn) {
-    subBtn.addEventListener('click', function (e) {
+  function closeAll(except) {
+    subs.forEach(function (g) { if (g !== except) setSub(g, false); });
+  }
+
+  subs.forEach(function (group) {
+    var btn = group.querySelector('.subtoggle');
+    if (!btn) return;
+
+    btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      setSub(!proj.classList.contains('open'));
+      var open = !group.classList.contains('open');
+      closeAll(group);
+      setSub(group, open);
     });
 
-    /* Any destination closes it — the router swaps the page underneath, and
-       a panel left hanging over the new one reads as a bug. */
-    proj.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setSub(false);
+    /* Any destination closes it — the page changes underneath, and a panel
+       left hanging over the new one reads as a bug. */
+    group.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setSub(group, false);
     });
+  });
 
-    document.addEventListener('click', function (e) {
-      if (!nav.contains(e.target)) setSub(false);
-    });
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target)) closeAll(null);
+  });
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      if (proj.classList.contains('open')) { setSub(false); subBtn.focus(); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    subs.forEach(function (g) {
+      if (!g.classList.contains('open')) return;
+      setSub(g, false);
+      var btn = g.querySelector('.subtoggle');
+      if (btn) btn.focus();
     });
-  }
+  });
 
   /* An open drawer needs something solid behind the bar whatever the scroll
      position is. The drawer is the inline script's business; this only

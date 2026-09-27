@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+
+/* The NRI guide.
+
+   Not in the content brief — this is one of the client's own additions, and
+   the only one of the four that had to be written rather than carried over.
+   What is here is the general framework an NRI buyer needs before they talk
+   to anybody: who may buy, how money must move, what is deducted, what may be
+   sent back. It is written to be accurate and useful, not to be a brochure.
+
+   Two disciplines on this page. Anything rate-shaped — limits, percentages,
+   duty — is the sort of thing that changes in a budget, so the page says
+   plainly that it is general information as it stands, and points the reader
+   at a chartered accountant for their own position. And anything specific to
+   RWD that only RWD knows — the NRI desk, which projects are open, whether
+   PoA is supported in-house — is marked as pending rather than guessed at. */
+
+const faqs = [
+  {
+    q: 'Can an NRI or OCI buy property in India?',
+    a: 'Yes, for residential and commercial property, under the Reserve Bank of India’s general permission — no separate approval is needed for each purchase. The restriction is on land: an NRI or OCI cannot <b>purchase</b> agricultural land, plantation property or a farmhouse, although such property can be inherited, and in some cases received as a gift from a resident relative.',
+  },
+  {
+    q: 'How must the money reach India?',
+    a: 'Through normal banking channels only. That means an inward remittance from abroad, or funds held in an NRE, NRO or FCNR account. Payment cannot be made in foreign currency notes, by traveller’s cheque, or from an account outside these routes — the payment trail is what establishes, years later, how much may be repatriated.',
+  },
+  {
+    q: 'What is the difference between NRE and NRO, for a purchase?',
+    a: 'An NRE account holds income earned abroad and is freely repatriable. An NRO account holds income earned in India — rent, dividends, a previous sale — and repatriation from it is capped and requires certification. Buying from NRE funds keeps the cleanest repatriation position; buying from NRO is permitted but the money is harder to send back later.',
+  },
+  {
+    q: 'Can an NRI take a home loan in India?',
+    a: 'Yes. Indian banks and housing finance companies lend to NRIs and OCIs against Indian property. The loan is sanctioned and disbursed in rupees, and repaid in rupees — through inward remittance, or by debit to an NRE, NRO or FCNR account. Loan-to-value and tenor are usually a little tighter than for a resident borrower.',
+  },
+  {
+    q: 'Do I have to be in India to complete the purchase?',
+    a: 'No. Most NRI buyers complete through a <b>Power of Attorney</b>, giving a trusted person in India authority to sign and register on their behalf. The document must be executed correctly to be accepted: signed before the Indian consulate in your country of residence, or notarised and apostilled there, and then stamped and adjudicated in India. A PoA drafted loosely, or stamped incorrectly, is the single most common reason an NRI registration stalls.',
+  },
+  {
+    q: 'What documents will I need?',
+    a: 'A valid passport, and an OCI card or proof of Indian origin where the passport is foreign. A PAN — mandatory, because the transaction is reported against it. Overseas address proof, recent photographs, and the PoA where one is being used. Your banker will ask for more for a loan.',
+  },
+  {
+    q: 'What tax is deducted when I buy?',
+    a: 'It depends on who is selling. Buying from a <b>resident</b> seller, you deduct TDS on the consideration above the statutory threshold. Buying from <b>another NRI</b>, the deduction is against the seller’s capital gain and is materially higher, with surcharge and cess on top — and the obligation to deduct correctly sits with you, the buyer. Get this checked before you pay; a shortfall is recovered from the buyer, not the seller.',
+  },
+  {
+    q: 'What tax applies while I hold it, and when I sell?',
+    a: 'Rental income from Indian property is taxable in India, whether or not you are resident, and is declared on an Indian return. On sale, gains are taxed as short or long term depending on how long the property was held, with indexation and reinvestment reliefs available on long-term gains. If your country of residence has a double taxation avoidance agreement with India, relief for tax paid here is usually claimable there.',
+  },
+  {
+    q: 'Can I send the money back out again?',
+    a: 'Yes, within limits. Where the property was bought in line with FEMA and paid for through proper banking channels, sale proceeds of up to two residential properties may be repatriated. Beyond that, and for funds held in an NRO account generally, there is an annual ceiling per financial year, and a chartered accountant’s certification is required for the remittance. This is the point at which the payment trail from the original purchase matters.',
+  },
+  {
+    q: 'How do I check a project is legitimate before I commit?',
+    a: 'Verify the RERA registration number on the Tamil Nadu RERA portal — every project on this site publishes its number on its own page. That gives you the approved plans, the declared completion date and the promoter’s filings. Then have a local advocate run title and encumbrance checks independently of the developer.',
+  },
+];
+
+const steps = [
+  { h: 'Shortlist from where you are', p: 'Every project here carries its configurations, areas, RERA number, location and floor plans. The map shows the whole portfolio against the city, which is usually the harder thing to judge from abroad.' },
+  { h: 'See it without flying', p: 'The sales desk runs video walkthroughs of the site and the model apartment, on a call, at a time that works across your timezone.' },
+  { h: 'Get your paperwork in order early', p: 'PAN, passport, OCI where applicable, and the PoA if someone will sign for you. The PoA takes the longest — start it before you choose, not after.' },
+  { h: 'Move money the right way', p: 'Through NRE, NRO, FCNR or inward remittance, and keep every advice note. This is what your accountant will need when you want to repatriate.' },
+  { h: 'Register, and take handover', p: 'Your attorney signs and registers in India. Construction updates continue to you wherever you are.' },
+];
+
+/* FAQPage structured data. Strip the inline emphasis — the schema wants text,
+   and Google is explicit that the answer it indexes should match the answer
+   on the page in substance, which stripped markup still does. */
+const plain = (s: string) => s.replace(/<[^>]+>/g, '');
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'NRI Guide to Buying Property in Chennai',
+    url: new URL('/nri-guide/', Astro.site).href,
+    about: { '@id': 'https://www.rwd.in/#organization' },
+  },
+];
+---
+<Base
+  title="NRI Guide to Buying Property in Chennai | RWD"
+  description="A practical guide for NRIs and OCIs buying property in Chennai: who can buy, how funds must be remitted, home loans, Power of Attorney, TDS, and repatriation of sale proceeds."
+  nav="nri"
+  css={['/assets/css/editorial.css']}
+  schema={schema}
+>
+<section class="page rwd-editorial" id="page-nri">
+
+  <header class="ed-hero">
+    <div class="ed-in">
+      <p class="ed-eyebrow"><span class="dots"><i></i><i></i></span>For NRI &amp; OCI buyers</p>
+      <h1>Buying in Chennai, from <em>anywhere else.</em></h1>
+      <p class="ed-lede">Buying property in India from abroad is not difficult, but it is
+        exacting: the rules about who may buy, how the money travels and what may
+        be sent back are specific, and the decisions that matter most are the ones
+        made before any money moves. Here is the framework.</p>
+    </div>
+  </header>
+
+  <section class="ed-sec">
+    <div class="ed-in ed-narrow">
+      <div class="ed-head rv">
+        <span class="ed-n">01</span>
+        <h2>The essentials</h2>
+      </div>
+      <div class="ed-qa rv">
+        {faqs.map((f) => (
+          <div>
+            <h3>{f.q}</h3>
+            <p set:html={f.a} />
+          </div>
+        ))}
+      </div>
+      <p class="ed-prov"><b>General information, not advice</b>Thresholds, rates and
+        limits change — often at a budget — and your position depends on your
+        country of residence and your own circumstances. Treat this as the shape
+        of the thing, and take a chartered accountant&rsquo;s view on the numbers
+        before you commit.</p>
+    </div>
+  </section>
+
+  <div class="ed-dark">
+    <section class="ed-sec">
+      <div class="ed-in">
+        <div class="ed-head rv">
+          <span class="ed-n">02</span>
+          <h2>Buying with RWD, from abroad</h2>
+        </div>
+        <ol class="ed-steps rv">
+          {steps.map((s) => (
+            <li><div><h3>{s.h}</h3><p>{s.p}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <section class="ed-sec">
+    <div class="ed-in ed-narrow">
+      <div class="ed-head rv">
+        <span class="ed-n">03</span>
+        <h2>Talk to the NRI desk</h2>
+      </div>
+      <form class="ed-form f rv" data-route="nri">
+        <p class="f-note">Tell us where you are and what you are looking for. We will
+          come back at a time that works in your timezone.</p>
+        <label><span>Name</span><input name="name" type="text" required autocomplete="name" /></label>
+        <label><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+        <label><span>Phone <em>(with country code)</em></span><input name="phone" type="tel" required autocomplete="tel" /></label>
+        <label><span>Country of residence</span><input name="country" type="text" autocomplete="country-name" /></label>
+        <label><span>Looking for</span>
+          <select name="looking_for">
+            <option>A home for family in Chennai</option>
+            <option>A home to return to</option>
+            <option>An investment</option>
+            <option>Not decided yet</option>
+          </select>
+        </label>
+        <label><span>Best time to call <em>(your local time)</em></span>
+          <select name="callback">
+            <option>Morning</option><option>Afternoon</option><option>Evening</option>
+          </select>
+        </label>
+        <label class="wide"><span>Message</span><textarea name="message" rows="3"
+          placeholder="Budget, configuration, part of the city, timeline"></textarea></label>
+        <div class="ed-act">
+          <button class="btn btn-solid" type="submit">Request a call</button>
+          <a class="btn btn-line" href="https://api.whatsapp.com/send?phone=919500018201"
+             target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="form-ok"><span class="dots"><i></i><i></i></span> Received — we will come back to you at the time you asked for.</div>
+      </form>
+      <p class="ed-prov"><b>Pending confirmation</b>RWD to confirm: whether there is a
+        dedicated NRI desk and its direct contact; which projects are open to NRI
+        buyers; whether RWD assists with drafting or adjudicating a Power of
+        Attorney; and any empanelled banks for NRI home loans.</p>
+    </div>
+  </section>
+
+  <div class="ed-in">
+    <section class="ed-close">
+      <h2>See the portfolio before you <em>see the city.</em></h2>
+      <div class="ed-close-act">
+        <a class="btn btn-solid" href="/projects/">Explore projects</a>
+        <a class="btn btn-line" href="/projects/map/">See them on the map</a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<script src="/assets/js/lead-forms.js" is:inline></script>
+</Base>

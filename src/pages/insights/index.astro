@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+
+/* Brief §12, Insights / Newsroom.
+
+   The brief is firm about what this is for: "build authority and SEO through
+   useful, credible content — not a generic blog." So the page is built and
+   the six streams the brief names are stated — but there are no articles,
+   because RWD has not written any and inventing a newsroom is the one thing a
+   newsroom must never do. An empty index that says what is coming is honest;
+   three fabricated posts with plausible dates are not.
+
+   When the first pieces arrive this becomes a content collection beside
+   projects, and the list below renders from it. */
+
+const streams = [
+  { h: 'Project launches and construction milestones', p: 'What has opened, what has topped out, what has been handed over — dated, and tied to the project it belongs to.' },
+  { h: 'Location intelligence', p: 'Kolathur, Thirumazhisai, the Sriperumbudur–Oragadam corridor and the micro-markets RWD is moving into: what is being built, what is being connected, and what that does to a neighbourhood.' },
+  { h: 'Homebuyer guides', p: 'RERA, registration, home loans, carpet area against saleable area, the handover checklist, and due diligence on a plotted development. Written to be used, not to rank.' },
+  { h: 'Leadership and corporate announcements', p: 'Appointments, partnerships and company milestones.' },
+  { h: 'Sustainability and construction process', p: 'Only where there is real project evidence behind it — a specification, a measurement, a result.' },
+  { h: 'Press coverage and awards', p: 'Current and verifiable items only.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Insights — RWD Newsroom',
+  url: new URL('/insights/', Astro.site).href,
+  description: 'Project updates, location intelligence and homebuyer guides from RWD, Chennai.',
+  about: { '@id': 'https://www.rwd.in/#organization' },
+}];
+---
+<Base
+  title="Insights & Newsroom | RWD Chennai"
+  description="Project updates, location intelligence on Chennai's growth corridors, and practical homebuyer guides to RERA, registration and home loans — from RWD."
+  nav="insights"
+  css={['/assets/css/editorial.css']}
+  schema={schema}
+>
+<section class="page rwd-editorial" id="page-insights">
+
+  <header class="ed-hero">
+    <div class="ed-in">
+      <p class="ed-eyebrow"><span class="dots"><i></i><i></i></span>Insights</p>
+      <h1>What we are learning, <em>as we build it.</em></h1>
+      <p class="ed-lede">Construction milestones, what is actually happening in the
+        corridors we build in, and the parts of buying a home that nobody explains
+        properly. Useful and checkable, or not published.</p>
+    </div>
+  </header>
+
+  <section class="ed-sec">
+    <div class="ed-in ed-narrow">
+      <div class="ed-empty rv">
+        <p><strong>Nothing published yet.</strong> This page is built and waiting on
+          its first pieces. We would rather open with something worth reading than
+          fill it to look busy.</p>
+        <p>In the meantime, every project page carries its own construction status,
+          floor plans and RERA registration — and the NRI guide covers the ground
+          most often asked about.</p>
+        <div class="ed-close-act" style="justify-content:flex-start;margin-top:22px">
+          <a class="btn btn-solid" href="/projects/">Explore projects</a>
+          <a class="btn btn-line" href="/nri-guide/">Read the NRI guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-sec">
+    <div class="ed-in">
+      <div class="ed-head rv">
+        <span class="ed-n">01</span>
+        <h2>What will be here</h2>
+      </div>
+      <ol class="ed-steps rv">
+        {streams.map((s) => (
+          <li><div><h3>{s.h}</h3><p>{s.p}</p></div></li>
+        ))}
+      </ol>
+      <p class="ed-prov"><b>Waiting on RWD</b>The page, its structure and its
+        search metadata are ready. What is missing is the writing — the first
+        launches, milestones and guides have to come from RWD before anything can
+        be published here.</p>
+    </div>
+  </section>
+
+  <div class="ed-dark">
+    <div class="ed-in">
+      <section class="ed-close">
+        <h2>Want the updates <em>before they are here?</em></h2>
+        <div class="ed-body rv" style="max-width:52ch;margin:18px auto 0;text-align:left">
+          <p>Construction updates on a project you are following go out from the
+            sales desk directly. Tell us which one and you will be on it.</p>
+        </div>
+        <div class="ed-close-act">
+          <a class="btn btn-solid" href="/contact/">Talk to our team</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+</Base>

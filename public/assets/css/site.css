@@ -196,6 +196,24 @@ nav.main a.nav-cta.active::after{ display:none }
   .sub{ background:#161618 }
 }
 .has-sub.open > .sub{ opacity:1; visibility:visible; transform:translate(-50%,0) }
+
+/* A short menu, hung under its own toggle rather than centred on the screen.
+   The wide Projects panel is deliberately unpositioned so it can centre on
+   the header; a four-item list centred on the viewport would float off in
+   the middle of the bar with nothing above it, so this one gets a
+   positioning context of its own. */
+.has-sub.is-sm{ position:relative }
+.sub.sub-sm{
+  left:0; width:max-content; min-width:230px;
+  grid-template-columns:1fr;
+  transform:translate(0,-8px);
+}
+.has-sub.is-sm.open > .sub{ transform:translate(0,0) }
+.sub-sm .col{ padding:14px 10px }
+@media (pointer:fine){
+  .has-sub.is-sm:hover > .sub,
+  .has-sub.is-sm:focus-within > .sub{ transform:translate(0,0) }
+}
 @media (pointer:fine){
   .has-sub:hover > .sub,
   .has-sub:focus-within > .sub{

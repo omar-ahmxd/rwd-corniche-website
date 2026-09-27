@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+
+/* Brief §10, Landowners / Development Partnerships. The copy is the brief's,
+   including the seven capabilities and the form fields it specifies — this
+   page needed nothing invented, which is why it is one of the four that could
+   be built without waiting on RWD. */
+
+const brings = [
+  { h: 'Market and feasibility assessment', p: 'What the location will support, who is already building there, what is selling and at what price — before anything is committed.' },
+  { h: 'Development concept and product positioning', p: 'The right product for the site and the market it sits in: apartments, plots or villas, at a configuration and price the catchment will actually absorb.' },
+  { h: 'Design and approval coordination', p: 'Architects, consultants and the approval process, run as one sequence rather than as separate errands.' },
+  { h: 'Project planning and construction management', p: 'Cost, procurement, sequencing and milestones defined early, then tracked against on site.' },
+  { h: 'Branding, marketing and sales', p: 'The campaign, the channel-partner network and the sales desk — the whole route from launch to booking.' },
+  { h: 'Collections, documentation and customer management', p: 'Payment schedules, registration, statutory documentation and the customer relationship through the life of the build.' },
+  { h: 'Handover and lifecycle coordination', p: 'Possession, handover and the association that takes the community on afterwards.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Partner with RWD — Landowners & Joint Development',
+  url: new URL('/partner/landowners/', Astro.site).href,
+  description: 'RWD partners with landowners to unlock development potential through structured, transparent real-estate partnerships across Chennai and Tamil Nadu.',
+  about: { '@id': 'https://www.rwd.in/#organization' },
+}];
+---
+<Base
+  title="Landowners & Joint Development | Partner with RWD, Chennai"
+  description="Have land with development potential in Chennai or Tamil Nadu? RWD partners with landowners through structured joint development and development management models. Submit a land opportunity."
+  nav="partner"
+  css={['/assets/css/editorial.css']}
+  schema={schema}
+>
+<section class="page rwd-editorial" id="page-landowners">
+
+  <header class="ed-hero">
+    <div class="ed-in">
+      <p class="ed-eyebrow"><span class="dots"><i></i><i></i></span>Partner with RWD · Landowners</p>
+      <h1>The right land deserves the <em>right development strategy.</em></h1>
+      <p class="ed-lede">RWD partners with landowners to unlock development potential
+        through structured, transparent real-estate partnerships — combining
+        feasibility, product planning, approvals, execution, sales and customer
+        management.</p>
+    </div>
+  </header>
+
+  <section class="ed-sec">
+    <div class="ed-in ed-narrow">
+      <div class="ed-head rv">
+        <span class="ed-n">01</span>
+        <h2>How we begin</h2>
+      </div>
+      <div class="ed-body rv">
+        <p>Every site has a different opportunity. We begin by understanding the
+          land, access, approvals, market and the landowner&rsquo;s objectives. From
+          there, we evaluate the most suitable development model and define a clear
+          path from concept to monetisation.</p>
+        <p>Our intent is simple: <strong>align interests early, document
+          responsibilities clearly and build value through disciplined
+          execution.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-sec">
+    <div class="ed-in">
+      <div class="ed-head rv">
+        <span class="ed-n">02</span>
+        <h2>What RWD brings to the table</h2>
+      </div>
+      <ol class="ed-steps rv">
+        {brings.map((b) => (
+          <li><div><h3>{b.h}</h3><p>{b.p}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="ed-dark">
+    <section class="ed-sec">
+      <div class="ed-in ed-narrow">
+        <div class="ed-head rv">
+          <span class="ed-n">03</span>
+          <h2>Why RWD</h2>
+        </div>
+        <div class="ed-body rv">
+          <p>RWD has been developing in Chennai since 2006, across apartments,
+            plotted communities and villa townships, in neighbourhoods from the
+            centre of the city to the corridors it is growing into. A landowner is
+            not only choosing a development model — they are choosing who will be
+            answerable for it for the next several years.</p>
+          <p>The partnership structures we work through, and the commercial terms
+            attached to each, are discussed case by case against the specifics of
+            the site.</p>
+        </div>
+        <p class="ed-prov"><b>Pending confirmation</b>RWD to confirm which
+          partnership models to name publicly — joint development, development
+          management, outright purchase — and whether any indicative revenue-share
+          bands may be published.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="ed-sec" id="submit">
+    <div class="ed-in ed-narrow">
+      <div class="ed-head rv">
+        <span class="ed-n">04</span>
+        <h2>Submit a <em>land opportunity</em></h2>
+      </div>
+      <form class="ed-form f rv" data-route="land">
+        <p class="f-note">Tell us where the land is and what you are looking to do
+          with it. The development team reviews every submission and comes back on
+          the options.</p>
+        <label><span>Name</span><input name="name" type="text" required autocomplete="name" /></label>
+        <label><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+91" /></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" /></label>
+        <label><span>Land location</span><input name="land_location" type="text" placeholder="Locality, district" /></label>
+        <label><span>Land extent</span><input name="extent" type="text" placeholder="Acres, or sq. ft." /></label>
+        <label><span>Survey / PIN code <em>(optional)</em></span><input name="survey" type="text" /></label>
+        <label><span>Ownership type</span>
+          <select name="ownership">
+            <option>Sole owner</option>
+            <option>Joint owners</option>
+            <option>Power of attorney</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="wide"><span>Message</span><textarea name="message" rows="4"
+          placeholder="Anything we should know — approvals in place, existing plans, your timeline"></textarea></label>
+        <label class="wide"><span>Upload a document <em>(optional)</em></span>
+          <input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png" /></label>
+        <div class="ed-act">
+          <button class="btn btn-solid" type="submit">Submit a land opportunity</button>
+          <a class="btn btn-line" href="tel:+914440094009">Call 044 4009 4009</a>
+        </div>
+        <div class="form-ok"><span class="dots"><i></i><i></i></span> Received — the development team will review it and come back to you.</div>
+      </form>
+      <p class="ed-prov"><b>Not yet wired</b>File uploads need the lead endpoint
+        before they can be delivered; until then the form hands over a phone
+        number rather than claiming to have sent anything.</p>
+    </div>
+  </section>
+
+  <div class="ed-in">
+    <section class="ed-close">
+      <h2>Bring us a location. We will bring <em>development thinking.</em></h2>
+      <div class="ed-close-act">
+        <a class="btn btn-solid" href="#submit">Submit a land opportunity</a>
+        <a class="btn btn-line" href="/projects/">See what we have built</a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<script src="/assets/js/lead-forms.js" is:inline></script>
+</Base>

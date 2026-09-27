@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+/* Brief §10, Channel Partners.
+
+   Worth being precise about the scope: the client's list asks for a "Channel
+   Partner Login" and the brief specifies "Register as a Channel Partner".
+   Those are different things. Registration is a form and can exist today; a
+   login is an account, which needs somewhere to keep accounts and a decision
+   about who maintains them. This page is the registration, and it says so
+   rather than putting a Login button on a door with no room behind it. */
+
+const all = (await getCollection('projects')).map((p) => p.data);
+const selling = all.filter((p) => p.status === 'ongoing').sort((a, b) => a.name.localeCompare(b.name));
+
+const gets = [
+  { h: 'Project updates', p: 'Inventory, configurations and construction status on eligible projects, as they change rather than when you ask.' },
+  { h: 'Sales material', p: 'Brochures, floor plans, price sheets and campaign creatives, in the versions currently approved for circulation.' },
+  { h: 'Partner communication', p: 'Launch notice, offer windows and site-visit coordination, directly from the RWD sales desk.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Channel Partner Registration — RWD',
+  url: new URL('/partner/channel-partners/', Astro.site).href,
+  description: 'Register as an RWD channel partner to receive project updates, sales material and partner communication for eligible projects across Chennai.',
+  about: { '@id': 'https://www.rwd.in/#organization' },
+}];
+---
+<Base
+  title="Channel Partner Registration | RWD Chennai"
+  description="Register as an RWD channel partner and receive project updates, sales material and partner communication for eligible RWD projects across Chennai."
+  nav="partner"
+  css={['/assets/css/editorial.css']}
+  schema={schema}
+>
+<section class="page rwd-editorial" id="page-channel">
+
+  <header class="ed-hero">
+    <div class="ed-in">
+      <p class="ed-eyebrow"><span class="dots"><i></i><i></i></span>Partner with RWD · Channel Partners</p>
+      <h1>Grow with the <em>RWD partner network.</em></h1>
+      <p class="ed-lede">We welcome professional channel partners who value transparent
+        communication, accurate project information and long-term customer
+        relationships. Register with us to receive project updates, sales material
+        and partner communication for eligible RWD projects.</p>
+    </div>
+  </header>
+
+  <section class="ed-sec">
+    <div class="ed-in">
+      <div class="ed-head rv">
+        <span class="ed-n">01</span>
+        <h2>What registered partners receive</h2>
+      </div>
+      <ol class="ed-steps rv">
+        {gets.map((g) => (
+          <li><div><h3>{g.h}</h3><p>{g.p}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="ed-sec">
+    <div class="ed-in">
+      <div class="ed-head rv">
+        <span class="ed-n">02</span>
+        <h2>Currently open for registration</h2>
+      </div>
+      <ul class="ed-list rv">
+        {selling.map((p) => <li>{p.name} — {p.loc}</li>)}
+      </ul>
+      <p class="ed-prov"><b>Pending confirmation</b>Eligibility is listed here as
+        every project currently selling. RWD to confirm which projects are actually
+        open to channel partners, and on what commercial terms.</p>
+    </div>
+  </section>
+
+  <section class="ed-sec" id="register">
+    <div class="ed-in ed-narrow">
+      <div class="ed-head rv">
+        <span class="ed-n">03</span>
+        <h2>Register as a <em>channel partner</em></h2>
+      </div>
+      <form class="ed-form f rv" data-route="channel">
+        <p class="f-note">One registration covers every eligible project. The partner
+          desk verifies RERA agent details before activating an account.</p>
+        <label><span>Contact name</span><input name="name" type="text" required autocomplete="name" /></label>
+        <label><span>Firm / agency name</span><input name="firm" type="text" required /></label>
+        <label><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+91" /></label>
+        <label><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+        <label><span>City you operate in</span><input name="city" type="text" placeholder="Chennai" /></label>
+        <label><span>TN RERA agent registration <em>(if held)</em></span><input name="rera_agent" type="text" /></label>
+        <label><span>Years in real estate</span>
+          <select name="experience">
+            <option>Under 2 years</option>
+            <option>2 – 5 years</option>
+            <option>5 – 10 years</option>
+            <option>Over 10 years</option>
+          </select>
+        </label>
+        <label><span>Projects of interest</span>
+          <select name="project">
+            <option value="all">All eligible projects</option>
+            {selling.map((p) => <option value={p.slug}>{p.name} — {p.loc}</option>)}
+          </select>
+        </label>
+        <label class="wide"><span>Message</span><textarea name="message" rows="3"
+          placeholder="Your typical client profile, the areas you cover, anything else"></textarea></label>
+        <div class="ed-act">
+          <button class="btn btn-solid" type="submit">Register as a partner</button>
+          <a class="btn btn-line" href="tel:+914440094009">Call 044 4009 4009</a>
+        </div>
+        <div class="form-ok"><span class="dots"><i></i><i></i></span> Received — the partner desk will verify your details and be in touch.</div>
+      </form>
+    </div>
+  </section>
+
+  <div class="ed-dark">
+    <div class="ed-in">
+      <section class="ed-close">
+        <h2>Already registered?</h2>
+        <div class="ed-body rv" style="max-width:56ch;margin:18px auto 0;text-align:left">
+          <p>A partner login — inventory, bookings and payouts behind an account —
+            is the next step after registration, and it needs somewhere to keep
+            partner accounts. It is not live yet, so this page does not offer a
+            sign-in that would go nowhere. Until it is, the partner desk is the
+            fastest route.</p>
+        </div>
+        <div class="ed-close-act">
+          <a class="btn btn-solid" href="#register">Register now</a>
+          <a class="btn btn-line" href="https://api.whatsapp.com/send?phone=919500018201"
+             target="_blank" rel="noopener">WhatsApp the partner desk</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/lead-forms.js" is:inline></script>
+</Base>
