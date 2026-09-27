@@ -25,7 +25,11 @@
    the picture is not boxed in, and the solid bar drops in behind the labels
    once the headline arrives.
 ------------------------------------------------------------------------- */
-header{
+/* body>header, not header: this is the site bar, and unscoped it painted
+   every <header> in the page's content — the projects hero came out as a
+   grey frosted slab, and the project sheet's own hero was tinted under its
+   render. chrome.css already scopes its header rules this way. */
+body>header{
   background:rgba(11,11,12,.42);
   -webkit-backdrop-filter:blur(20px) saturate(1.4);
           backdrop-filter:blur(20px) saturate(1.4);
@@ -54,12 +58,12 @@ header.plate{
   border-bottom-color:var(--line-dark);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  header{ background:rgba(11,11,12,.80) }
+  body>header{ background:rgba(11,11,12,.80) }
 }
 
 /* On its own layer so it can drop in from above the way a header does,
    travelling behind labels that never move. */
-header::after{
+body>header::after{
   content:""; position:absolute; inset:0; z-index:-1;
   background:var(--ink);
   transform:translateY(-100%);

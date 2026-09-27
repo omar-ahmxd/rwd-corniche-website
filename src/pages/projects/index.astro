@@ -2,18 +2,31 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import { COMING_SOON } from '../../data/coming-soon';
 
-const all = await getCollection('projects');
-const projects = all.map((p) => p.data).sort((a, b) => {
-  const rank = { ongoing: 0, upcoming: 1, completed: 2 };
-  return rank[a.status] - rank[b.status] || a.name.localeCompare(b.name);
-});
+const all = (await getCollection('projects')).map((p) => p.data);
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
 
-/* Brief §07: filter by type, status and location. The filtering itself is a
-   few lines of client script over the rendered cards — every card is in the
-   HTML, so the list is fully crawlable and works with JavaScript off. */
-const kinds = [...new Set(projects.map((p) => p.kind))].sort();
-const locs = [...new Set(projects.map((p) => p.loc))].sort();
+const ongoing = all.filter((p) => p.status === 'ongoing').sort(byName);
+const completed = all.filter((p) => p.status === 'completed').sort(byName);
+
+/* The flagship needs a render — the lead slot is too big to hold a drawn
+   plate — and it needs to be a project whose page is on this site. Sorted by
+   name, Vista Marbella won it on the render alone and sent the page's largest
+   call to action off to someone else's domain. */
+const lead =
+  ongoing.find((p) => p.img && !p.external) ??
+  ongoing.find((p) => p.img) ??
+  ongoing[0];
+const restOngoing = ongoing.filter((p) => p !== lead);
+
+const kinds = [...new Set(all.map((p) => p.kind))].sort();
+const locs = [...new Set(all.map((p) => p.loc))].sort();
+
+const groups = [
+  { id: 'ongoing', n: '01', title: 'Now selling', items: ongoing },
+  { id: 'completed', n: '02', title: 'Delivered', items: completed },
+];
 
 const schema = [{
   '@context': 'https://schema.org',
@@ -22,7 +35,7 @@ const schema = [{
   url: new URL('/projects/', Astro.site).href,
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: projects.map((p, i) => ({
+    itemListElement: all.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: p.name,
@@ -35,89 +48,153 @@ const schema = [{
   title="Projects in Chennai — Apartments, Plots & Villas | RWD"
   description="Explore RWD's apartments, plotted communities and villa projects across Chennai and its growth corridors. Filter by location, property type and status."
   nav="projects"
-  css={['/assets/css/pages.css']}
+  css={['/assets/css/projects.css']}
   schema={schema}
 >
-<!-- pages.css is scoped to these page ids, the way about.css is to #page-about.
-     Without the wrapper the sheet loads and matches nothing, which is why the
-     hero fell back to the shell's uppercase Archivo. -->
 <section class="page" id="page-projects">
-<section class="page-hero">
-  <div class="inner">
-    <p class="eyebrow"><span class="dots"><i></i><i></i></span>Projects</p>
-    <h1>Find your next RWD address.</h1>
-    <p class="sub">Explore apartments, plotted communities and upcoming developments
-      across Chennai and its growth corridors. Filter by location, property type
-      and project status to find the right fit.</p>
-  </div>
-</section>
 
-<section class="block">
-  <form class="proj-filter" id="proj-filter">
-    <label><span>Property type</span>
-      <select name="kind">
-        <option value="all">All types</option>
-        {kinds.map((k) => <option value={k}>{k}</option>)}
-      </select>
-    </label>
-    <label><span>Location</span>
-      <select name="loc">
-        <option value="all">All locations</option>
-        {locs.map((l) => <option value={l}>{l}</option>)}
-      </select>
-    </label>
-    <label><span>Status</span>
-      <select name="status">
-        <option value="all">Any status</option>
-        <option value="ongoing">Ongoing</option>
-        <option value="completed">Completed</option>
-      </select>
-    </label>
-    <p class="proj-count" aria-live="polite"><b id="proj-n">{projects.length}</b> projects</p>
+  <header class="pl-hero">
+    <div class="pl-in pl-hero-grid">
+      <div>
+        <p class="pl-eyebrow"><span class="dots"><i></i><i></i></span>The portfolio</p>
+        <h1>Find your next <em>RWD address.</em></h1>
+        <p class="pl-lede">Apartments, plotted communities and villa townships across
+          Chennai and its growth corridors — from the centre of the city to the
+          corridors it is growing into.</p>
+      </div>
+      <div class="pl-figs">
+        <div><b>{ongoing.length}</b><span>Now selling</span></div>
+        <div><b>{completed.length}</b><span>Delivered</span></div>
+        <div><b>{COMING_SOON.length}</b><span>Coming soon</span></div>
+        <div><b>{locs.length}</b><span>Neighbourhoods</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky, so the controls are still reachable at the bottom of the list. -->
+  <form class="pl-filter" id="pl-filter">
+    <div class="pl-in pl-filter-in">
+      <label><span>Type</span>
+        <select name="kind">
+          <option value="all">All types</option>
+          {kinds.map((k) => <option value={k}>{k}</option>)}
+        </select>
+      </label>
+      <label><span>Location</span>
+        <select name="loc">
+          <option value="all">Anywhere</option>
+          {locs.map((l) => <option value={l}>{l}</option>)}
+        </select>
+      </label>
+      <label><span>Status</span>
+        <select name="status">
+          <option value="all">Any status</option>
+          <option value="ongoing">Now selling</option>
+          <option value="completed">Delivered</option>
+        </select>
+      </label>
+      <p class="pl-count" aria-live="polite"><b id="pl-n">{all.length}</b> projects</p>
+    </div>
   </form>
 
-  <div class="proj-grid" id="all-projects">
-    {projects.map((p) => (
-      <div class="proj-slot" data-kind={p.kind} data-loc={p.loc} data-status={p.status}>
-        <ProjectCard project={p} />
-      </div>
+  <div class="pl-in">
+    {groups.map((g) => (
+      <section class="pl-group" id={`g-${g.id}`} data-group={g.id}>
+        <div class="pl-group-head">
+          <span class="pl-group-n">{g.n}</span>
+          <h2>{g.title}</h2>
+          <p data-group-count>{g.items.length} {g.items.length === 1 ? 'project' : 'projects'}</p>
+        </div>
+        <div class="pl-grid">
+          {g.id === 'ongoing' && lead && (
+            <div class="pl-slot rv is-lead" data-kind={lead.kind} data-loc={lead.loc} data-status={lead.status}>
+              <ProjectCard project={lead} lead={true} />
+            </div>
+          )}
+          {(g.id === 'ongoing' ? restOngoing : g.items).map((p) => (
+            <div class="pl-slot rv" data-kind={p.kind} data-loc={p.loc} data-status={p.status}>
+              <ProjectCard project={p} />
+            </div>
+          ))}
+        </div>
+      </section>
     ))}
+
+    <p class="pl-empty" id="pl-empty" hidden>Nothing matches that combination.
+      <button type="button" id="pl-reset">Clear the filters</button></p>
   </div>
-  <p class="proj-empty" id="proj-empty" hidden>No projects match that combination.
-    <button type="button" id="proj-reset">Clear the filters</button></p>
-</section>
+
+  <!-- Announced, with no product or RERA yet: a ruled index rather than cards
+       pretending to be projects. They were in the header menu and on the map
+       but nowhere on the page that lists the portfolio. -->
+  <section class="pl-soon" id="g-soon">
+    <div class="pl-in">
+      <div class="pl-group-head">
+        <span class="pl-group-n">03</span>
+        <h2>Coming soon</h2>
+        <p>{COMING_SOON.length} announced</p>
+      </div>
+      <ul class="pl-soon-list">
+        {COMING_SOON.map((c) => (
+          <li><b>{c.name}</b><span>{c.place}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="pl-in">
+    <section class="pl-close">
+      <h2>Not sure which one <em>fits?</em></h2>
+      <div class="pl-close-act">
+        <a class="btn btn-solid" href="/enquiry/">Book a site visit</a>
+        <a class="btn btn-line" href="/contact/">Talk to our team</a>
+      </div>
+    </section>
+  </div>
 </section>
 
 <script is:inline>
   (function () {
-    var form = document.getElementById('proj-filter');
-    var slots = Array.prototype.slice.call(document.querySelectorAll('.proj-slot'));
-    var count = document.getElementById('proj-n');
-    var empty = document.getElementById('proj-empty');
+    var form = document.getElementById('pl-filter');
     if (!form) return;
+    var slots = Array.prototype.slice.call(document.querySelectorAll('.pl-slot'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.pl-group'));
+    var count = document.getElementById('pl-n');
+    var empty = document.getElementById('pl-empty');
 
     function apply() {
-      var k = form.kind.value, l = form.loc.value, s = form.status.value, n = 0;
+      var k = form.kind.value, l = form.loc.value, s = form.status.value, total = 0;
+
       slots.forEach(function (el) {
         var ok = (k === 'all' || el.dataset.kind === k)
               && (l === 'all' || el.dataset.loc === l)
               && (s === 'all' || el.dataset.status === s);
         el.hidden = !ok;
-        if (ok) n++;
+        if (ok) total++;
       });
-      count.textContent = n;
-      empty.hidden = n > 0;
+
+      /* A group with nothing left in it hides its heading too, rather than
+         leaving "Delivered — 0 projects" over an empty strip. */
+      groups.forEach(function (g) {
+        var shown = g.querySelectorAll('.pl-slot:not([hidden])').length;
+        g.hidden = shown === 0;
+        var c = g.querySelector('[data-group-count]');
+        if (c) c.textContent = shown + (shown === 1 ? ' project' : ' projects');
+      });
+
+      count.textContent = total;
+      empty.hidden = total > 0;
     }
 
     form.addEventListener('change', apply);
-    document.getElementById('proj-reset').addEventListener('click', function () {
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    document.getElementById('pl-reset').addEventListener('click', function () {
       form.reset();
       apply();
     });
 
-    /* The homepage finder hands its choice over in the query string, so
-       /projects/?kind=Plots&loc=Oragadam opens already filtered — and unlike
-       the old one-shot global, it survives a reload and can be shared. */
+    /* /projects/?kind=Plots&loc=Oragadam opens already filtered — a real query
+       string, so it survives a reload and can go in a campaign. */
     var q = new URLSearchParams(location.search);
     ['kind', 'loc', 'status'].forEach(function (f) {
       var v = q.get(f);

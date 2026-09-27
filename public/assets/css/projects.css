@@ -1,0 +1,364 @@
+@charset "UTF-8";
+/* RWD — the projects listing
+   ==========================================================================
+   What this replaces: a hero with its right half empty, a grey filter box
+   floating in space, and fourteen identical cards in a rigid three-column
+   grid. Nothing led, nothing was subordinate, and a project with no render
+   sat next to two photographs as a flat brown rectangle.
+
+   The page now reads as a portfolio with an order to it: the numbers sit
+   beside the headline so the hero earns its height, the filter is a hairline
+   bar that sticks under the header rather than a box, and the list is grouped
+   — now selling, delivered, coming soon — with the flagship given the width
+   it deserves and everything else ranged beneath it.
+
+   The home page's system throughout: bone ground, one muted gold on every
+   label and rule, Playfair for anything read as a voice and Jost for anything
+   read as a label. Hairlines, never boxes. Tokens restated per page, which is
+   the convention about.css sets out.
+
+   Scoped entirely to #page-projects.
+   ========================================================================= */
+
+#page-projects{
+  --bone:#F3F0E9;
+  --bone-2:#EAE5D9;
+  --ink-1:#100F0E;
+  --bark:#2B211A;
+  --gold:#B08D57;
+  --gold-lt:#CBAE80;
+  --rule:rgba(16,15,14,.14);
+  --rule-i:rgba(255,255,255,.14);
+  --say:#2E2B27;
+  --mute:#6C6860;
+  --mute-i:#A7A199;
+  --paper-i:#F4F1EA;
+  /* The bar is fixed and 68.8px tall, so a sticky element at top:0 slides
+     underneath it rather than resting against it. */
+  --hdr:69px;
+
+  background:var(--bone);
+  color:var(--say);
+}
+
+#page-projects .pl-in{
+  max-width:1320px; margin:0 auto;
+  padding-inline:clamp(24px,3.4vw,52px);
+}
+
+/* ---- Hero --------------------------------------------------------------
+   The headline holds the left; the portfolio's own figures hold the right,
+   so the band is a statement of scale rather than 700px of empty bone. */
+#page-projects .pl-hero{
+  padding-block:clamp(56px,9vh,110px) clamp(40px,6vh,72px);
+}
+#page-projects .pl-hero-grid{
+  display:grid; gap:clamp(34px,5vw,80px);
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  align-items:end;
+}
+#page-projects .pl-eyebrow{
+  display:flex; align-items:center; gap:12px; margin:0 0 clamp(18px,2.4vh,26px);
+  font:500 11.5px/1 var(--lux-sans); letter-spacing:.26em; text-transform:uppercase;
+  color:var(--gold);
+}
+#page-projects .pl-eyebrow .dots i{ width:6px; height:6px }
+#page-projects .pl-hero h1{
+  margin:0;
+  font:400 clamp(38px,5.4vw,80px)/1.02 var(--lux);
+  letter-spacing:-.015em; color:var(--ink-1); text-wrap:balance;
+}
+#page-projects .pl-hero h1 em{ font-style:italic; color:var(--gold) }
+#page-projects .pl-lede{
+  margin:clamp(22px,3vh,30px) 0 0; max-width:46ch;
+  padding-left:20px; border-left:1px solid var(--gold);
+  font:300 clamp(15px,1.2vw,17px)/1.75 var(--lux-sans); color:var(--mute);
+}
+
+/* The figures: a ruled column, not a row of boxes. */
+#page-projects .pl-figs{ display:grid; gap:0; border-top:1px solid var(--rule) }
+#page-projects .pl-figs div{
+  display:flex; align-items:baseline; justify-content:space-between; gap:20px;
+  padding:clamp(13px,1.8vh,19px) 0; border-bottom:1px solid var(--rule);
+}
+#page-projects .pl-figs b{
+  font:400 clamp(26px,2.8vw,40px)/1 var(--lux); color:var(--ink-1);
+  font-variant-numeric:tabular-nums;
+}
+#page-projects .pl-figs span{
+  font:500 11px/1.4 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  color:var(--mute); text-align:right;
+}
+
+@media (max-width:900px){
+  #page-projects .pl-hero-grid{ grid-template-columns:1fr; gap:36px }
+}
+
+/* ---- Filter ------------------------------------------------------------
+   A hairline bar that stays under the header while the list scrolls past it,
+   so the controls are reachable at card two hundred as well as card one. */
+#page-projects .pl-filter{
+  position:sticky; top:var(--hdr); z-index:30;
+  background:rgba(243,240,233,.93);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+          backdrop-filter:blur(14px) saturate(1.4);
+  border-block:1px solid var(--rule);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #page-projects .pl-filter{ background:var(--bone) }
+}
+#page-projects .pl-filter-in{
+  display:flex; flex-wrap:wrap; align-items:center; gap:clamp(14px,2vw,30px);
+  padding-block:clamp(13px,1.8vh,18px);
+}
+#page-projects .pl-filter label{ display:flex; align-items:center; gap:10px }
+#page-projects .pl-filter label > span{
+  font:500 10.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  color:var(--mute); white-space:nowrap;
+}
+/* Underlined, not boxed — the same hairline logic as the rest of the page. */
+#page-projects .pl-filter select{
+  appearance:none; -webkit-appearance:none;
+  padding:6px 26px 6px 0; border:0; border-bottom:1px solid var(--rule);
+  background:transparent url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23B08D57' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right center/12px;
+  font:400 15px/1.4 var(--lux-sans); color:var(--ink-1);
+  cursor:pointer;
+}
+#page-projects .pl-filter select:hover{ border-bottom-color:var(--gold) }
+#page-projects .pl-filter select:focus-visible{ outline:2px solid var(--gold); outline-offset:3px }
+#page-projects .pl-count{
+  margin:0 0 0 auto;
+  font:500 11px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  color:var(--mute);
+}
+#page-projects .pl-count b{
+  font:400 19px/1 var(--lux); color:var(--ink-1);
+  font-variant-numeric:tabular-nums; margin-right:7px;
+}
+@media (max-width:720px){
+  #page-projects .pl-count{ margin-left:0; width:100% }
+}
+
+/* ---- Group heads -------------------------------------------------------- */
+#page-projects .pl-group{ padding-block:clamp(48px,7vh,86px) 0 }
+#page-projects .pl-group[hidden]{ display:none }
+#page-projects .pl-group-head{
+  display:flex; align-items:baseline; gap:clamp(14px,2vw,24px);
+  margin-bottom:clamp(26px,3.6vh,40px);
+  padding-bottom:16px; border-bottom:1px solid var(--rule);
+}
+#page-projects .pl-group-n{
+  font:500 11px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold);
+}
+#page-projects .pl-group-head h2{
+  margin:0; font:400 clamp(22px,2.4vw,34px)/1.1 var(--lux); color:var(--ink-1);
+}
+#page-projects .pl-group-head p{
+  margin:0 0 0 auto;
+  font:500 10.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  color:var(--mute); white-space:nowrap;
+}
+
+/* ---- The grid ----------------------------------------------------------- */
+/* 380px rather than 300px: at 1320px the narrower track gave four columns, so
+   a group of two or three sat in a short row with a column of bone beside it.
+   Three is the widest this content wants to be anyway. */
+#page-projects .pl-grid{
+  display:grid; gap:clamp(26px,3vw,44px);
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));
+}
+#page-projects .pl-slot[hidden]{ display:none }
+
+/* The flagship spans the row and turns on its side: render left, the case
+   for it right. One project leading is the difference between a portfolio
+   and a spreadsheet. */
+#page-projects .pl-slot.is-lead{ grid-column:1/-1 }
+#page-projects .pl-card{ display:block; color:inherit }
+#page-projects .is-lead .pl-card{
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(24px,3vw,52px); align-items:center;
+}
+@media (max-width:860px){
+  #page-projects .is-lead .pl-card{ grid-template-columns:1fr; gap:22px }
+}
+
+/* ---- Media -------------------------------------------------------------- */
+#page-projects .pl-shot{
+  position:relative; overflow:hidden;
+  aspect-ratio:4/3; background:var(--bone-2);
+}
+#page-projects .is-lead .pl-shot{ aspect-ratio:16/10 }
+#page-projects .pl-shot img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1.1s cubic-bezier(.22,.61,.36,1);
+}
+#page-projects .pl-card:hover .pl-shot img{ transform:scale(1.045) }
+
+/* A project with no render gets a drawn plate, not a flat brown rectangle:
+   plots get their lattice, anything else its own initial, in gold line on
+   bark. Obviously a diagram, which is the point — it must never read as a
+   photograph of somewhere it is not. */
+#page-projects .pl-plate{
+  position:absolute; inset:0; background:var(--bark);
+  display:grid; place-items:center;
+}
+#page-projects .pl-plate svg{ width:100%; height:100%; display:block }
+#page-projects .pl-plate .pl-grid-l{ stroke:var(--gold); stroke-opacity:.26; stroke-width:1; fill:none }
+#page-projects .pl-plate .pl-ave{ stroke:var(--gold); stroke-opacity:.55; stroke-width:2; fill:none }
+#page-projects .pl-plate .pl-init{
+  fill:none; stroke:var(--gold); stroke-opacity:.5; stroke-width:1.4;
+  font:400 150px/1 var(--lux); letter-spacing:.02em;
+}
+
+#page-projects .pl-tag{
+  position:absolute; left:0; top:0; z-index:2;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 15px; background:rgba(16,15,14,.82); color:var(--paper-i);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  font:500 10px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+}
+#page-projects .pl-tag i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
+#page-projects .pl-tag.is-on i{ background:#76BC21 }
+
+/* ---- Body --------------------------------------------------------------- */
+#page-projects .pl-body{ padding-top:clamp(16px,2vh,22px) }
+#page-projects .pl-loc{
+  margin:0 0 7px;
+  font:500 10.5px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold);
+}
+#page-projects .pl-body h3{
+  margin:0; font:400 clamp(21px,1.9vw,27px)/1.15 var(--lux); color:var(--ink-1);
+}
+#page-projects .is-lead .pl-body h3{ font-size:clamp(30px,3.4vw,50px) }
+#page-projects .pl-say{
+  margin:12px 0 0; max-width:48ch;
+  font:300 italic 16px/1.6 var(--lux); color:var(--say);
+}
+#page-projects .pl-spec{
+  margin:10px 0 0;
+  font:300 14.5px/1.6 var(--lux-sans); color:var(--mute);
+}
+#page-projects .pl-about{
+  margin:14px 0 0; max-width:54ch;
+  font:300 15px/1.75 var(--lux-sans); color:var(--mute);
+}
+
+/* The decision facts the brief asks a card to carry, so nobody has to open
+   every project to learn the basics. */
+#page-projects .pl-facts{
+  list-style:none; display:flex; flex-wrap:wrap; gap:0 clamp(18px,2vw,30px);
+  margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--rule);
+}
+#page-projects .pl-facts li{ display:grid; gap:3px }
+#page-projects .pl-facts b{
+  font:400 17px/1 var(--lux); color:var(--ink-1); font-variant-numeric:tabular-nums;
+}
+#page-projects .pl-facts span{
+  font:500 9.5px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--mute);
+}
+
+#page-projects .pl-meta{
+  display:flex; flex-wrap:wrap; gap:6px 16px; margin:14px 0 0;
+  font:500 10.5px/1.5 var(--lux-sans); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--mute);
+}
+#page-projects .pl-meta .pl-price{ color:var(--ink-1) }
+#page-projects .pl-meta .pl-rera{ color:var(--gold) }
+
+#page-projects .pl-go{
+  display:inline-flex; align-items:center; gap:10px; margin-top:18px;
+  padding-bottom:5px; border-bottom:1px solid var(--rule);
+  font:500 11px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-1); transition:border-color .3s, color .3s;
+}
+#page-projects .pl-go i{ font-style:normal; transition:transform .3s }
+#page-projects .pl-card:hover .pl-go{ border-bottom-color:var(--gold); color:var(--gold) }
+#page-projects .pl-card:hover .pl-go i{ transform:translateX(5px) }
+#page-projects .pl-card:focus-visible{ outline:2px solid var(--gold); outline-offset:6px }
+
+/* ---- Coming soon --------------------------------------------------------
+   Eleven announced projects that were in the header menu and on the map but
+   nowhere on the page listing the portfolio. They have no product, no RERA
+   and nothing to link to yet, so they are a ruled index rather than cards
+   pretending to be projects. */
+#page-projects .pl-soon{
+  margin-top:clamp(56px,8vh,100px);
+  background:var(--ink-1); color:var(--paper-i);
+}
+#page-projects .pl-soon .pl-in{ padding-block:clamp(52px,8vh,96px) }
+#page-projects .pl-soon .pl-group-head{ border-bottom-color:var(--rule-i) }
+#page-projects .pl-soon .pl-group-head h2{ color:var(--paper-i) }
+#page-projects .pl-soon .pl-group-head p{ color:var(--mute-i) }
+#page-projects .pl-soon-list{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:0 clamp(24px,3vw,48px);
+}
+#page-projects .pl-soon-list li{
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+  padding:16px 0; border-bottom:1px solid var(--rule-i);
+}
+#page-projects .pl-soon-list b{
+  font:400 17px/1.3 var(--lux); color:var(--paper-i); font-weight:400;
+}
+#page-projects .pl-soon-list span{
+  font:500 10px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold-lt); white-space:nowrap;
+}
+
+/* ---- Empty state -------------------------------------------------------- */
+#page-projects .pl-empty{
+  padding:clamp(56px,9vh,110px) 0; text-align:center;
+  font:300 17px/1.7 var(--lux-sans); color:var(--mute);
+}
+#page-projects .pl-empty button{
+  margin-left:10px; padding:0 0 3px; background:none; border:0;
+  border-bottom:1px solid var(--gold);
+  font:inherit; color:var(--ink-1); cursor:pointer;
+}
+
+/* ---- Close -------------------------------------------------------------- */
+#page-projects .pl-close{
+  padding-block:clamp(64px,9vh,120px); text-align:center;
+  border-top:1px solid var(--rule);
+}
+#page-projects .pl-close h2{
+  margin:0 auto; max-width:18ch;
+  font:400 clamp(27px,3.4vw,50px)/1.12 var(--lux); color:var(--ink-1);
+}
+#page-projects .pl-close h2 em{ font-style:italic; color:var(--gold) }
+#page-projects .pl-close-act{
+  display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
+  margin-top:clamp(26px,3.4vh,36px);
+}
+
+/* The button styles in pages.css and home.css are each scoped to their own
+   page ids, and #page-projects is in none of those lists — so .btn-solid fell
+   through to the shell's green and .btn-line, which nothing defines, rendered
+   as plain text. Stated here in this page's own language: ink and gold, not
+   the signal green, which on bone reads as a form control rather than an
+   invitation. */
+#page-projects .btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:16px 32px; border:1px solid transparent;
+  font:500 11px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  transition:background .3s, border-color .3s, color .3s;
+}
+#page-projects .btn-solid{ background:var(--ink-1); color:var(--paper-i); border-color:var(--ink-1) }
+#page-projects .btn-solid:hover{ background:var(--gold); border-color:var(--gold); color:var(--ink-1) }
+#page-projects .btn-line{ background:transparent; color:var(--ink-1); border-color:var(--rule) }
+#page-projects .btn-line:hover{ border-color:var(--gold); color:var(--gold) }
+#page-projects .btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px }
+
+/* ---- Motion ------------------------------------------------------------- */
+@media (prefers-reduced-motion:no-preference){
+  html.js #page-projects .pl-slot{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .8s ease, transform 1.05s cubic-bezier(.22,.61,.36,1);
+  }
+  html.js #page-projects .pl-slot.in{ opacity:1; transform:none }
+  #page-projects .pl-grid .pl-slot:nth-child(3n+2){ transition-delay:.09s }
+  #page-projects .pl-grid .pl-slot:nth-child(3n){ transition-delay:.18s }
+}

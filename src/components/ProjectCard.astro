@@ -4,59 +4,70 @@ import type { CollectionEntry } from 'astro:content';
 
 /* Brief §02: "Make RWD project cards informative; do not force users to open
    every project just to understand the basics." So the card carries status,
-   product, size and RERA — not just a name and a photograph. */
-interface Props { project: CollectionEntry<'projects'>['data'] }
-const { project: p } = Astro.props;
+   product, the headline figures, price and RERA — not a name and a picture.
+
+   `lead` turns it on its side for the flagship: render one side, the case for
+   it the other. */
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  lead?: boolean;
+}
+const { project: p, lead = false } = Astro.props;
 
 const href = projectHref(p);
 const isExternal = Boolean(p.external);
-const statusLabel = { ongoing: 'Ongoing', upcoming: 'Coming Soon', completed: 'Completed' }[p.status];
+const statusLabel = { ongoing: 'Now selling', upcoming: 'Coming soon', completed: 'Delivered' }[p.status];
 const shot = p.thumb ?? p.img ?? p.gallery.renders[0] ?? p.gallery.site[0];
 const initial = p.name.replace(/^RWD\s*/, '').charAt(0);
 const isPlots = /plot/i.test(p.kind);
+const facts = p.specs.slice(0, lead ? 4 : 2);
+const rera = p.rera?.split('·')[0].trim();
 ---
-<a class="proj-card rv" href={href}
+<a class="pl-card" href={href}
    target={isExternal ? '_blank' : undefined}
    rel={isExternal ? 'noopener' : undefined}>
-  {shot ? (
-    <div class="proj-media">
-      <img src={shot} alt={p.name} loading="lazy" />
-      <span class:list={['proj-status', p.status === 'ongoing' ? 'on' : 'done']}><i></i>{statusLabel}</span>
-    </div>
-  ) : (
-    /* Drawn, not photographed. A card with no render should look decided
-       rather than unfinished, and must never look like a photograph of
-       somewhere it is not. */
-    <div class:list={['proj-media', 'type-card', p.typeCard]} data-initial={initial}>
-      <span class:list={['proj-status', p.status === 'ongoing' ? 'on' : 'done']}><i></i>{statusLabel}</span>
-      <span class="tc-loc">{p.loc}</span>
-      <span class="og-mark" aria-hidden="true">
-        <svg viewBox="0 0 340 230" preserveAspectRatio="xMidYMid slice">
+  <div class="pl-shot">
+    {shot ? (
+      <img src={shot} alt={`${p.name}, ${p.loc}`} loading="lazy" />
+    ) : (
+      <span class="pl-plate" aria-hidden="true">
+        <svg viewBox="0 0 340 255" preserveAspectRatio="xMidYMid slice">
           {isPlots ? (
             <>
-              <g class="og-plots">
-                <path d="M0 34H340M0 68H340M0 102H340M0 162H340M0 196H340" />
-                <path d="M44 0V230M88 0V230M132 0V230M236 0V230M280 0V230M324 0V230" />
+              <g class="pl-grid-l">
+                <path d="M0 38H340M0 76H340M0 114H340M0 180H340M0 218H340" />
+                <path d="M44 0V255M88 0V255M132 0V255M236 0V255M280 0V255M324 0V255" />
               </g>
-              <path class="og-ave" d="M0 132H340M186 0V230" />
+              <path class="pl-ave" d="M0 147H340M186 0V255" />
             </>
           ) : (
-            <text class="og-init" x="170" y="150" text-anchor="middle">{initial}</text>
+            <text class="pl-init" x="170" y="172" text-anchor="middle">{initial}</text>
           )}
         </svg>
       </span>
-    </div>
-  )}
-  <div class="proj-body">
+    )}
+    <span class:list={['pl-tag', { 'is-on': p.status === 'ongoing' }]}><i></i>{statusLabel}</span>
+  </div>
+
+  <div class="pl-body">
+    <p class="pl-loc">{p.loc}</p>
     <h3>{p.name}</h3>
-    <div class="loc">{p.loc}</div>
-    {p.spec && <div class="spec">{p.spec}</div>}
-    <div class="proj-meta">
-      <span>{p.price}</span>
-      {p.rera && <span class="proj-rera">RERA {p.rera.split('·')[0].trim()}</span>}
-    </div>
-    <span class="go">
-      {isExternal ? <>Visit Project Site <span class="ext-badge">↗ external</span></> : 'View Project'}
+    {lead && p.tagline && <p class="pl-say">{p.tagline}</p>}
+    {p.spec && <p class="pl-spec">{p.spec}</p>}
+
+    {facts.length > 0 && (
+      <ul class="pl-facts">
+        {facts.map(([value, label]) => <li><b>{value}</b><span>{label}</span></li>)}
+      </ul>
+    )}
+
+    <p class="pl-meta">
+      <span class="pl-price">{p.price}</span>
+      {rera && <span class="pl-rera">RERA {rera}</span>}
+    </p>
+
+    <span class="pl-go">
+      {isExternal ? 'Visit project site' : 'View project'}<i>{isExternal ? '↗' : '→'}</i>
     </span>
   </div>
 </a>
