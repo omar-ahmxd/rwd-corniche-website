@@ -930,12 +930,16 @@
     transition:transform .95s cubic-bezier(.22,.61,.36,1),
                opacity .75s ease;
   }
-  #page-home .og-lead.rv.in,
-  #page-home .og-side.rv.in,
-  #page-home .proj-card.rv.in,
-  #page-home .testi.rv.in{ opacity:1; transform:none }
+  /* html.js on these too. Gating only the opacity:0 rule above gave it a
+     type selector the .in rule did not have, so it outranked its own
+     override and every card stayed invisible after revealing — the same
+     specificity trap the note twenty lines up describes. */
+  html.js #page-home .og-lead.rv.in,
+  html.js #page-home .og-side.rv.in,
+  html.js #page-home .proj-card.rv.in,
+  html.js #page-home .testi.rv.in{ opacity:1; transform:none }
 
-  #page-home .og-side.rv.in:hover{ transform:translateY(-5px) }
+  html.js #page-home .og-side.rv.in:hover{ transform:translateY(-5px) }
 
   /* ---- Order ------------------------------------------------------------
      Ongoing: the render first, then the pair beside it, top then bottom. */

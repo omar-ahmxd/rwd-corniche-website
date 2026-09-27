@@ -9,7 +9,7 @@ import Beyond from '../components/home/Beyond.astro';
 import Legacy from '../components/home/Legacy.astro';
 import Land from '../components/home/Land.astro';
 import Close from '../components/home/Close.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectCardClassic from '../components/ProjectCardClassic.astro';
 import { TESTIMONIALS } from '../data/testimonials';
 import { buildPins } from '../lib/atlas';
 import { projectHref } from '../lib/urls';
@@ -84,9 +84,9 @@ const schema = [{
 
   <Boot slot="preboot" />
 
-<Descent />
-
 <section class="page" id="page-home">
+
+<Descent />
 
   <section class="block">
     <div class="block-head rv">
@@ -182,7 +182,7 @@ const schema = [{
       <a class="btn btn-dark" href="/projects/">View All Projects</a>
     </div>
     <div class="proj-grid">
-      {featured.map((p) => <ProjectCard project={p} />)}
+      {featured.map((p) => <ProjectCardClassic project={p} />)}
     </div>
   </section>
 

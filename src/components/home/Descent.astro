@@ -9,12 +9,14 @@
    scripts are the same scripts, and they are loaded by the one page that
    uses them instead of by every page on the site.
 
-   The #page-home wrapper stays: hero.css and home.css are scoped to it, so
-   it is what makes 3,200 lines of stylesheet apply without a single edit.
-   The two links are the only change — the hash router they pointed at is
-   gone, so they point at the real pages. */
+   This used to open its own #page-home. The page opens one too, so the
+   document carried the id twice — invalid, and a trap for anything that
+   reaches for it with getElementById. index.astro now wraps the whole
+   homepage including this, so hero.css and home.css still apply without a
+   single edit. The two links are the only other change — the hash router
+   they pointed at is gone, so they point at the real pages. */
 ---
-<section class="page" id="page-home">
+<div class="page-home-top">
   <!-- ---- The descent -------------------------------------------------
        One 42.6MP plate of RWD Corniche instead of 181 frames. The keyhole
        opens over it, and scrolling travels down the building at close
@@ -267,4 +269,4 @@
       </div>
     </div>
   </section>
-</section>
+</div>

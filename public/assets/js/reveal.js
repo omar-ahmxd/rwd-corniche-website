@@ -88,4 +88,43 @@
 
   Array.prototype.forEach.call(items, function (el) { io.observe(el); });
   Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
+
+  /* ---- The safety sweep --------------------------------------------------
+     An IntersectionObserver reports what it noticed, and it does not always
+     notice. Jump to an anchor, drag the scrollbar, flick a trackpad hard, or
+     restore a scroll position on reload, and the browser can move a thousand
+     pixels of document past the viewport without ever compositing the frames
+     in between — so elements are never seen to intersect and their callbacks
+     never run.
+
+     That is a missed animation, which would be nothing. But these elements
+     are held at opacity 0 waiting for that callback, so a miss is a section
+     that stays blank for the rest of the visit. Most of this homepage is
+     .rv, which made it most of the homepage.
+
+     So: on scroll, anything still waiting whose top has already passed the
+     bottom of the window is shown. The observer keeps doing the animating
+     for everything arriving normally; this only catches what it missed. */
+  var sweeping = 0;
+  function sweep() {
+    sweeping = 0;
+    var left = document.querySelectorAll('.rv:not(.in), [data-reveal]:not(.is-in)');
+    if (!left.length) {
+      removeEventListener('scroll', onScroll);
+      return;
+    }
+    Array.prototype.forEach.call(left, function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) return;
+      io.unobserve(el);
+      if (el.hasAttribute('data-reveal')) el.classList.add('is-in');
+      if (el.classList.contains('rv')) el.classList.add('in');
+      var nums = el.querySelectorAll('[data-count]');
+      if (!still) Array.prototype.forEach.call(nums, countUp);
+    });
+  }
+  function onScroll() { if (!sweeping) sweeping = requestAnimationFrame(sweep); }
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  onScroll();
 }());

@@ -1,0 +1,49 @@
+---
+import { projectHref } from '../lib/urls';
+import type { CollectionEntry } from 'astro:content';
+
+/* The homepage's completed-landmarks card.
+
+   Not the same component as the projects listing uses. That one was
+   redesigned around .pl-* markup styled by projects.css, which is scoped to
+   #page-projects and never loads on the homepage — so pointing the homepage
+   at it produced three unstyled blocks. This is the original .proj-card
+   markup that home.css and pages.css already dress, kept as its own file so
+   the two designs can move independently instead of one quietly breaking the
+   other. */
+interface Props { project: CollectionEntry<'projects'>['data'] }
+const { project: p } = Astro.props;
+
+const href = projectHref(p);
+const isExternal = Boolean(p.external);
+const statusLabel = p.status === 'ongoing' ? 'Ongoing' : 'Completed';
+/* `thumb: null` means the project has no usable picture — Serenity's only
+   image is a price-and-phone advert — so it falls through to the drawn plate. */
+const shot = p.thumb === null
+  ? undefined
+  : p.thumb ?? p.img ?? p.gallery.renders[0] ?? p.gallery.site[0];
+const initial = p.name.replace(/^RWD\s*/, '').charAt(0);
+---
+<a class="proj-card rv" href={href}
+   target={isExternal ? '_blank' : undefined}
+   rel={isExternal ? 'noopener' : undefined}>
+  {shot ? (
+    <div class="proj-media">
+      <img src={shot} alt={p.name} loading="lazy" />
+      <span class:list={['proj-status', p.status === 'ongoing' ? 'on' : 'done']}><i></i>{statusLabel}</span>
+    </div>
+  ) : (
+    <div class:list={['proj-media', 'type-card', p.typeCard]} data-initial={initial}>
+      <span class:list={['proj-status', p.status === 'ongoing' ? 'on' : 'done']}><i></i>{statusLabel}</span>
+      <span class="tc-loc">{p.loc}</span>
+    </div>
+  )}
+  <div class="proj-body">
+    <h3>{p.name}</h3>
+    <div class="loc">{p.loc}</div>
+    {p.spec && <div class="spec">{p.spec}</div>}
+    <span class="go">
+      {isExternal ? <>Visit Project Site <span class="ext-badge">↗ external</span></> : 'View Project'}
+    </span>
+  </div>
+</a>
