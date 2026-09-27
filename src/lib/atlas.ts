@@ -1,0 +1,83 @@
+import type { CollectionEntry } from 'astro:content';
+import { COMING_SOON } from '../data/coming-soon';
+import { projectHref } from './urls';
+
+/* The pin list, built on the server from the projects collection so the map
+   page ships its data as JSON rather than re-deriving it in the browser the
+   way the homepage footprint does. One shape for a built project and for an
+   announced one, because the map draws them the same way. */
+
+export interface Pin {
+  id: string;
+  name: string;
+  place: string;
+  at: [number, number];
+  soon: boolean;
+  status: string;
+  kind: string;
+  spec: string;
+  tagline: string;
+  price: string;
+  rera: string;
+  img: string;
+  href: string;
+  external: boolean;
+}
+
+/* Places with no project map link of their own. From OpenStreetMap's
+   gazetteer; Dindigul is the town rather than the centre of its district. */
+const PLACE_GEO: Record<string, [number, number]> = {
+  Nemam: [13.07716, 80.02757],
+  Oragadam: [12.83865, 79.94523],
+  Vedanthangal: [12.56085, 79.86184],
+};
+
+export function buildPins(entries: CollectionEntry<'projects'>['data'][]): Pin[] {
+  const built: Pin[] = entries.flatMap((p) => {
+    const at = p.geo ? ([p.geo.lat, p.geo.lng] as [number, number]) : PLACE_GEO[p.loc];
+    if (!at) return [];
+    /* Corniche's own render is 24MB and some galleries open on a site plan,
+       so prefer the thumb, then the render, then the first gallery frame that
+       shows the place rather than a drawing. */
+    const img =
+      p.thumb ??
+      p.img ??
+      [...p.gallery.site, ...p.gallery.renders].find((u) => !/map|plan|rera/i.test(u.split('/').pop() ?? '')) ??
+      '';
+    return [{
+      id: p.slug,
+      name: p.name,
+      place: p.loc,
+      at,
+      soon: false,
+      status: p.status,
+      kind: p.kind,
+      spec: p.spec ?? '',
+      tagline: p.tagline ?? '',
+      price: p.price,
+      rera: p.rera?.split('·')[0].trim() ?? '',
+      img,
+      href: projectHref(p),
+      external: Boolean(p.external),
+    }];
+  });
+
+  const soon: Pin[] = COMING_SOON.map((c) => ({
+    id: `soon-${c.place}-${c.name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    name: c.name,
+    place: c.place,
+    at: c.at,
+    soon: true,
+    status: 'upcoming',
+    kind: '',
+    spec: '',
+    tagline: '',
+    price: '',
+    rera: '',
+    img: '',
+    href: '',
+    external: false,
+  }));
+
+  return [...built, ...soon];
+}

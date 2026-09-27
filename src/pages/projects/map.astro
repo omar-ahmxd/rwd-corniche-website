@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { buildPins } from '../../lib/atlas';
+
+/* An alternative to the list at /projects/, not a replacement: the portfolio
+   as one screen you move around. Both routes are in the sitemap and both link
+   to the same project pages, so neither is a dead end. */
+const all = (await getCollection('projects')).map((p) => p.data);
+const pins = buildPins(all);
+
+const counts = {
+  ongoing: pins.filter((p) => !p.soon && p.status === 'ongoing').length,
+  completed: pins.filter((p) => !p.soon && p.status === 'completed').length,
+  soon: pins.filter((p) => p.soon).length,
+};
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'RWD Projects Map — Chennai',
+  url: new URL('/projects/map/', Astro.site).href,
+  description: 'An interactive map of every RWD project across Chennai and Tamil Nadu.',
+}];
+---
+<Base
+  title="Project Map — Every RWD Address in Chennai"
+  description="An interactive map of RWD's apartments, plots and villa communities across Chennai and Tamil Nadu. Move around the city and open any project."
+  nav="projects"
+  css={['/assets/css/atlas.css']}
+  schema={schema}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  </Fragment>
+
+<section class="page" id="page-atlas">
+  <div class="at-map" id="at-map"></div>
+
+  <!-- Two hairlines and a ring, dead centre: it marks where the readout in
+       the corner is reading from. -->
+  <div class="at-cross" aria-hidden="true"><span class="at-ring"></span></div>
+
+  <div class="at-bar">
+    <p class="at-title">The atlas <b>RWD across Tamil Nadu</b></p>
+    <div class="at-chips" role="group" aria-label="Filter the map">
+      <button class="at-chip" type="button" data-filter="all" aria-pressed="true">All {pins.length}</button>
+      <button class="at-chip" type="button" data-filter="ongoing" aria-pressed="false">Now selling {counts.ongoing}</button>
+      <button class="at-chip" type="button" data-filter="completed" aria-pressed="false">Delivered {counts.completed}</button>
+      <button class="at-chip" type="button" data-filter="soon" aria-pressed="false">Coming soon {counts.soon}</button>
+    </div>
+  </div>
+
+  <!-- Wherever the reticle sits, the nearest place RWD builds in is named. -->
+  <div class="at-where" aria-live="polite">
+    <p class="at-where-k">Nearest RWD address</p>
+    <p class="at-where-v" id="at-where-v">Chennai</p>
+    <p class="at-where-d" id="at-where-d"></p>
+  </div>
+
+  <p class="at-hint" id="at-hint">Move the pointer to travel · scroll to zoom<br />Select a pin to open the project</p>
+
+  <aside class="at-card" id="at-card" aria-live="polite">
+    <button class="at-card-x" id="at-card-x" type="button" aria-label="Close">×</button>
+    <div id="at-card-body"></div>
+  </aside>
+
+  <!-- The server already knows every project, so the browser is handed the
+       finished list rather than asked to derive it again. -->
+  <script type="application/json" id="at-data" set:html={JSON.stringify(pins)}></script>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" is:inline></script>
+<script src="/assets/js/atlas.js" is:inline></script>
+</Base>
