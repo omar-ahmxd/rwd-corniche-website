@@ -1,0 +1,192 @@
+@charset "UTF-8";
+/* RWD — project cards
+   ==========================================================================
+   One card, used by the projects listing and by the homepage.
+
+   It started life inside projects.css scoped to #page-projects, which meant
+   the homepage could not have it — so the homepage kept a second, older card
+   of its own, and the two drifted until one of them shipped unstyled. Scoped
+   to .rwd-cards now: any page that wants this card wraps its grid in that
+   class and gets it.
+
+   The grid is six columns, so a row is either three cards of two or two of
+   three and always comes out flush. Narrow cards crop upright — a building is
+   taller than it is wide, and the portrait frame is most of what stops a page
+   of identical landscape boxes. The lead turns on its side: render one half,
+   the case for it the other.
+   ========================================================================= */
+
+.rwd-cards{
+  --bone-2:#EAE5D9;
+  --ink-1:#100F0E;
+  --bark:#2B211A;
+  --gold:#B08D57;
+  --gold-lt:#CBAE80;
+  --rule:rgba(16,15,14,.14);
+  --say:#2E2B27;
+  --mute:#6C6860;
+  --paper-i:#F4F1EA;
+}
+
+/* ---- The grid ----------------------------------------------------------- */
+/* Six columns, so a row can be three cards of two or two cards of three and
+   always come out flush. The page alternates between those two rhythms, and
+   a trailing card with no partners takes the whole row as a closing feature
+   rather than leaving a column of bone beside it. Every card the same width
+   and the same 4:3 crop marched down the page like a contact sheet. */
+.rwd-cards .pl-grid{
+  display:grid; gap:clamp(26px,3vw,44px);
+  grid-template-columns:repeat(6,1fr);
+}
+.rwd-cards .pl-slot{ grid-column:span 2 }
+.rwd-cards .pl-slot.s3{ grid-column:span 3 }
+.rwd-cards .pl-slot.s6{ grid-column:span 6 }
+/* The flagship takes the row whatever else is in it. This existed, then went
+   missing when the grid was rewritten around computed spans — leaving the
+   lead card two columns wide with its headline clipped, on the homepage and
+   on the listing both. */
+.rwd-cards .pl-slot.is-lead{ grid-column:1/-1 }
+
+@media (max-width:1040px){
+  .rwd-cards .pl-grid{ grid-template-columns:repeat(4,1fr) }
+  .rwd-cards .pl-slot,
+  .rwd-cards .pl-slot.s3{ grid-column:span 2 }
+  .rwd-cards .pl-slot.s6,
+  .rwd-cards .pl-slot.is-lead{ grid-column:1/-1 }
+}
+@media (max-width:660px){
+  .rwd-cards .pl-grid{ grid-template-columns:1fr }
+  .rwd-cards .pl-slot,
+  .rwd-cards .pl-slot.s3,
+  .rwd-cards .pl-slot.s6,
+  .rwd-cards .pl-slot.is-lead{ grid-column:1/-1 }
+}
+
+.rwd-cards .pl-card{ display:block; color:inherit }
+.rwd-cards .is-lead .pl-card{
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(24px,3vw,52px); align-items:center;
+}
+@media (max-width:860px){
+  .rwd-cards .is-lead .pl-card{ grid-template-columns:1fr; gap:22px }
+}
+
+/* ---- Media -------------------------------------------------------------- */
+/* Upright by default — a building is taller than it is wide, and the portrait
+   crop is what stops fourteen identical landscape boxes. The wide cards and
+   the flagship run the other way, so the page alternates. */
+.rwd-cards .pl-shot{
+  position:relative; overflow:hidden;
+  aspect-ratio:4/5; background:var(--bone-2);
+}
+.rwd-cards .s3 .pl-shot{ aspect-ratio:3/2 }
+.rwd-cards .s6 .pl-shot{ aspect-ratio:16/9 }
+.rwd-cards .is-lead .pl-shot{ aspect-ratio:16/10 }
+@media (max-width:660px){
+  .rwd-cards .pl-shot{ aspect-ratio:4/3 }
+}
+.rwd-cards .pl-shot img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1.1s cubic-bezier(.22,.61,.36,1);
+}
+.rwd-cards .pl-card:hover .pl-shot img{ transform:scale(1.045) }
+
+/* A project with no render gets a drawn plate, not a flat brown rectangle:
+   plots get their lattice, anything else its own initial, in gold line on
+   bark. Obviously a diagram, which is the point — it must never read as a
+   photograph of somewhere it is not. */
+.rwd-cards .pl-plate{
+  position:absolute; inset:0; background:var(--bark);
+  display:grid; place-items:center;
+}
+.rwd-cards .pl-plate svg{ width:100%; height:100%; display:block }
+.rwd-cards .pl-plate .pl-grid-l{ stroke:var(--gold); stroke-opacity:.26; stroke-width:1; fill:none }
+.rwd-cards .pl-plate .pl-ave{ stroke:var(--gold); stroke-opacity:.55; stroke-width:2; fill:none }
+.rwd-cards .pl-plate .pl-init{
+  fill:none; stroke:var(--gold); stroke-opacity:.5; stroke-width:1.4;
+  font:400 150px/1 var(--lux); letter-spacing:.02em;
+}
+
+.rwd-cards .pl-tag{
+  position:absolute; left:0; top:0; z-index:2;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 15px; background:rgba(16,15,14,.82); color:var(--paper-i);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  font:500 10px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+}
+.rwd-cards .pl-tag i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
+.rwd-cards .pl-tag.is-on i{ background:#76BC21 }
+
+/* ---- Body --------------------------------------------------------------- */
+.rwd-cards .pl-body{ padding-top:clamp(16px,2vh,22px) }
+.rwd-cards .pl-loc{
+  margin:0 0 7px;
+  font:500 10.5px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold);
+}
+.rwd-cards .pl-body h3{
+  margin:0; font:400 clamp(21px,1.9vw,27px)/1.15 var(--lux); color:var(--ink-1);
+}
+.rwd-cards .is-lead .pl-body h3{ font-size:clamp(30px,3.4vw,50px) }
+.rwd-cards .pl-say{
+  margin:12px 0 0; max-width:48ch;
+  font:300 italic 16px/1.6 var(--lux); color:var(--say);
+}
+.rwd-cards .pl-spec{
+  margin:10px 0 0;
+  font:300 14.5px/1.6 var(--lux-sans); color:var(--mute);
+}
+.rwd-cards .pl-about{
+  margin:14px 0 0; max-width:54ch;
+  font:300 15px/1.75 var(--lux-sans); color:var(--mute);
+}
+
+/* The decision facts the brief asks a card to carry, so nobody has to open
+   every project to learn the basics. */
+.rwd-cards .pl-facts{
+  list-style:none; display:flex; flex-wrap:wrap; gap:0 clamp(18px,2vw,30px);
+  margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--rule);
+}
+.rwd-cards .pl-facts li{ display:grid; gap:3px }
+.rwd-cards .pl-facts b{
+  font:400 17px/1 var(--lux); color:var(--ink-1); font-variant-numeric:tabular-nums;
+}
+.rwd-cards .pl-facts span{
+  font:500 9.5px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--mute);
+}
+
+.rwd-cards .pl-meta{
+  display:flex; flex-wrap:wrap; gap:6px 16px; margin:14px 0 0;
+  font:500 10.5px/1.5 var(--lux-sans); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--mute);
+}
+.rwd-cards .pl-meta .pl-price{ color:var(--ink-1) }
+.rwd-cards .pl-meta .pl-rera{ color:var(--gold) }
+
+.rwd-cards .pl-go{
+  display:inline-flex; align-items:center; gap:10px; margin-top:18px;
+  padding-bottom:5px; border-bottom:1px solid var(--rule);
+  font:500 11px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-1); transition:border-color .3s, color .3s;
+}
+.rwd-cards .pl-go i{ font-style:normal; transition:transform .3s }
+.rwd-cards .pl-card:hover .pl-go{ border-bottom-color:var(--gold); color:var(--gold) }
+.rwd-cards .pl-card:hover .pl-go i{ transform:translateX(5px) }
+.rwd-cards .pl-card:focus-visible{ outline:2px solid var(--gold); outline-offset:6px }
+
+
+/* ---- Motion -------------------------------------------------------------
+   Both halves gated on html.js. Gating only the opacity:0 rule gives it a
+   type selector its .in override does not have, and the hiding rule then
+   outranks the thing meant to undo it — which is how the homepage shipped
+   invisible once already. */
+@media (prefers-reduced-motion:no-preference){
+  html.js .rwd-cards .pl-slot{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .8s ease, transform 1.05s cubic-bezier(.22,.61,.36,1);
+  }
+  html.js .rwd-cards .pl-slot.in{ opacity:1; transform:none }
+  .rwd-cards .pl-grid .pl-slot:nth-child(3n+2){ transition-delay:.09s }
+  .rwd-cards .pl-grid .pl-slot:nth-child(3n){ transition-delay:.18s }
+}

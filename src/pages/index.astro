@@ -9,7 +9,7 @@ import Beyond from '../components/home/Beyond.astro';
 import Legacy from '../components/home/Legacy.astro';
 import Land from '../components/home/Land.astro';
 import Close from '../components/home/Close.astro';
-import ProjectCardClassic from '../components/ProjectCardClassic.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { TESTIMONIALS } from '../data/testimonials';
 import { buildPins } from '../lib/atlas';
 import { projectHref } from '../lib/urls';
@@ -67,7 +67,7 @@ const schema = [{
   title="RWD — Builds Lasting Relationships | Property Developers in Chennai"
   description="RWD builds apartments, villas and plotted communities across Chennai. Since 2006 — thoughtfully planned homes, disciplined delivery and a relationship-first approach."
   nav="home"
-  css={['/assets/css/hero.css', '/assets/css/home.css', '/assets/css/pages.css']}
+  css={['/assets/css/hero.css', '/assets/css/home.css', '/assets/css/pages.css', '/assets/css/cards.css']}
   schema={schema}
   htmlClass="booting"
 >
@@ -88,7 +88,7 @@ const schema = [{
 
 <Descent />
 
-  <section class="block">
+  <section class="block rwd-cards">
     <div class="block-head rv">
       <div>
         <div class="eyebrow"><span class="dots"><i></i><i></i></span> Featured Projects</div>
@@ -98,82 +98,22 @@ const schema = [{
         across Chennai&rsquo;s established neighbourhoods and emerging growth
         corridors.</p>
     </div>
-    <div class="og-grid">
+    <div class="pl-grid">
       {lead && (
-        <a class="og-lead rv" href={projectHref(lead)}
-           target={lead.external ? '_blank' : undefined}
-           rel={lead.external ? 'noopener' : undefined}>
-          {lead.img && (
-            <div class="og-shot">
-              <img src={lead.img} alt={lead.name} loading="lazy" />
-              <span class="og-tag"><i></i>Now selling</span>
-            </div>
-          )}
-          <div class="og-info">
-            <p class="og-loc">{lead.loc}</p>
-            <h3>{lead.name}</h3>
-            {lead.tagline && <p class="og-say">{lead.tagline}</p>}
-            {lead.specs.length > 0 && (
-              <ul class="og-facts">
-                {lead.specs.map(([v, l]) => <li><b>{v}</b><span>{l}</span></li>)}
-              </ul>
-            )}
-            {lead.rera && <p class="og-rera">TN RERA No: {lead.rera}</p>}
-            {lead.amenities.length > 0 && (
-              <div class="og-amen">
-                <p class="og-amen-h">On site</p>
-                <ul>{lead.amenities.flatMap((g) => g.items).slice(0, 9).map((a) => <li>{a}</li>)}</ul>
-              </div>
-            )}
-            <span class="og-go">View project<i>→</i></span>
-          </div>
-        </a>
+        <div class="pl-slot rv is-lead" data-slot="lead">
+          <ProjectCard project={lead} lead={true} />
+        </div>
       )}
-      <div class="og-stack">
-        {rest.map((p) => (
-          <a class:list={['og-side', 'rv', p.img ? 'has-shot' : 'has-mark']}
-             href={projectHref(p)}
-             target={p.external ? '_blank' : undefined}
-             rel={p.external ? 'noopener' : undefined}>
-            {p.img
-              ? <><img class="og-side-shot" src={p.img} alt={p.name} loading="lazy" /><span class="og-side-scrim"></span></>
-              : (
-                <span class="og-mark" aria-hidden="true">
-                  <svg viewBox="0 0 340 230" preserveAspectRatio="xMidYMid slice">
-                    {/plot/i.test(p.kind) ? (
-                      <>
-                        <g class="og-plots">
-                          <path d="M0 34H340M0 68H340M0 102H340M0 162H340M0 196H340" />
-                          <path d="M44 0V230M88 0V230M132 0V230M236 0V230M280 0V230M324 0V230" />
-                        </g>
-                        <path class="og-ave" d="M0 132H340M186 0V230" />
-                      </>
-                    ) : (
-                      <text class="og-init" x="170" y="150" text-anchor="middle">
-                        {p.name.replace(/^RWD\s*/, '').charAt(0)}
-                      </text>
-                    )}
-                  </svg>
-                </span>
-              )}
-            <p class="og-kind">{p.external ? 'Its own site' : 'Now selling'}</p>
-            <h3>{p.name}</h3>
-            <p class="og-loc">{p.loc}</p>
-            {p.tagline && <p class="og-line">{p.tagline}</p>}
-            {p.img || p.specs.length === 0
-              ? <p class="og-spec">{p.spec}</p>
-              : <ul class="og-mini">{p.specs.slice(0, 3).map(([v, l]) => <li><b>{v}</b><span>{l}</span></li>)}</ul>}
-            <span class="og-go">{p.external ? 'Visit project site' : 'View project'}<i>{p.external ? '↗' : '→'}</i></span>
-          </a>
-        ))}
-      </div>
+      {rest.map((p) => (
+        <div class="pl-slot rv s3"><ProjectCard project={p} span={3} /></div>
+      ))}
     </div>
   </section>
 
   <Chairman />
   <Why />
 
-  <section class="block" style="padding-top:0">
+  <section class="block rwd-cards" style="padding-top:0">
     <div class="block-head rv">
       <div>
         <div class="eyebrow"><span class="dots"><i></i><i></i></span> Delivered</div>
@@ -181,8 +121,10 @@ const schema = [{
       </div>
       <a class="btn btn-dark" href="/projects/">View All Projects</a>
     </div>
-    <div class="proj-grid">
-      {featured.map((p) => <ProjectCardClassic project={p} />)}
+    <div class="pl-grid">
+      {featured.map((p) => (
+        <div class="pl-slot rv"><ProjectCard project={p} /></div>
+      ))}
     </div>
   </section>
 
