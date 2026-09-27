@@ -38,6 +38,10 @@ const schema = [{
   css={['/assets/css/pages.css']}
   schema={schema}
 >
+<!-- pages.css is scoped to these page ids, the way about.css is to #page-about.
+     Without the wrapper the sheet loads and matches nothing, which is why the
+     hero fell back to the shell's uppercase Archivo. -->
+<section class="page" id="page-projects">
 <section class="page-hero">
   <div class="inner">
     <p class="eyebrow"><span class="dots"><i></i><i></i></span>Projects</p>
@@ -50,19 +54,19 @@ const schema = [{
 
 <section class="block">
   <form class="proj-filter" id="proj-filter">
-    <label>Property type
+    <label><span>Property type</span>
       <select name="kind">
         <option value="all">All types</option>
         {kinds.map((k) => <option value={k}>{k}</option>)}
       </select>
     </label>
-    <label>Location
+    <label><span>Location</span>
       <select name="loc">
         <option value="all">All locations</option>
         {locs.map((l) => <option value={l}>{l}</option>)}
       </select>
     </label>
-    <label>Status
+    <label><span>Status</span>
       <select name="status">
         <option value="all">Any status</option>
         <option value="ongoing">Ongoing</option>
@@ -81,6 +85,7 @@ const schema = [{
   </div>
   <p class="proj-empty" id="proj-empty" hidden>No projects match that combination.
     <button type="button" id="proj-reset">Clear the filters</button></p>
+</section>
 </section>
 
 <script is:inline>

@@ -705,3 +705,61 @@ body > footer .foot-bottom{
   from{ opacity:0; transform:translateY(20px) }
   to  { opacity:1; transform:none }
 }
+
+
+/* ==== PROJECTS FILTER ====================================================
+   The homepage finder handed its choice to the projects page through a
+   one-shot global and vanished; this filters the rendered cards in place and
+   reads its opening state from the query string. Same furniture as .find-row
+   on the homepage — white plate, green top rule, mono labels — restated here
+   because that sheet is the homepage's and does not travel.
+========================================================================= */
+
+#page-projects .proj-filter{
+  display:grid; gap:16px; align-items:end;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  padding:clamp(20px,2.2vw,28px);
+  margin-bottom:clamp(28px,3.4vh,40px);
+  background:var(--white); border:1px solid var(--line);
+  border-top:3px solid var(--green);
+}
+#page-projects .proj-filter label{ display:grid; gap:9px }
+#page-projects .proj-filter label > span{
+  font:500 11.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--grey);
+}
+#page-projects .proj-filter select{
+  width:100%; padding:13px 14px; font:400 15px/1.4 var(--body);
+  color:var(--ink); background:var(--paper);
+  border:1px solid var(--line); border-radius:0;
+}
+#page-projects .proj-filter select:focus-visible{ outline:2px solid var(--green); outline-offset:1px }
+
+/* Sits on the label baseline with the menus, not under them. */
+#page-projects .proj-count{
+  align-self:end; margin:0; padding-bottom:13px;
+  font:500 11.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--grey);
+}
+#page-projects .proj-count b{ font-size:15px; color:var(--ink) }
+
+#page-projects .proj-slot[hidden]{ display:none }
+
+#page-projects .proj-empty{
+  padding:48px 0; text-align:center;
+  font:300 16px/1.6 var(--lux-sans); color:var(--mute,#6C6860);
+}
+#page-projects .proj-empty button{
+  margin-left:8px; padding:0; background:none; border:0;
+  font:inherit; color:var(--ink); border-bottom:1px solid var(--green);
+}
+
+/* The card's decision facts — price and RERA — under the product line. */
+#page-projects .proj-meta,
+#page-home .proj-meta{
+  display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px;
+  font:500 11px/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase;
+  color:var(--grey);
+}
+#page-projects .proj-meta .proj-rera,
+#page-home .proj-meta .proj-rera{ color:var(--green-deep,#4E7A17) }
