@@ -3,13 +3,15 @@
    ==========================================================================
    The portfolio as one screen you move around rather than a list you scroll.
 
-   The reference was the Portland map from GTA III: flat two-tone land on
-   black, a thin reticle at the centre, and the district name in the corner
-   changing as you travel. The arcade part is the reticle and the readout —
-   the restraint is everything else. There is no glow, no bounce, no sound,
-   no score: it is an architect's site plan that happens to be navigable, and
-   the two tones are RWD's own gold on RWD's own ink, which is why the device
-   survives the translation at all.
+   The reference was the Portland map from GTA III, and one thing survived the
+   translation: the name of wherever you are, in the corner, changing as you
+   travel. Everything else was tried and taken out again — the tinted two-tone
+   ground, the pointer drift, the crosshair, the reticle. Each of them was the
+   game rather than the idea, and on a page whose job is helping someone
+   choose where to live, the game is a cost with no return.
+
+   What is left is a plain map, the brand's furniture over it, and a project
+   card as the pointer finds each pin.
 
    The tiles are OpenStreetMap’s own, drawn plain, exactly as the homepage
    footprint draws them. Labels are ours, so
@@ -24,7 +26,6 @@
   --bark:#2B211A;
   --gold:#B08D57;
   --gold-lt:#CBAE80;
-  --gold-dim:rgba(16,15,14,.30);
   --paper-i:#F4F1EA;
   --mute-i:#9A938A;
   --rule-i:rgba(203,174,128,.22);
@@ -52,28 +53,15 @@
 }
 #page-atlas .leaflet-control-attribution a{ color:#6B5A3A }
 
-/* ---- Reticle ------------------------------------------------------------
-   A ring and a point, dead centre, ignoring the pointer. It marks where the
-   readout in the corner is reading from — without it the place name has no
-   anchor and looks like it is guessing.
-
-   The full crosshair went with it: two hairlines the width and height of the
-   screen quartered the map and read as a defect on it, which is a lot of
-   furniture for a job the ring does on its own. */
-#page-atlas .at-cross{ position:absolute; inset:0; z-index:400; pointer-events:none }
-#page-atlas .at-ring{
-  position:absolute; left:50%; top:50%; width:74px; height:74px;
-  transform:translate(-50%,-50%); border:1px solid var(--gold-dim); border-radius:50%;
-  box-shadow:0 0 0 1px rgba(255,255,255,.5) inset;
-}
-#page-atlas .at-ring::after{
-  content:''; position:absolute; left:50%; top:50%; width:5px; height:5px;
-  transform:translate(-50%,-50%); background:var(--ink-1); border-radius:50%;
-}
-
 /* ---- Corner readout -----------------------------------------------------
-   The Portland device: wherever the reticle is, the nearest place RWD builds
-   in is named here, with its distance. */
+   The Portland device: wherever the view is, the nearest place RWD builds in
+   is named here, with its distance.
+
+   It used to read from a ring drawn dead centre. The ring went with the
+   pointer-drift that gave it a reason to exist — on a map you drag, nobody is
+   thinking about the centre of the screen, and a mark there that has to be
+   explained is a mark that has not earned its place. The readout reads fine
+   without one. */
 #page-atlas .at-where{
   position:absolute; left:0; bottom:0; z-index:420; pointer-events:none;
   padding:clamp(18px,3vh,30px) clamp(22px,3.4vw,46px);

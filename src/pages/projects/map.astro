@@ -38,10 +38,6 @@ const schema = [{
 <section class="page" id="page-atlas">
   <div class="at-map" id="at-map"></div>
 
-  <!-- Two hairlines and a ring, dead centre: it marks where the readout in
-       the corner is reading from. -->
-  <div class="at-cross" aria-hidden="true"><span class="at-ring"></span></div>
-
   <div class="at-bar">
     <p class="at-title">The atlas <b>RWD across Tamil Nadu</b></p>
     <div class="at-chips" role="group" aria-label="Filter the map">
@@ -52,7 +48,7 @@ const schema = [{
     </div>
   </div>
 
-  <!-- Wherever the reticle sits, the nearest place RWD builds in is named. -->
+  <!-- Wherever the view sits, the nearest place RWD builds in is named. -->
   <div class="at-where" aria-live="polite">
     <p class="at-where-k">Nearest RWD address</p>
     <p class="at-where-v" id="at-where-v">Chennai</p>
