@@ -278,8 +278,12 @@ footer{background:var(--ink);color:#C9C9C4;margin-top:0}
 .foot-bottom{display:flex;justify-content:space-between;padding-top:28px;font-family:var(--mono);font-size:11.5px;color:var(--grey);letter-spacing:.06em;flex-wrap:wrap;gap:12px}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
+/* Gated on html.js, which the layout sets in the head before anything paints.
+   Ungated, `opacity:0` is a promise that JavaScript will arrive and add .in —
+   and when it does not, the page is blank rather than unanimated. Most of the
+   site's content carries .rv, so that failure mode is the whole page. */
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+html.js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 

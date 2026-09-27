@@ -8,7 +8,13 @@
 
   var items   = document.querySelectorAll('[data-reveal]');
   var figures = document.querySelectorAll('[data-count]');
-  if (!items.length && !figures.length) return;
+  /* .rv is the other half of the same idea, and it was never handled here:
+     the old site ran its own observeReveals() from an inline script in
+     index.html, so this file only ever saw [data-reveal]. Most of the site's
+     content carries .rv, so off the homepage that left whole pages sitting at
+     opacity 0. One observer now drives both. */
+  var reveals = document.querySelectorAll('.rv');
+  if (!items.length && !figures.length && !reveals.length) return;
 
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -55,6 +61,7 @@
      forever, so hand the page back to CSS and show everything as it is. */
   if (!('IntersectionObserver' in window)) {
     document.documentElement.classList.add('no-reveal');
+    Array.prototype.forEach.call(reveals, function (el) { el.classList.add('in'); });
     return;
   }
 
@@ -64,6 +71,7 @@
       io.unobserve(e.target);           // arrives once; never plays backwards
 
       if (e.target.hasAttribute('data-reveal')) e.target.classList.add('is-in');
+      if (e.target.classList.contains('rv')) e.target.classList.add('in');
 
       /* The figures live inside the band, so they are counted when the band
          arrives rather than observed separately — otherwise the four would
@@ -79,4 +87,5 @@
   });
 
   Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
 }());

@@ -922,10 +922,10 @@
      every revealed block on the page stays 30px low for good. */
   #page-home .rv.in{ transform:none }
 
-  #page-home .og-lead.rv,
-  #page-home .og-side.rv,
-  #page-home .proj-card.rv,
-  #page-home .testi.rv{
+  html.js #page-home .og-lead.rv,
+  html.js #page-home .og-side.rv,
+  html.js #page-home .proj-card.rv,
+  html.js #page-home .testi.rv{
     opacity:0; transform:translateY(26px);
     transition:transform .95s cubic-bezier(.22,.61,.36,1),
                opacity .75s ease;

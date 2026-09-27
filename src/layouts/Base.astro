@@ -42,6 +42,12 @@ const ogImage = new URL(image, Astro.site).href;
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+<!-- First thing in the head, before any stylesheet: the reveal-on-scroll
+     rules hide their elements only once this is set, so a browser that never
+     runs reveal.js shows the page instead of a blank one. Inline and
+     synchronous, so it lands before the first paint and nothing flashes. -->
+<script is:inline>document.documentElement.classList.add('js')</script>
+
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
