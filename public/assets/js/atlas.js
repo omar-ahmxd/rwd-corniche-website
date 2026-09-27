@@ -20,6 +20,37 @@
 
   var CITY = [13.05, 80.20];
 
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function label(p) {
+    return p.soon ? 'Coming soon' : p.status === 'ongoing' ? 'Now selling' : 'Delivered';
+  }
+
+  /* With a mouse, a pin shows its project as the pointer finds it — the same
+     courtesy the homepage footprint extends. On a touch screen there is no
+     hover to read, so a tap opens the full panel instead and this is never
+     built. */
+  var HOVER = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  function tip(p) {
+    return '<div class="at-tip-in">' +
+      (p.img
+        ? '<div class="at-tip-shot"><img src="' + esc(p.img) + '" alt=""></div>'
+        : '') +
+      '<div class="at-tip-body">' +
+        '<p class="at-tip-tag' + (p.status === 'ongoing' ? ' is-on' : '') + '"><i></i>' +
+          label(p) + '</p>' +
+        '<p class="at-tip-name">' + esc(p.name) + '</p>' +
+        '<p class="at-tip-loc">' + esc(p.place) + '</p>' +
+        (p.spec ? '<p class="at-tip-spec">' + esc(p.spec) + '</p>' : '') +
+        (p.price ? '<p class="at-tip-price">' + esc(p.price) + '</p>' : '') +
+      '</div></div>';
+  }
+
   /* ---- The badge --------------------------------------------------------
      The same geometry as the homepage footprint's pin: a disc carrying the
      wordmark under the two dots, tapering to a point so it still aims at a
@@ -84,6 +115,27 @@
     }).addTo(map);
 
     m.on('click', function () { select(p.id); });
+
+    if (HOVER) {
+      m.bindTooltip(tip(p), {
+        className: 'at-tip',
+        opacity: 1,
+        direction: 'top',
+        offset: [p.dx, -46]
+      });
+      /* Near the top of the screen the card would run under the fixed bar,
+         so it flips below the pin instead. Decided as the pointer arrives,
+         ahead of Leaflet's own handler, which then honours it. */
+      m.on('mouseover', function () {
+        var t = m.getTooltip();
+        if (!t) return;
+        var pt = map.latLngToContainerPoint(m.getLatLng());
+        var low = pt.y < 250;
+        t.options.direction = low ? 'bottom' : 'top';
+        t.options.offset = low ? [p.dx, 6] : [p.dx, -46];
+      });
+    }
+
     var el = m.getElement();
     if (el) el.setAttribute('aria-label', p.name + ', ' + p.place);
     markers[p.id] = m;
@@ -172,12 +224,6 @@
   var body = document.getElementById('at-card-body');
   var current = null;
 
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-    });
-  }
-
   function select(id) {
     var p = PINS.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
@@ -218,9 +264,7 @@
 
     card.classList.add('is-open');
     current = id;
-    root.dispatchEvent(new Event('rwd:panning'));
     map.panTo(p.at, { animate: true, duration: 0.6 });
-    map.once('moveend', function () { root.dispatchEvent(new Event('rwd:panned')); });
     hint.classList.add('is-gone');
   }
 
@@ -237,62 +281,6 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && current) close();
   });
-
-  /* ---- Drift -------------------------------------------------------------
-     The view travels toward the pointer, so the reticle behaves like a cursor
-     moving over the city rather than a mark on a picture you have to haul
-     about. The middle of the screen is dead — nothing moves while you are
-     reading the centre — and past that the speed ramps quadratically, so it
-     eases in instead of lurching the moment you cross the line.
-
-     Pointer only: on a touch screen there is no hover to read, and a reduced
-     motion preference means exactly this sort of thing. Dragging and the
-     pan that follows a pin selection both suspend it, so it never fights the
-     visitor for the wheel. */
-  var FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (FINE && !STILL) {
-    var DEAD = 0.42;        // of the half-size: the still middle
-    var MAX = 12;           // px per frame at the very edge
-    var px = 0, py = 0, over = false, frame = 0, held = false;
-
-    var ramp = function (v) {
-      var a = Math.abs(v);
-      if (a <= DEAD) return 0;
-      var t = (a - DEAD) / (1 - DEAD);
-      return (v < 0 ? -1 : 1) * t * t * MAX;
-    };
-
-    var step = function () {
-      frame = 0;
-      if (!over || held) return;
-      var dx = ramp(px), dy = ramp(py);
-      if (dx || dy) map.panBy([dx, dy], { animate: false });
-      frame = requestAnimationFrame(step);
-    };
-
-    /* mousemove rather than pointermove: a mouse fires both, and the media
-       query above has already excluded anything that is not one. */
-    box.addEventListener('mousemove', function (e) {
-      var r = box.getBoundingClientRect();
-      px = ((e.clientX - r.left) / r.width) * 2 - 1;
-      py = ((e.clientY - r.top) / r.height) * 2 - 1;
-      over = true;
-      if (!frame) frame = requestAnimationFrame(step);
-    });
-    box.addEventListener('mouseleave', function () { over = false; });
-
-    map.on('dragstart', function () { held = true; });
-    map.on('dragend', function () { held = false; if (over && !frame) frame = requestAnimationFrame(step); });
-
-    /* The card's own pan is an animation; drifting through it would fight it. */
-    root.addEventListener('rwd:panning', function () { held = true; });
-    root.addEventListener('rwd:panned', function () {
-      held = false;
-      if (over && !frame) frame = requestAnimationFrame(step);
-    });
-  }
 
   /* ---- Hint ------------------------------------------------------------- */
   var hint = document.getElementById('at-hint');

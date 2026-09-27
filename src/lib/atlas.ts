@@ -38,12 +38,19 @@ export function buildPins(entries: CollectionEntry<'projects'>['data'][]): Pin[]
     if (!at) return [];
     /* Corniche's own render is 24MB and some galleries open on a site plan,
        so prefer the thumb, then the render, then the first gallery frame that
-       shows the place rather than a drawing. */
+       shows the place rather than a drawing.
+
+       `thumb: null` is not the same as no thumb: it is the content file
+       saying this project has no usable picture. Serenity's only image is a
+       price-and-phone advert, and `??` walked straight past the null and put
+       the advert on the map. An explicit null means no picture at all. */
     const img =
-      p.thumb ??
-      p.img ??
-      [...p.gallery.site, ...p.gallery.renders].find((u) => !/map|plan|rera/i.test(u.split('/').pop() ?? '')) ??
-      '';
+      p.thumb === null
+        ? ''
+        : p.thumb ??
+          p.img ??
+          [...p.gallery.site, ...p.gallery.renders].find((u) => !/map|plan|rera/i.test(u.split('/').pop() ?? '')) ??
+          '';
     return [{
       id: p.slug,
       name: p.name,

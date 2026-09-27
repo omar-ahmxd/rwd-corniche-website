@@ -21,7 +21,12 @@ const { project: p, lead = false, span = 2 } = Astro.props;
 const href = projectHref(p);
 const isExternal = Boolean(p.external);
 const statusLabel = { ongoing: 'Now selling', upcoming: 'Coming soon', completed: 'Delivered' }[p.status];
-const shot = p.thumb ?? p.img ?? p.gallery.renders[0] ?? p.gallery.site[0];
+/* `thumb: null` means the project has no usable picture — Serenity's only
+   image is a price-and-phone advert — so it falls through to the drawn plate
+   rather than to the gallery. Nullish coalescing alone walks past the null. */
+const shot = p.thumb === null
+  ? undefined
+  : p.thumb ?? p.img ?? p.gallery.renders[0] ?? p.gallery.site[0];
 const initial = p.name.replace(/^RWD\s*/, '').charAt(0);
 const isPlots = /plot/i.test(p.kind);
 const facts = p.specs.slice(0, lead || span >= 6 ? 4 : span >= 3 ? 3 : 2);
