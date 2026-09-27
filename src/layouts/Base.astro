@@ -17,6 +17,9 @@ interface Props {
   /* JSON-LD blocks. Rendered into <head> as application/ld+json. */
   schema?: Record<string, unknown>[];
   noindex?: boolean;
+  /* Classes for <html>. The homepage sets `booting` so hero.css can hold the
+     scroll while the preloader is up. */
+  htmlClass?: string;
 }
 
 const {
@@ -27,13 +30,14 @@ const {
   css = [],
   schema = [],
   noindex = false,
+  htmlClass = '',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class={htmlClass || undefined}>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,6 +68,12 @@ const ogImage = new URL(image, Astro.site).href;
 />
 
 <link rel="stylesheet" href="/assets/css/shell.css" />
+<!-- The shared chrome: header, Projects panel, footer, action bar, page
+     heroes, project sheet, contact forms, label scale, brand lockup. Sits in
+     the slot hero.css used to occupy, so the cascade resolves as it always
+     did — and every page gets it, which is what the hash-router site was
+     silently relying on. -->
+<link rel="stylesheet" href="/assets/css/site.css" />
 {css.map((href) => <link rel="stylesheet" href={href} />)}
 <!-- Last of the shell: the header, the Projects panel, the drawer and the
      phone action bar. Scoped to body>header and those two bars, so it reaches
@@ -73,8 +83,15 @@ const ogImage = new URL(image, Astro.site).href;
 {schema.map((block) => (
   <script type="application/ld+json" set:html={JSON.stringify(block)} />
 ))}
+
+<!-- Preloads and anything else a single page needs in the head. -->
+<slot name="head" />
 </head>
 <body>
+<!-- Before the header: the homepage's preloader goes here, so it is painted
+     with the first frame rather than after the shell. -->
+<slot name="preboot" />
+
 <Header nav={nav} />
 
 <main>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Descent from '../components/home/Descent.astro';
+import Boot from '../components/home/Boot.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 
 const all = await getCollection('projects');
@@ -46,7 +47,20 @@ const schema = [{
   nav="home"
   css={['/assets/css/hero.css', '/assets/css/home.css', '/assets/css/pages.css']}
   schema={schema}
+  htmlClass="booting"
 >
+  <!-- The hero is one 3600px plate, so it is the whole critical path. Asking
+       for it in the head puts the fetch in flight while the stylesheets and
+       scripts are still parsing, which is most of what the preloader waits
+       on. This was in the old page's head and lost in the migration. -->
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/assets/media/hero/hero-lg-r2.jpg"
+          imagesrcset="/assets/media/hero/hero-sm-r2.jpg 1800w, /assets/media/hero/hero-lg-r2.jpg 3600w"
+          imagesizes="(max-width:820px) 1800px, 3600px" />
+  </Fragment>
+
+  <Boot slot="preboot" />
+
 <Descent />
 
 <section class="page" id="page-home-rest">

@@ -18,6 +18,13 @@
   --disp:'Archivo Black',sans-serif;
   --body:'Archivo',sans-serif;
   --mono:'IBM Plex Mono',monospace;
+  /* The redesign's two faces. Declared here rather than in hero.css, where
+     they were: pages.css reaches for --lux-sans fifty-two times and chrome.css
+     six, and both are loaded on pages hero.css is not — so off the homepage
+     the header, the footer and every page body fell back to an unstyled face.
+     Tokens the whole site reads belong in the sheet the whole site loads. */
+  --lux:'Playfair Display','Times New Roman',Georgia,serif;
+  --lux-sans:'Jost','Archivo',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
