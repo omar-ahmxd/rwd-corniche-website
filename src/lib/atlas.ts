@@ -22,6 +22,10 @@ export interface Pin {
   img: string;
   href: string;
   external: boolean;
+  /* For the drawn plate a project with no render falls back to: a lattice of
+     plots, or its own initial in outline. */
+  plots: boolean;
+  initial: string;
 }
 
 /* Places with no project map link of their own. From OpenStreetMap's
@@ -66,6 +70,8 @@ export function buildPins(entries: CollectionEntry<'projects'>['data'][]): Pin[]
       img,
       href: projectHref(p),
       external: Boolean(p.external),
+      plots: /plot/i.test(p.kind),
+      initial: p.name.replace(/^RWD\s*/, '').charAt(0),
     }];
   });
 
@@ -84,6 +90,8 @@ export function buildPins(entries: CollectionEntry<'projects'>['data'][]): Pin[]
     img: '',
     href: '',
     external: false,
+    plots: false,
+    initial: c.name.replace(/^RWD\s*/, '').charAt(0),
   }));
 
   return [...built, ...soon];
