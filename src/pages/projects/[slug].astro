@@ -112,6 +112,12 @@ const monthName = (m: string) =>
   css={['/assets/css/pages.css', '/assets/css/project.css']}
   schema={schema}
 >
+<!-- pages.css carries the whole project sheet, scoped to #page-detail: the
+     hero, the rules, the buttons and the closing headline. Without this
+     wrapper the sheet loaded and matched nothing, so the page fell through to
+     the shell defaults — Archivo Black caps for the closing line and the
+     signal-green button — while every page around it had moved on. -->
+<section class="page" id="page-detail">
 <article class="pj">
   <header class:list={['pj-hero', { 'has-shot': Boolean(p.img) }]}>
     {p.img && (
