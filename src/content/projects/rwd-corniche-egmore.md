@@ -8,8 +8,8 @@ geo: { lat: 13.073727, lng: 80.261278 }
 tagline: 'A 24-Karat Life for Priceless People'
 spec: '3 BHK · 127 Luxury Apartments'
 rera: "TN/02/BUILDING/032/2018 · Completion Certificate: EC/North-I/16/2022"
-img: https://www.rwd.in/wp-content/uploads/2018/02/RWD-Day-Hi-res.jpg
-thumb: https://www.rwd.in/wp-content/uploads/2018/02/corniche-1.jpg
+img: /assets/media/projects/rwd-corniche-dusk-1600.jpg
+thumb: /assets/media/projects/rwd-corniche-dusk-800.jpg
 specs:
   - ['127', 'Apartments']
   - ['S+14', 'Floors']
@@ -19,10 +19,8 @@ specs:
 gallery:
   site: []
   renders:
-    - https://www.rwd.in/wp-content/uploads/2018/02/new-ss.jpg
-    - https://www.rwd.in/wp-content/uploads/2018/02/corniche-1.jpg
+    - /assets/media/projects/rwd-corniche-dusk-1600.jpg
     - https://www.rwd.in/wp-content/uploads/2018/02/RWD-Day-Hi-res.jpg
-    - https://www.rwd.in/wp-content/uploads/2018/02/RWD-Dusk-Hi-res-Copy.jpg
     - https://www.rwd.in/wp-content/uploads/2018/02/Terrace-Dusk-a-Copy.jpg
     - https://www.rwd.in/wp-content/uploads/2018/02/Entrance-Lobby.jpg
   amenities: []
