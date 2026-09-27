@@ -246,77 +246,23 @@
 }
 
 
-/* ==== 2. Ongoing =========================================================
-   The lead card loses its border and its white fill: a render is stronger
-   full-bleed with the words underneath it than framed like a specimen. The
-   pair beside it keeps the ink ground but takes a gold top rule instead of
-   one green and one blue, which had them reading as two different statuses.
+/* ==== 2. The drawn plate =================================================
+   What is left of the Ongoing section. Its lead-and-stack layout — .og-lead,
+   .og-side, .og-grid, .og-facts, .og-amen and the twenty rules that dressed
+   them — went when both homepage card rows moved onto the shared card in
+   cards.css. The lead card in particular was sized to match the pair stacked
+   beside it and could not fill that height, which is what put 340px of bone
+   above its own call to action.
+
+   These five rules stay, because footprint.js still draws them: a project
+   with no usable photograph gets a diagram on its map card rather than a
+   hole. A plotted development gets a lattice of plots either side of two
+   avenues; anything else gets its own initial in outline. Full-bleed behind
+   the words and faint enough to be ground rather than image, with the
+   avenues a shade brighter than the plot lines so the drawing has a
+   hierarchy instead of reading as graph paper.
 ========================================================================= */
 
-#page-home .og-lead{
-  background:transparent; border:none;
-}
-#page-home .og-lead:hover{ transform:none; box-shadow:none }
-#page-home .og-shot img{ transition:transform 1.5s cubic-bezier(.22,.61,.36,1) }
-#page-home .og-lead:hover .og-shot img{ transform:scale(1.055) }
-
-#page-home .og-info{ padding:clamp(22px,3vh,32px) 0 0 }
-#page-home .og-lead h3{
-  font:400 clamp(23px,2.4vw,36px)/1.1 var(--lux);
-  text-transform:none; letter-spacing:0; color:var(--ink-1);
-}
-#page-home .og-loc{
-  font:300 10.5px/1 var(--lux-sans);
-  letter-spacing:.28em; text-transform:uppercase; color:var(--gold);
-}
-#page-home .og-say,
-#page-home .og-about{
-  font:300 15px/1.72 var(--lux-sans); color:var(--mute);
-}
-
-/* The pill sits on the render, so it takes the card's material rather than
-   a neutral black — otherwise the two halves of the section are lit by
-   different lamps. */
-#page-home .og-tag{
-  background:rgba(43,33,26,.80);
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  font:300 10px/1 var(--lux-sans); letter-spacing:.24em;
-}
-#page-home .og-tag i{ background:var(--gold) }
-
-#page-home .og-facts b{
-  font:400 clamp(19px,1.9vw,26px)/1 var(--lux); color:var(--ink-1);
-}
-#page-home .og-facts span{
-  font:300 10px/1 var(--lux-sans); letter-spacing:.26em;
-  text-transform:uppercase; color:var(--mute);
-}
-
-#page-home .og-side{
-  background:var(--bark); border:none; border-top:1px solid var(--gold);
-  padding:clamp(26px,2.6vw,36px);
-}
-/* A card over a photograph keeps its content at the foot, where the scrim is
-   deepest. A card over a drawing reads top-down like a page. */
-#page-home .og-side.has-mark{ justify-content:flex-start }
-#page-home .og-side.has-mark .og-kind{ margin:0 }
-/* Over a photograph the label is redundant — the call to action a few lines
-   below it already says "Visit project site". It stays on the drawn card,
-   where it is the only thing naming what the card is. */
-#page-home .og-side.has-shot .og-kind{ display:none }
-#page-home .og-side:nth-child(2){ border-top-color:var(--gold) }
-/* The green and blue washes go with the rest of the colour. */
-#page-home .og-side::after,
-#page-home .og-side:nth-child(2)::after{
-  background:radial-gradient(circle, rgba(203,174,128,.13), transparent 68%);
-}
-#page-home .og-side.has-mark::after{ display:none }
-
-/* ---- A card with no photograph ------------------------------------------
-   Full-bleed behind the words, faint enough to be ground rather than image.
-   The two avenues sit a shade brighter than the plot lines so the drawing
-   has a hierarchy instead of reading as graph paper.
-------------------------------------------------------------------------- */
 #page-home .og-mark{
   position:absolute; inset:0; z-index:0; pointer-events:none;
   opacity:.9;
@@ -337,50 +283,6 @@
   vector-effect:non-scaling-stroke;
   font:400 210px/1 var(--lux);
 }
-#page-home .og-side.has-mark > *{ position:relative; z-index:2 }
-#page-home .og-side.has-mark .og-mark{ z-index:0 }
-
-/* The tagline, which the side cards were never showing. */
-#page-home .og-line{
-  margin:clamp(14px,2vh,20px) 0 0; max-width:30ch;
-  font:400 clamp(15px,1.35vw,19px)/1.5 var(--lux);
-  font-style:italic; color:rgba(244,241,234,.86);
-}
-
-/* Three figures where there had been one line of text. Same numbers the
-   project page opens with. */
-#page-home .og-mini{
-  list-style:none; margin:clamp(20px,2.8vh,28px) 0 0; padding:0;
-  display:flex; flex-wrap:wrap; gap:0 clamp(20px,2.4vw,34px);
-}
-#page-home .og-mini li{ padding-top:12px; border-top:1px solid rgba(203,174,128,.34) }
-#page-home .og-mini b{
-  display:block;
-  font:400 clamp(18px,1.7vw,24px)/1 var(--lux); color:#F4F1EA;
-}
-#page-home .og-mini span{
-  display:block; margin-top:7px;
-  font:300 9.5px/1 var(--lux-sans); letter-spacing:.26em;
-  text-transform:uppercase; color:rgba(244,241,234,.55);
-}
-#page-home .og-side h3{
-  font:400 clamp(20px,2vw,28px)/1.12 var(--lux);
-  text-transform:none; letter-spacing:0; color:#F4F1EA;
-}
-#page-home .og-kind{
-  font:300 10px/1 var(--lux-sans); letter-spacing:.28em;
-  text-transform:uppercase; color:var(--gold-lt);
-}
-#page-home .og-side .og-loc{ color:var(--gold-lt) }
-#page-home .og-spec{ font:300 14.5px/1.6 var(--lux-sans); color:var(--mute-i) }
-
-#page-home .og-go{
-  margin-top:auto;
-  font:400 10.5px/1 var(--lux-sans);
-  letter-spacing:.24em; text-transform:uppercase;
-  border-bottom-width:1px; border-bottom-color:var(--gold);
-}
-#page-home .og-side:hover .og-go{ border-bottom-color:var(--gold-lt) }
 
 
 /* ==== 3. Chairman ========================================================
@@ -502,46 +404,12 @@
 }
 
 
-/* ==== 5. Completed landmarks ============================================= */
-
-#page-home .proj-grid{ gap:clamp(18px,2.2vw,30px) }
-#page-home .proj-card{
-  background:transparent; border:none;
-}
-#page-home .proj-card:hover{ transform:none; box-shadow:none }
-/* Taller than the 4:3 it was, but not portrait: these are wide renders, and
-   a 3:4 crop takes the ends off the buildings. */
-#page-home .proj-media{ aspect-ratio:4/5 }
-#page-home .proj-media img{ transition:transform 1.5s cubic-bezier(.22,.61,.36,1) }
-#page-home .proj-card:hover .proj-media img{ transform:scale(1.055) }
-
-#page-home .proj-media.type-card::before{ -webkit-text-stroke-color:rgba(176,141,87,.30) }
-#page-home .proj-media.type-card.alt-g,
-#page-home .proj-media.type-card.alt-b{
-  background:linear-gradient(160deg, var(--bark) 46%, rgba(176,141,87,.30));
-}
-#page-home .proj-status{
-  background:rgba(43,33,26,.80);
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  font:300 10px/1 var(--lux-sans); letter-spacing:.24em;
-}
-#page-home .proj-status.on i,
-#page-home .proj-status.done i{ background:var(--gold) }
-
-#page-home .proj-body{ padding:clamp(18px,2.4vh,24px) 0 0 }
-#page-home .proj-body h3{
-  font:400 clamp(18px,1.6vw,23px)/1.16 var(--lux);
-  text-transform:none; letter-spacing:0; color:var(--ink-1);
-}
-#page-home .proj-body .loc{
-  font:300 10.5px/1 var(--lux-sans); letter-spacing:.28em;
-  text-transform:uppercase; color:var(--gold);
-}
-#page-home .proj-body .spec{ font:300 13.5px/1.6 var(--lux-sans); color:var(--mute) }
-#page-home .proj-body .go{
-  font:400 10.5px/1 var(--lux-sans);
-  letter-spacing:.24em; text-transform:uppercase; color:var(--ink-1);
-}
+/* ==== 5. Completed landmarks =============================================
+   Nothing here any more. The row used .proj-card, and both homepage card
+   rows moved to the shared card in cards.css — which is also where the
+   upright crop this section introduced now lives, applied to every card on
+   the site rather than to these three.
+========================================================================= */
 
 
 /* ==== 6. Residents speak =================================================
@@ -922,9 +790,6 @@
      every revealed block on the page stays 30px low for good. */
   #page-home .rv.in{ transform:none }
 
-  html.js #page-home .og-lead.rv,
-  html.js #page-home .og-side.rv,
-  html.js #page-home .proj-card.rv,
   html.js #page-home .testi.rv{
     opacity:0; transform:translateY(26px);
     transition:transform .95s cubic-bezier(.22,.61,.36,1),
@@ -934,23 +799,9 @@
      type selector the .in rule did not have, so it outranked its own
      override and every card stayed invisible after revealing — the same
      specificity trap the note twenty lines up describes. */
-  html.js #page-home .og-lead.rv.in,
-  html.js #page-home .og-side.rv.in,
-  html.js #page-home .proj-card.rv.in,
   html.js #page-home .testi.rv.in{ opacity:1; transform:none }
-
-  html.js #page-home .og-side.rv.in:hover{ transform:translateY(-5px) }
-
-  /* ---- Order ------------------------------------------------------------
-     Ongoing: the render first, then the pair beside it, top then bottom. */
-  #page-home .og-lead.rv{ transition-delay:0s }
-  #page-home .og-stack .og-side.rv:nth-child(1){ transition-delay:.14s }
-  #page-home .og-stack .og-side.rv:nth-child(2){ transition-delay:.28s }
-
-  #page-home .proj-grid .proj-card.rv:nth-child(1){ transition-delay:0s }
-  #page-home .proj-grid .proj-card.rv:nth-child(2){ transition-delay:.13s }
-  #page-home .proj-grid .proj-card.rv:nth-child(3){ transition-delay:.26s }
-  #page-home .proj-grid .proj-card.rv:nth-child(4){ transition-delay:.39s }
+  /* Both card rows are .pl-slot now, staged by cards.css; only the
+     residents’ quotes are still staged here. */
 
   #page-home .testi-grid .testi.rv:nth-child(1){ transition-delay:0s }
   #page-home .testi-grid .testi.rv:nth-child(2){ transition-delay:.12s }
@@ -984,35 +835,3 @@
   to  { opacity:1; transform:none }
 }
 
-
-/* ---- What is on the site ------------------------------------------------
-   Sits between the statutory line and the call to action, so the card fills
-   to the height of the pair beside it with content rather than with space.
-   A ruled list on the same gold as everything else — no icons, because
-   twelve pictograms would be the loudest thing in the section.
-------------------------------------------------------------------------- */
-#page-home .og-amen{
-  margin-top:clamp(26px,3.4vh,38px);
-  padding-top:clamp(22px,2.8vh,30px);
-  border-top:1px solid var(--rule);
-}
-#page-home .og-amen-h{
-  margin:0 0 clamp(16px,2.2vh,22px);
-  font:300 10.5px/1 var(--lux-sans);
-  letter-spacing:.3em; text-transform:uppercase; color:var(--gold);
-}
-#page-home .og-amen ul{
-  list-style:none; margin:0; padding:0;
-  display:grid;
-  gap:clamp(9px,1.3vh,13px) clamp(20px,2.6vw,40px);
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));
-}
-#page-home .og-amen li{
-  display:flex; align-items:baseline; gap:11px;
-  font:300 14px/1.5 var(--lux-sans); color:var(--say);
-}
-#page-home .og-amen li::before{
-  content:""; flex:none;
-  width:5px; height:5px; border-radius:50%;
-  background:var(--gold); transform:translateY(-2px);
-}
