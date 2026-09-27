@@ -11,8 +11,12 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   project: CollectionEntry<'projects'>['data'];
   lead?: boolean;
+  /* How many of the grid's six columns this card occupies: 2 upright, 3
+     landscape, 6 a full-width closing feature. Wider cards have room for
+     more of the project's figures. */
+  span?: number;
 }
-const { project: p, lead = false } = Astro.props;
+const { project: p, lead = false, span = 2 } = Astro.props;
 
 const href = projectHref(p);
 const isExternal = Boolean(p.external);
@@ -20,7 +24,7 @@ const statusLabel = { ongoing: 'Now selling', upcoming: 'Coming soon', completed
 const shot = p.thumb ?? p.img ?? p.gallery.renders[0] ?? p.gallery.site[0];
 const initial = p.name.replace(/^RWD\s*/, '').charAt(0);
 const isPlots = /plot/i.test(p.kind);
-const facts = p.specs.slice(0, lead ? 4 : 2);
+const facts = p.specs.slice(0, lead || span >= 6 ? 4 : span >= 3 ? 3 : 2);
 const rera = p.rera?.split('·')[0].trim();
 ---
 <a class="pl-card" href={href}

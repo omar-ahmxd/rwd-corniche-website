@@ -20,6 +20,25 @@ const lead =
   ongoing[0];
 const restOngoing = ongoing.filter((p) => p !== lead);
 
+/* The hero picture. The flagship where it has a render, otherwise the best
+   render in the portfolio — the page should never open on flat bone. */
+const heroShot = lead?.img ? lead : all.find((p) => p.img);
+
+/* How many of the six columns each card takes. Rows alternate three-up and
+   two-up so they always come out flush, and a card left over at the end takes
+   the full width as a closing feature rather than leaving a gap beside it. */
+function spans(n: number): number[] {
+  const out: number[] = [];
+  let i = 0, threeUp = true;
+  while (i < n) {
+    const take = Math.min(threeUp ? 3 : 2, n - i);
+    for (let k = 0; k < take; k++) out.push(Math.floor(6 / take));
+    i += take;
+    threeUp = !threeUp;
+  }
+  return out;
+}
+
 const kinds = [...new Set(all.map((p) => p.kind))].sort();
 const locs = [...new Set(all.map((p) => p.loc))].sort();
 
@@ -54,14 +73,19 @@ const schema = [{
 <section class="page" id="page-projects">
 
   <header class="pl-hero">
-    <div class="pl-in pl-hero-grid">
-      <div>
-        <p class="pl-eyebrow"><span class="dots"><i></i><i></i></span>The portfolio</p>
-        <h1>Find your next <em>RWD address.</em></h1>
-        <p class="pl-lede">Apartments, plotted communities and villa townships across
-          Chennai and its growth corridors — from the centre of the city to the
-          corridors it is growing into.</p>
-      </div>
+    {heroShot?.img && (
+      <>
+        <img class="pl-hero-plate" src={heroShot.img}
+             alt={`${heroShot.name}, ${heroShot.loc}`} fetchpriority="high" />
+        <div class="pl-hero-scrim"></div>
+      </>
+    )}
+    <div class="pl-hero-words">
+      <p class="pl-eyebrow"><span class="dots"><i></i><i></i></span>The portfolio</p>
+      <h1>Find your next <em>RWD address.</em></h1>
+      <p class="pl-lede">Apartments, plotted communities and villa townships across
+        Chennai and its growth corridors — from the centre of the city to the
+        corridors it is growing into.</p>
       <div class="pl-figs">
         <div><b>{ongoing.length}</b><span>Now selling</span></div>
         <div><b>{completed.length}</b><span>Delivered</span></div>
@@ -69,6 +93,7 @@ const schema = [{
         <div><b>{locs.length}</b><span>Neighbourhoods</span></div>
       </div>
     </div>
+    {heroShot && <p class="pl-hero-cap">{heroShot.name} · {heroShot.loc}</p>}
   </header>
 
   <!-- Sticky, so the controls are still reachable at the bottom of the list. -->
@@ -111,11 +136,16 @@ const schema = [{
               <ProjectCard project={lead} lead={true} />
             </div>
           )}
-          {(g.id === 'ongoing' ? restOngoing : g.items).map((p) => (
-            <div class="pl-slot rv" data-kind={p.kind} data-loc={p.loc} data-status={p.status}>
-              <ProjectCard project={p} />
-            </div>
-          ))}
+          {(() => {
+            const items = g.id === 'ongoing' ? restOngoing : g.items;
+            const cols = spans(items.length);
+            return items.map((p, i) => (
+              <div class:list={['pl-slot', 'rv', `s${cols[i]}`]}
+                   data-kind={p.kind} data-loc={p.loc} data-status={p.status}>
+                <ProjectCard project={p} span={cols[i]} />
+              </div>
+            ));
+          })()}
         </div>
       </section>
     ))}
