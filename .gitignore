@@ -34,3 +34,7 @@ Thumbs.db
 # nothing — the hero ships the resized hero-lg-r2.jpg. Keep it out of history.
 /public/assets/media/RWD Corniche Day Hi res.jpg.jpeg
 /public/assets/media/rwd logo.jpeg
+
+# Local env
+.env
+.env.local

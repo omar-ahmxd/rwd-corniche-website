@@ -28,7 +28,8 @@ const completed = all.filter((p) => p.data.status === 'completed').map((p) => p.
 </section>
 
 <section class="block">
-  <form class="eq-form f" method="post" action="/api/lead" data-route="visit">
+  <form class="eq-form f" method="post" action="/api/lead/" data-route="visit">
+        <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" /></label></p>
     <label>Name<input name="name" required autocomplete="name" /></label>
     <label>Mobile<input name="phone" type="tel" required autocomplete="tel" /></label>
     <label>Email<input name="email" type="email" autocomplete="email" /></label>
