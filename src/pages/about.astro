@@ -42,7 +42,10 @@ const schema = [
   description="RWD is a Chennai-based real-estate developer established in 2006, building residential communities, premium homes and plotted developments with thoughtful planning and disciplined delivery."
   nav="about"
   image="/assets/media/about-lemongraz.jpg"
-  css={['/assets/css/pages.css', '/assets/css/about.css']}
+  {/* pages.css is scoped to five page ids, none of which is #page-about, so
+      it loaded 761 lines here and matched none of them. about.css carries the
+      whole page. */}
+  css={['/assets/css/about.css']}
   schema={schema}
 >
 <section class="page" id="page-about">
