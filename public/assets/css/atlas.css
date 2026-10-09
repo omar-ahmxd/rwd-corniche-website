@@ -127,15 +127,13 @@
 }
 #page-atlas .at-pin:hover svg,
 #page-atlas .at-pin.is-on svg{ transform:scale(1.16) }
-#page-atlas .at-pin .at-ringc{ fill:var(--paper-i) }
+#page-atlas .at-pin .at-ringc{ fill:#76BC21 }
 #page-atlas .at-pin .at-body{ fill:var(--ink-1) }
-#page-atlas .at-pin .at-dot-g{ fill:#76BC21 }
-#page-atlas .at-pin .at-dot-b{ fill:#2BA9E0 }
-#page-atlas .at-pin .at-word{ fill:var(--paper-i); font-family:'Archivo Black','Archivo',sans-serif; font-size:10px }
-/* Announced: the badge drawn open, so it reads apart without a second colour. */
-#page-atlas .at-pin.is-soon .at-ringc{ fill:var(--gold) }
-#page-atlas .at-pin.is-soon .at-body{ fill:var(--ink-0) }
-#page-atlas .at-pin.is-soon .at-word{ fill:var(--gold-lt) }
+/* Every pin is the same badge; only the border says which stage it is at.
+   Red for ongoing, green for completed, white for coming soon — the same
+   three as the status dot on the card. */
+#page-atlas .at-pin.is-ongoing .at-ringc{ fill:#E53935 }
+#page-atlas .at-pin.is-soon .at-ringc{ fill:#FFFFFF }
 #page-atlas .at-pin.is-dim{ opacity:.22; pointer-events:none }
 
 /* Below a certain zoom the city is a crowd of pins, so they stand small. */
@@ -174,7 +172,9 @@
   color:var(--paper-i);
 }
 #page-atlas .at-card-tag i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
-#page-atlas .at-card-tag.is-on i{ background:#76BC21 }
+#page-atlas .at-card-tag.is-ongoing i{ background:#E53935 }
+#page-atlas .at-card-tag.is-done i{ background:#76BC21 }
+#page-atlas .at-card-tag.is-soon i{ background:#fff; box-shadow:0 0 0 1px rgba(16,15,14,.35) }
 #page-atlas .at-card-in{ padding:clamp(18px,2.4vw,24px) }
 #page-atlas .at-card-loc{
   margin:0 0 6px;
@@ -196,7 +196,6 @@
   font:500 10px/1.5 var(--lux-sans); letter-spacing:.14em; text-transform:uppercase;
   color:var(--mute);
 }
-#page-atlas .at-card-meta .at-price{ color:var(--ink-1) }
 #page-atlas .at-card-meta .at-rera{ color:var(--gold) }
 #page-atlas .at-card-go{
   display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -255,6 +254,9 @@
   color:var(--gold);
 }
 #page-atlas .at-card-flag i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
+#page-atlas .at-card-flag.is-ongoing i{ background:#E53935 }
+#page-atlas .at-card-flag.is-done i{ background:#76BC21 }
+#page-atlas .at-card-flag.is-soon i{ background:#fff; box-shadow:0 0 0 1px rgba(16,15,14,.35) }
 #page-atlas .at-card:not(:has(.at-card-shot)) .at-card-x{ background:none }
 
 /* ---- Hover card ---------------------------------------------------------
@@ -283,7 +285,9 @@
   color:var(--gold);
 }
 #page-atlas .at-tip-tag i{ width:5px; height:5px; border-radius:50%; background:var(--gold) }
-#page-atlas .at-tip-tag.is-on i{ background:#76BC21 }
+#page-atlas .at-tip-tag.is-ongoing i{ background:#E53935 }
+#page-atlas .at-tip-tag.is-done i{ background:#76BC21 }
+#page-atlas .at-tip-tag.is-soon i{ background:#fff; box-shadow:0 0 0 1px rgba(16,15,14,.35) }
 #page-atlas .at-tip-name{
   margin:0; font:400 18px/1.18 var(--lux); color:var(--ink-1);
 }
@@ -294,9 +298,4 @@
 }
 #page-atlas .at-tip-spec{
   margin:9px 0 0; font:300 12.5px/1.5 var(--lux-sans); color:var(--mute);
-}
-#page-atlas .at-tip-price{
-  margin:9px 0 0; padding-top:9px; border-top:1px solid var(--rule);
-  font:500 9.5px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
-  color:var(--ink-1);
 }

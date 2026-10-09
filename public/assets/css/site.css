@@ -1091,6 +1091,19 @@ header.solid .mobile-menu a.active{ color:var(--green-deep) }
 .lock-dots::before{ left:0;  background:var(--green) }
 .lock-dots::after { right:0; background:var(--blue)  }
 
+/* The supplied artwork itself, in place of the drawn wordmark. White on
+   transparent, so it only ever goes on the dark bar, the footer and the
+   splash. Height is tied to --lock so every existing size still applies:
+   the drawn mark (dots + caps) stood about 1.36 × --lock tall, and the full
+   logo is that plus its tagline (301/242 of the mark's height). */
+.lock-img{ display:block; height:calc(var(--lock) * 1.36); width:auto }
+.foot-brand .lock-img,
+.boot-mark .lock-img{ height:calc(var(--lock) * 1.36 * 301 / 242) }
+/* The bar carries the boxed logo — white on its own black plate — so it
+   reads the same over the film, the ink bar and the paper bar. */
+header .brand .lock-box{ height:46px; border-radius:4px }
+@media (max-width:900px){ header .brand .lock-box{ height:38px } }
+
 /* Ranged to the wordmark's width, which is what the artwork does. */
 .lock-tag{
   display:block;

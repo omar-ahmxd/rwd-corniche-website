@@ -1,65 +1,100 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Social from '../components/Social.astro';
 
-/* Not yet migrated from the old page — this is the shape it lands in, with
-   the project list already coming from the collection and the project
-   preselected from the query string, which is what the project pages and the
-   gated downloads link into. */
-const all = await getCollection('projects');
-const ongoing = all.filter((p) => p.data.status === 'ongoing').map((p) => p.data);
-const completed = all.filter((p) => p.data.status === 'completed').map((p) => p.data);
+/* One simple enquiry: name, mobile, email, a message. No project picker —
+   the visitor should not have to know the portfolio to ask about it. Links
+   from a project page still arrive with ?project=<slug>, and that rides
+   along in a hidden field so the sales desk knows where they came from. */
 ---
 <Base
-  title="Book a Site Visit | RWD Chennai"
-  description="Book a site visit to an RWD project in Chennai, or talk to the sales desk about availability, payment plans and possession."
+  title="Enquire | RWD Chennai"
+  description="Send RWD an enquiry about a home, a plot, a site visit or anything else. The sales team will call you back. Sales 044 4009 4009."
   nav="contact"
   css={['/assets/css/pages.css']}
   noindex={true}
 >
 <section class="page" id="page-enquiry">
-<section class="page-hero">
-  <div class="inner">
-    <p class="eyebrow"><span class="dots"><i></i><i></i></span>Enquire</p>
-    <h1>Book a site visit.</h1>
-    <p class="sub">Tell us which project you would like to see and when suits you.
-      The sales team will confirm by phone.</p>
-  </div>
-</section>
+  <div class="enq">
+    <img class="enq-bg" src="/assets/media/projects/rwd-corniche-dusk-1600.jpg" alt="" aria-hidden="true" />
 
-<section class="block">
-  <form class="eq-form f" method="post" action="/api/lead/" data-route="visit">
+    <div class="enq-panel">
+      <div class="enq-say">
+        <p class="enq-kicker"><i></i>Enquire</p>
+        <h1>Let&rsquo;s find your <em>next address.</em></h1>
+        <p class="enq-lede">A home, a plot, a site visit or just a question &mdash;
+          tell us a little about what you are looking for and the sales team
+          will call you back, usually the same working day.</p>
+      </div>
+
+      <div class="enq-side">
+      <form class="eq-form enq-form" method="post" action="/api/lead/" data-route="sales">
         <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" /></label></p>
-    <label>Name<input name="name" required autocomplete="name" /></label>
-    <label>Mobile<input name="phone" type="tel" required autocomplete="tel" /></label>
-    <label>Email<input name="email" type="email" autocomplete="email" /></label>
-    <label>Project
-      <select name="project" id="eq-project">
-        {ongoing.map((p) => <option value={p.slug}>{p.name} — {p.loc}</option>)}
-        <optgroup label="Completed — resale enquiries">
-          {completed.map((p) => <option value={p.slug}>{p.name} — {p.loc}</option>)}
-        </optgroup>
-        <option value="">Not sure yet — advise me</option>
-      </select>
-    </label>
-    <label>Preferred date<input name="date" type="date" /></label>
-    <label>Message<textarea name="message" rows="4"></textarea></label>
-    <button class="btn btn-solid" type="submit">Request a visit</button>
-    <div class="form-ok"><span class="dots"><i></i><i></i></span> Thanks — we will confirm your slot shortly.</div>
-  </form>
+        <input type="hidden" name="project" id="enq-project" />
 
-  <p class="pj-note">Or call <a href="tel:+914440094009">044 4009 4009</a>, or message us on
-    <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">WhatsApp</a>.</p>
-</section>
+        <h2>Send an enquiry</h2>
+
+        <label class="enq-f">
+          <input name="name" type="text" required autocomplete="name" placeholder=" " />
+          <span>Your name</span>
+        </label>
+        <label class="enq-f">
+          <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder=" " />
+          <span>Mobile number</span>
+        </label>
+        <label class="enq-f">
+          <input name="email" type="email" autocomplete="email" placeholder=" " />
+          <span>Email <small>(optional)</small></span>
+        </label>
+        <label class="enq-f">
+          <textarea name="message" rows="2" placeholder=" "></textarea>
+          <span>How can we help?</span>
+        </label>
+
+        <button class="enq-btn" type="submit">Send enquiry</button>
+        <div class="form-ok"><span class="dots"><i></i><i></i></span> Thanks &mdash; the sales team will call you back.</div>
+
+        <p class="enq-alt">Prefer to talk?
+          <a href="tel:+914440094009">044 4009 4009</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">WhatsApp</a>
+        </p>
+      </form>
+
+      <!-- As the reference has it: a rule, OR, a rule, and the accounts. -->
+      <aside class="enq-or">
+        <span class="enq-or-l" aria-hidden="true"></span>
+        <span class="enq-or-t">or</span>
+        <span class="enq-or-l" aria-hidden="true"></span>
+        <Social class="enq-social" />
+      </aside>
+      </div>
+    </div>
+  </div>
 </section>
 
 <script src="/assets/js/lead-forms.js" is:inline></script>
 <script is:inline>
-  /* /enquiry/?project=rwd-waterfront-kolathur arrives with the project chosen. */
   (function () {
-    var want = new URLSearchParams(location.search).get('project');
-    var sel = document.getElementById('eq-project');
-    if (want && sel && sel.querySelector('option[value="' + CSS.escape(want) + '"]')) sel.value = want;
+    var q = new URLSearchParams(location.search);
+    var want = q.get('project');
+    var hidden = document.getElementById('enq-project');
+    if (want && hidden) hidden.value = want;
+
+    /* &want=brochure is a project card's brochure button on a project with
+       no file posted yet: it arrives as a request for one. */
+    if (q.get('want') === 'brochure') {
+      var msg = document.querySelector('.enq-form [name="message"]');
+      if (msg && !msg.value) msg.value = 'Please send me the brochure.';
+    }
+
+    /* The message box grows with what is typed into it. */
+    var ta = document.querySelector('.enq-form textarea');
+    if (ta) {
+      var fit = function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+      ta.addEventListener('input', fit);
+      fit();
+    }
   }());
 </script>
 </Base>

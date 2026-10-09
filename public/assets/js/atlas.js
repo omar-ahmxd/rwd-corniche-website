@@ -26,6 +26,11 @@
     });
   }
 
+  /* The one status class every pin and badge carries. */
+  function stage(p) {
+    return p.soon ? 'is-soon' : p.status === 'ongoing' ? 'is-ongoing' : 'is-done';
+  }
+
   function label(p) {
     return p.soon ? 'Coming soon' : p.status === 'ongoing' ? 'Now selling' : 'Delivered';
   }
@@ -42,12 +47,11 @@
         ? '<div class="at-tip-shot"><img src="' + esc(p.img) + '" alt=""></div>'
         : '') +
       '<div class="at-tip-body">' +
-        '<p class="at-tip-tag' + (p.status === 'ongoing' ? ' is-on' : '') + '"><i></i>' +
+        '<p class="at-tip-tag ' + stage(p) + '"><i></i>' +
           label(p) + '</p>' +
         '<p class="at-tip-name">' + esc(p.name) + '</p>' +
         '<p class="at-tip-loc">' + esc(p.place) + '</p>' +
         (p.spec ? '<p class="at-tip-spec">' + esc(p.spec) + '</p>' : '') +
-        (p.price ? '<p class="at-tip-price">' + esc(p.price) + '</p>' : '') +
       '</div></div>';
   }
 
@@ -60,10 +64,9 @@
     '<svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true">' +
     '<path class="at-ringc" d="M5.78 27.32A17 17 0 1 1 34.22 27.32L20 49Z"/>' +
     '<path class="at-body" d="M8.01 25.61A14.2 14.2 0 1 1 31.99 25.61L20 44.5Z"/>' +
-    '<circle class="at-dot-g" cx="17.2" cy="13" r="2"/>' +
-    '<circle class="at-dot-b" cx="22.8" cy="13" r="2"/>' +
-    '<text class="at-word" x="20" y="25" text-anchor="middle"' +
-    ' textLength="20" lengthAdjust="spacingAndGlyphs">RWD</text></svg>';
+    /* The logo artwork itself, centred on the disc (centre 20,18; r 14.2). */
+    '<image href="/assets/media/brand/rwd-mark.png" x="8.5" y="13.4"' +
+    ' width="23" height="9.24" preserveAspectRatio="xMidYMid meet"/></svg>';
 
   /* ---- Map -------------------------------------------------------------- */
   var map = L.map(box, {
@@ -107,7 +110,7 @@
       riseOnHover: true,
       keyboard: true,
       icon: L.divIcon({
-        className: 'at-pin' + (p.soon ? ' is-soon' : ''),
+        className: 'at-pin ' + stage(p),
         html: BADGE,
         iconSize: [40, 50],
         iconAnchor: [20 - p.dx, 49]
@@ -235,7 +238,6 @@
 
     var tag = p.soon ? 'Coming soon' : p.status === 'ongoing' ? 'Now selling' : 'Delivered';
     var meta = [];
-    if (p.price) meta.push('<span class="at-price">' + esc(p.price) + '</span>');
     if (p.rera) meta.push('<span class="at-rera">RERA ' + esc(p.rera) + '</span>');
 
     body.innerHTML =
@@ -244,10 +246,10 @@
          status badge moves inline instead. */
       (p.img
         ? '<div class="at-card-shot"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '">' +
-          '<span class="at-card-tag' + (p.status === 'ongoing' ? ' is-on' : '') + '"><i></i>' + tag + '</span></div>'
+          '<span class="at-card-tag ' + stage(p) + '"><i></i>' + tag + '</span></div>'
         : '') +
       '<div class="at-card-in">' +
-        (p.img ? '' : '<p class="at-card-flag"><i></i>' + tag + '</p>') +
+        (p.img ? '' : '<p class="at-card-flag ' + stage(p) + '"><i></i>' + tag + '</p>') +
         '<p class="at-card-loc">' + esc(p.place) + '</p>' +
         '<h2>' + esc(p.name) + '</h2>' +
         (p.tagline ? '<p class="at-card-say">' + esc(p.tagline) + '</p>' : '') +

@@ -16,7 +16,7 @@
   font-size:13.5px; line-height:1.55; color:#5A4A12;
 }
 .pj-prov b{
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+  font-family:var(--mono); font-size:12px; letter-spacing:.14em;
   text-transform:uppercase; color:#8A6D12;
 }
 
@@ -37,14 +37,14 @@
 .pj-avail{ width:100%; border-collapse:collapse; margin-bottom:18px }
 .pj-avail th{
   text-align:left; padding:0 14px 10px 0; border-bottom:1px solid var(--ink);
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.16em;
+  font-family:var(--mono); font-size:12px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--grey); font-weight:500;
 }
 .pj-avail td{ padding:15px 14px 15px 0; border-bottom:1px solid var(--line); font-size:15.5px }
 .pj-avail td b{ font-weight:600 }
 .pj-pill{
   display:inline-block; padding:4px 11px; border-radius:100px;
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase;
 }
 .pj-pill.available{ background:#E9F5D9; color:#3D6413 }
 .pj-pill.few-left{ background:#FDF0D8; color:#8A5B00 }
@@ -57,7 +57,7 @@
   .pj-avail tr{ display:block; padding:12px 0; border-bottom:1px solid var(--line) }
   .pj-avail td{ display:flex; justify-content:space-between; gap:16px; padding:4px 0; border:0 }
   .pj-avail td::before{
-    content:attr(data-th); font-family:var(--mono); font-size:10.5px;
+    content:attr(data-th); font-family:var(--mono); font-size:12px;
     letter-spacing:.12em; text-transform:uppercase; color:var(--grey);
   }
 }
@@ -65,7 +65,7 @@
 /* ---------- grouped lists: amenities, landmarks ---------- */
 .pj-groups{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:28px 32px }
 .pj-group h3{
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
   color:var(--green); margin-bottom:12px; padding-bottom:9px; border-bottom:1px solid var(--line);
   font-weight:500;
 }
@@ -73,13 +73,13 @@
 .pj-group li{ font-size:15px; line-height:1.5 }
 .pj-near{ margin-top:34px }
 .pj-near li{ display:flex; justify-content:space-between; gap:14px; align-items:baseline }
-.pj-mins{ font-family:var(--mono); font-size:11.5px; color:var(--grey); white-space:nowrap }
+.pj-mins{ font-family:var(--mono); font-size:12.5px; color:var(--grey); white-space:nowrap }
 
 /* ---------- specifications ---------- */
 .pj-specs{ display:grid; grid-template-columns:minmax(120px,1fr) 2.4fr; gap:0 28px }
 .pj-specs dt{
   padding:15px 0; border-top:1px solid var(--line);
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+  font-family:var(--mono); font-size:12px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--grey);
 }
 .pj-specs dd{ padding:15px 0; border-top:1px solid var(--line); font-size:15.5px; line-height:1.6 }
@@ -102,7 +102,7 @@
 }
 .pj-timeline li:first-child::before{ background:var(--green) }
 .pj-when{
-  display:block; font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  display:block; font-family:var(--mono); font-size:12.5px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--grey); margin-bottom:6px;
 }
 .pj-mile{ font-size:16.5px; font-weight:500; line-height:1.5 }
@@ -112,7 +112,7 @@
   content:''; position:absolute; left:0; right:0; height:4px; background:var(--line);
   border-radius:2px; z-index:-1;
 }
-.pj-bar b{ font-family:var(--mono); font-size:11.5px; color:var(--grey); font-weight:500 }
+.pj-bar b{ font-family:var(--mono); font-size:12.5px; color:var(--grey); font-weight:500 }
 .pj-gate{
   margin-top:10px; padding:11px 14px; background:var(--white); border:1px solid var(--line);
   font-size:14px; line-height:1.55; color:var(--grey);
@@ -122,7 +122,7 @@
 /* ---------- gallery groups ---------- */
 .pj-galgroup + .pj-galgroup{ margin-top:34px }
 .pj-galgroup h3{
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
   color:var(--grey); margin-bottom:14px; font-weight:500;
 }
 
@@ -134,7 +134,7 @@
 }
 .pj-dl-item:hover{ border-color:var(--ink); transform:translateY(-2px) }
 .pj-dl-item b{ display:block; font-size:16px; font-weight:600; margin-bottom:5px }
-.pj-dl-item span{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--grey) }
+.pj-dl-item span{ font-family:var(--mono); font-size:12.5px; letter-spacing:.1em; color:var(--grey) }
 .pj-dl-item.gated span::before{ content:'↗ '; color:var(--green) }
 
 /* ---------- faq ---------- */
@@ -155,7 +155,7 @@
 /* ---------- legal ---------- */
 .pj-legal{
   margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
-  font-size:12.5px; line-height:1.7; color:var(--grey);
+  font-size:13.5px; line-height:1.7; color:var(--grey);
 }
 .pj-legal p + p{ margin-top:9px }
 .pj-legal b{ color:#4A4A48 }

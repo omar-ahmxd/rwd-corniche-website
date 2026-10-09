@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectOptions from '../components/ProjectOptions.astro';
+import BuildWith from '../components/BuildWith.astro';
 
 /* Brief §12 Contact, with the routes the brief specifies. Two things changed
    in the port:
@@ -68,6 +69,8 @@ const callback = ['Morning · 9am – 12pm', 'Afternoon · 12pm – 4pm', 'Eveni
       <span>WhatsApp</span><b>+91 95000 18201</b></a>
     <a href="mailto:sales@rwd.in"><span>Email</span><b>sales@rwd.in</b></a>
   </div>
+
+  <BuildWith />
 
   <div class="ct-body">
     <div class="rt">
@@ -237,19 +240,34 @@ const callback = ['Morning · 9am – 12pm', 'Afternoon · 12pm – 4pm', 'Eveni
      can be pasted into a campaign. Without JavaScript the tabs still work —
      they are CSS-driven radios — you just land on the first one. */
   (function () {
-    var want = new URLSearchParams(location.search).get('route');
-    if (!want) return;
-    var input = document.querySelector('.rt-in[data-route="' + CSS.escape(want) + '"]');
-    if (!input) return;
-    input.checked = true;
-    var head = document.querySelector('header');
+    var head = document.querySelector('body>header');
     var body = document.querySelector('.ct-body');
-    if (body) {
-      window.scrollTo({
-        top: body.getBoundingClientRect().top + window.scrollY - (head ? head.offsetHeight : 0),
-        behavior: 'instant'
-      });
+
+    function open(want, behavior) {
+      var input = want && document.querySelector('.rt-in[data-route="' + CSS.escape(want) + '"]');
+      if (!input) return false;
+      input.checked = true;
+      if (body) {
+        window.scrollTo({
+          top: body.getBoundingClientRect().top + window.scrollY - (head ? head.offsetHeight : 0),
+          behavior: behavior
+        });
+      }
+      return true;
     }
+
+    open(new URLSearchParams(location.search).get('route'), 'instant');
+
+    /* Build with RWD sits on this page, so its land and investor rows open
+       their form in place instead of reloading the page to get there. */
+    document.querySelectorAll('.bw a[href^="/contact/?route="]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var want = new URL(a.href).searchParams.get('route');
+        if (!open(want, 'smooth')) return;
+        e.preventDefault();
+        history.replaceState(null, '', '?route=' + want);
+      });
+    });
   }());
 </script>
 </Base>

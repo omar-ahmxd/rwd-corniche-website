@@ -299,3 +299,215 @@ body>header:not(.solid) .brand .lock-tag{ color:rgba(255,255,255,.72) }
 body>header:not(.solid):not(.plate){
   border-bottom-color:rgba(203,174,128,.22);
 }
+
+/* ---- Logo to the edge ---------------------------------------------------
+   The bar's contents were capped at 1360px and centred, which left the logo
+   floating well in from the left on a wide screen. The bar now runs the full
+   width, with a tighter gutter on the logo side.
+------------------------------------------------------------------------- */
+body>header .nav-inner{
+  max-width:none;
+  padding-left:clamp(24px,2.8vw,44px);
+}
+
+/* ---- Section heads: the name big, the line under it small ---------------
+   Each section used to open on a tiny label ("Our Story") with its tagline
+   set as the headline. The name is now the h2 and the tagline steps down to
+   an italic line beneath it, the way The Portfolio already reads. The
+   label keeps only its two dots.
+
+   Low specificity on purpose: where a page already styles its h2s (about,
+   the homepage block heads, careers) that wins; this covers the heads that
+   never had an h2 before — the record bands and the chairman's message. */
+body h2.sec-title{
+  margin:clamp(14px,2vh,22px) 0 0;
+  font:400 clamp(32px,3.8vw,60px)/1.06 var(--rwd-serif);
+  letter-spacing:0; text-transform:none;
+}
+.stats h2.sec-title,
+.ab-record h2.sec-title,
+.band-dark h2.sec-title,
+.cta-band h2.sec-title{ color:#F4F1EA }
+
+body .sec-sub{
+  margin:clamp(8px,1.1vh,14px) 0 0; max-width:36ch;
+  font:italic 400 clamp(17px,1.5vw,24px)/1.35 var(--rwd-serif);
+  letter-spacing:0; text-transform:none;
+  color:inherit; opacity:.78;
+}
+body .sec-sub em,
+body .sec-sub span{ font-style:inherit; color:inherit }
+.stats .sec-sub,
+.ab-record .sec-sub,
+.band-dark .sec-sub,
+.cta-band .sec-sub{ color:#F4F1EA }
+
+/* The record bands and the chairman's message had nothing between the
+   label and what follows; the new heading needs room under it. */
+.stats h2.sec-title + .stat-band,
+.ab-record h2.sec-title + .ab-figs{ margin-top:clamp(28px,4vh,48px) }
+
+/* ---- Projects: groups on the left, the chosen group to their right ------
+   The panel opens on the three groups. Choosing one opens that group's
+   projects in a second column beside it; choosing it again, or another
+   group, closes or swaps it. nav.js sets data-view on the panel; without
+   the script every pane shows, stacked under the groups.
+------------------------------------------------------------------------- */
+body>header .sub-drill{ display:flex; align-items:stretch; width:max-content; padding:6px }
+body>header .sub-drill .drill-root{ width:290px; flex:none }
+body>header .sub-drill .drill-pane{
+  width:330px; flex:none;
+  border-left:1px solid rgba(203,174,128,.18);
+}
+html.js body>header .sub-drill .drill-pane{ display:none }
+html.js body>header .sub-drill[data-view="ongoing"]   [data-pane="ongoing"],
+html.js body>header .sub-drill[data-view="completed"] [data-pane="completed"],
+html.js body>header .sub-drill[data-view="soon"]      [data-pane="soon"]{
+  display:block; animation:drill-in .22s ease both;
+}
+@keyframes drill-in{ from{ opacity:0; transform:translateX(-10px) } to{ opacity:1; transform:none } }
+/* Without the script the panes stack, so the panel goes back to a column. */
+html:not(.js) body>header .sub-drill{ flex-direction:column }
+html:not(.js) body>header .sub-drill .drill-pane{ border-left:0 }
+
+/* The group rows: the same face as the links, with a count and an arrow. */
+body>header .drill-go{
+  display:flex; align-items:center; gap:12px; width:100%;
+  padding:12px 10px; background:none; border:0; cursor:pointer; text-align:left;
+  font:400 14px/1.3 var(--lux-sans); letter-spacing:.01em; color:rgba(246,246,242,.88);
+  transition:background .18s ease, color .18s ease;
+}
+body>header .drill-go > span:first-child{ flex:1 }
+body>header .drill-go:hover,
+body>header .drill-go:focus-visible{ color:#fff; background:rgba(203,174,128,.12) }
+/* The open group stays lit, its arrow pointing at the column it opened. */
+body>header .drill-go[aria-expanded="true"]{ color:#fff; background:rgba(203,174,128,.18) }
+body>header .drill-go[aria-expanded="true"] .drill-chev{ opacity:1; color:var(--gold-lt) }
+body>header .drill-go:focus-visible{ outline:2px solid var(--gold-lt); outline-offset:-2px }
+body>header .drill-n{
+  min-width:24px; padding:3px 7px; border-radius:999px;
+  font:500 11px/1 var(--lux-sans); text-align:center;
+  color:var(--gold-lt); background:rgba(203,174,128,.14);
+}
+body>header .drill-chev{
+  width:12px; height:12px; flex:none;
+  fill:none; stroke:currentColor; stroke-width:1.5; opacity:.7;
+}
+body>header .drill-root li + li{ border-top:1px solid rgba(203,174,128,.14) }
+body>header .drill-all a{
+  margin-top:4px; color:var(--gold-lt) !important;
+  font-size:11px !important; letter-spacing:.2em !important;
+}
+
+/* The side column: the group's name, then its projects. The groups beside
+   it already say where you are, so there is no Back. Long groups scroll
+   inside the column rather than running off the screen. */
+body>header .drill-back{ display:none }
+body>header .drill-pane .colhead{ margin-bottom:8px }
+body>header .drill-pane ul{ max-height:min(60vh,460px); overflow-y:auto; overscroll-behavior:contain }
+
+@media (prefers-reduced-motion:reduce){
+  html.js body>header .sub-drill .drill-pane{ animation:none !important }
+}
+
+/* The bar's label style (`nav.main a`: caps at .26em) outweighs `.sub a`
+   and was setting every project name in tracked capitals. Names read as
+   names. */
+body>header nav.main .sub a{
+  font:400 14px/1.4 var(--lux-sans); letter-spacing:.01em; text-transform:none;
+}
+body>header nav.main .drill-all a{ text-transform:uppercase }
+
+
+/* ---- The Enquire tab ----------------------------------------------------
+   Pinned to the right edge, a little below centre, on every page above phone
+   width. Set on its side so it takes 44px of the edge, not a corner of the
+   content. The header's bark, with its bone type, so the two read as one
+   piece of chrome; on hover it turns over the way the header's button does.
+
+   It arrives with the header: while html.key-intro holds the bar above the
+   top edge, the tab is held past the right one, and both come in on the
+   same curve when hero.js lifts the class.
+------------------------------------------------------------------------- */
+.enquire-tab{ display:none }
+
+@media (min-width:901px){
+  .enquire-tab{
+    display:block;
+    position:fixed; right:0; top:62%; z-index:96;
+    transform:translateY(-50%) rotate(180deg);
+    writing-mode:vertical-rl;
+    padding:24px 14px;
+    background:var(--bark-bar); color:#F4F1EA;
+    border:1px solid var(--bar-rule); border-left:0; /* rotated: this is the screen edge */
+    font:500 12px/1 var(--lux-sans);
+    letter-spacing:.24em; text-transform:uppercase;
+    box-shadow:0 6px 22px rgba(16,15,14,.18);
+    transition:background .3s ease, color .3s ease, padding .3s ease,
+                transform .78s cubic-bezier(.22,.61,.36,1);
+  }
+  .enquire-tab:hover{ background:#F4F1EA; color:var(--bark-bar); padding-right:18px }
+  .enquire-tab:focus-visible{ outline:2px solid var(--gold); outline-offset:2px }
+  html.key-intro .enquire-tab{
+    transform:translate(100%,-50%) rotate(180deg);
+    pointer-events:none; visibility:hidden;
+    transition:none;
+  }
+}
+
+
+/* ---- Contact as the bar's button ----------------------------------------
+   Contact took the button's place when Enquire Now moved to the edge tab.
+   On its own page it is also .active, and the label rule that turns an
+   active item white comes later in this sheet than the button's — so it
+   would be white type on the bone fill. Restated here, after it. */
+body>header.plate nav.main a.nav-cta.active{ color:#100F0E }
+body>header.plate nav.main a.nav-cta.active:hover{ color:#F4F1EA }
+body>header nav.main a.nav-cta.active::after{ display:none }
+
+
+/* ---- Social icons (Social.astro) ----------------------------------------
+   Round icons, used on the enquiry panel and in the footer. Here because
+   this sheet is on every page and the footer is too.
+------------------------------------------------------------------------- */
+.social{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px }
+.social a{
+  display:grid; place-items:center;
+  width:46px; height:46px; border-radius:50%;
+  background:#F4F1EA; color:#100F0E;
+  transition:background .3s ease, color .3s ease, transform .3s ease;
+}
+.social a:hover{ background:var(--gold); color:#100F0E; transform:translateY(-2px) }
+.social a:focus-visible{ outline:2px solid var(--gold); outline-offset:3px }
+.social svg{ width:20px; height:20px; fill:currentColor }
+
+/* In the footer they lie in a row, a size down, drawn as gold-ringed
+   outlines on the ink so they sit with the links rather than shout over
+   them; pointing at one fills it in gold. */
+body > footer .foot-icons{
+  flex-direction:row; flex-wrap:wrap; gap:12px;
+  margin-top:clamp(22px,3vh,30px);
+}
+body > footer .foot-icons a{
+  width:40px; height:40px;
+  background:transparent; color:#F4F1EA;
+  border:1px solid rgba(203,174,128,.45);
+}
+body > footer .foot-icons a:hover{ background:var(--gold); border-color:var(--gold); color:#100F0E }
+body > footer .foot-icons svg{ width:18px; height:18px }
+
+
+/* ---- Footer: one row ----------------------------------------------------
+   The brand and three groups — Explore, Reach Us, Corporate Office — on one
+   row. The brand takes a little more width; the groups share the rest
+   evenly, with one gap between all of them so the columns sit at an even
+   rhythm instead of the brand's spare width opening a hole after it. The
+   shell's own two-up layout still takes over at 1024px.
+------------------------------------------------------------------------- */
+@media (min-width:1025px){
+  body > footer .foot-top{
+    grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));
+    column-gap:clamp(40px,5vw,96px);
+  }
+  body > footer .foot-brand p{ max-width:34ch }
+}

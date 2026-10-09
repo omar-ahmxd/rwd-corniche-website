@@ -2,38 +2,27 @@
 /* Brief §03 gives the footer five groups. Contact details are rwd.in's own;
    the brief flags that final numbers and the office address need management
    confirmation before launch. */
+import Social from './Social.astro';
 ---
 <footer>
   <div class="foot-inner">
     <div class="foot-top">
       <div class="foot-brand">
         <span class="lock lock-lg">
-          <span class="lock-mark">RWD<i class="lock-dots" aria-hidden="true"></i></span>
-          <span class="lock-tag">Builds Lasting Relationships</span>
+          <img class="lock-img" src="/assets/media/brand/rwd-logo.png"
+             alt="RWD — Builds Lasting Relationships" width="603" height="301" />
         </span>
         <p>Ramky Wavoo Developers Pvt. Ltd. Building lasting relationships across Chennai since 2006.</p>
-        <div class="foot-social">
-          <a href="https://www.facebook.com/rwd.ind" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://twitter.com/rwdchennai" target="_blank" rel="noopener">Twitter</a>
-          <a href="https://www.youtube.com/channel/UCWIf-0nKxnmUGEe2VqGqjzA" target="_blank" rel="noopener">YouTube</a>
-        </div>
+        <Social class="foot-icons" />
       </div>
+      <!-- Kept to the four pages people look for in a footer; everything else
+           is one click away in the header. -->
       <div class="foot-col">
         <h5>Explore</h5>
-        <a href="/">Home</a>
         <a href="/about/">About Us</a>
         <a href="/projects/">Projects</a>
-        <a href="/projects/map/">Project Map</a>
         <a href="/insights/">Insights</a>
         <a href="/careers/">Careers</a>
-        <a href="/enquiry/">Enquiry</a>
-      </div>
-      <div class="foot-col">
-        <h5>Partner</h5>
-        <a href="/partner/landowners/">Landowners &amp; JV</a>
-        <a href="/partner/channel-partners/">Channel Partners</a>
-        <a href="/nri-guide/">NRI Buyers</a>
-        <a href="/contact/?route=invest">Investors</a>
       </div>
       <div class="foot-col">
         <h5>Reach Us</h5>

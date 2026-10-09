@@ -1,0 +1,39 @@
+---
+/* RWD's social accounts as round icons. One list, so a new account is added
+   here once rather than on every page that shows them. WhatsApp is on it
+   because for most buyers it is the channel they actually use. */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+
+const ACCOUNTS = [
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/rwd.ind',
+    d: 'M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21z',
+  },
+  {
+    name: 'X (Twitter)',
+    href: 'https://twitter.com/rwdchennai',
+    d: 'M17.6 3.5h2.9l-6.4 7.3 7.5 9.7h-5.9l-4.6-6-5.3 6H2.9l6.8-7.8L2.5 3.5h6l4.2 5.5zm-1 15.3h1.6L7.5 5.1H5.8z',
+  },
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/channel/UCWIf-0nKxnmUGEe2VqGqjzA',
+    d: 'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8M10 15V9l5.2 3z',
+  },
+  {
+    name: 'WhatsApp',
+    href: 'https://api.whatsapp.com/send?phone=919500018201',
+    d: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4m-3.3 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4z',
+  },
+];
+---
+<ul class:list={['social', cls]} aria-label="RWD on social media">
+  {ACCOUNTS.map((a) => (
+    <li>
+      <a href={a.href} target="_blank" rel="noopener" aria-label={a.name} title={a.name}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.d} /></svg>
+      </a>
+    </li>
+  ))}
+</ul>

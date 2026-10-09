@@ -17,7 +17,6 @@ export interface Pin {
   kind: string;
   spec: string;
   tagline: string;
-  price: string;
   rera: string;
   img: string;
   href: string;
@@ -65,7 +64,6 @@ export function buildPins(entries: CollectionEntry<'projects'>['data'][]): Pin[]
       kind: p.kind,
       spec: p.spec ?? '',
       tagline: p.tagline ?? '',
-      price: p.price,
       rera: p.rera?.split('·')[0].trim() ?? '',
       img,
       href: projectHref(p),
@@ -85,7 +83,6 @@ export function buildPins(entries: CollectionEntry<'projects'>['data'][]): Pin[]
     kind: '',
     spec: '',
     tagline: '',
-    price: '',
     rera: '',
     img: '',
     href: '',

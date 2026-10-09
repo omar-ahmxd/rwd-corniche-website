@@ -125,8 +125,8 @@
    edge — used by the project sheet and the booking form alike. */
 :is(#page-detail,#page-enquiry) .pj-rule{ gap:16px }
 :is(#page-detail,#page-enquiry) .pj-rule span{
-  font:300 clamp(9.5px,.76vw,11px)/1 var(--lux-sans);
-  letter-spacing:.3em; text-transform:uppercase; color:var(--gold);
+  font:400 clamp(11.5px,.9vw,13px)/1 var(--lux-sans);
+  letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
 }
 :is(#page-detail,#page-enquiry) .pj-rule i{ background:var(--rule) }
 
@@ -237,14 +237,14 @@
 }
 #page-detail .pj-hero-in{ max-width:1280px; padding-inline:clamp(24px,3.4vw,44px) }
 #page-detail .pj-back{
-  font:300 10.5px/1 var(--lux-sans); letter-spacing:.26em;
+  font:400 12px/1 var(--lux-sans); letter-spacing:.16em;
   text-transform:uppercase; color:rgba(244,241,234,.72);
   transition:color .3s ease;
 }
 #page-detail .pj-back:hover{ color:var(--gold-lt) }
 #page-detail .pj-status{
-  font:300 clamp(9.5px,.78vw,11.5px)/1.4 var(--lux-sans);
-  letter-spacing:.3em; color:rgba(244,241,234,.86);
+  font:400 clamp(12px,.92vw,13.5px)/1.4 var(--lux-sans);
+  letter-spacing:.18em; color:rgba(244,241,234,.86);
 }
 #page-detail .pj-status i{ width:6px; height:6px; background:var(--gold) }
 
@@ -255,8 +255,8 @@
   text-shadow:0 2px 40px rgba(16,15,14,.35);
 }
 #page-detail .pj-hero h1 em{
-  font:300 clamp(10.5px,.95vw,13px)/1 var(--lux-sans);
-  letter-spacing:.42em; text-transform:uppercase;
+  font:400 clamp(12px,1vw,14px)/1 var(--lux-sans);
+  letter-spacing:.26em; text-transform:uppercase;
   color:var(--gold-lt); margin-bottom:clamp(14px,2vh,22px);
 }
 #page-detail .pj-tag{
@@ -276,7 +276,7 @@
 }
 #page-detail .pj-fact span{
   margin-top:12px;
-  font:300 10px/1.4 var(--lux-sans); letter-spacing:.26em; color:var(--gold-lt);
+  font:400 12px/1.4 var(--lux-sans); letter-spacing:.16em; color:var(--gold-lt);
 }
 
 /* ---- Title block -------------------------------------------------------- */
@@ -287,34 +287,105 @@
 @media (max-width:900px){
   #page-detail .pj-body{ grid-template-columns:minmax(0,1fr) }
 }
-#page-detail .pj-main,
-#page-detail .pj-rail{ min-width:0 }
-#page-detail .pj-rail dl{ border-top:1px solid var(--gold) }
-#page-detail .pj-rail dt{
-  margin-top:20px;
-  font:300 10px/1 var(--lux-sans); letter-spacing:.28em; color:var(--gold);
+#page-detail .pj-main{ min-width:0 }
+
+/* One column now: the rail's details are a row above the sheet and its nav
+   is the bar under the hero, so the sheet takes the full measure. */
+#page-detail .pj-body{
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(40px,6vh,64px);
+  padding-top:clamp(40px,6vh,64px);
 }
-#page-detail .pj-rail dd{
-  margin-top:8px; font:400 16.5px/1.4 var(--lux); color:var(--ink-1);
+
+/* ---- Section bar --------------------------------------------------------
+   The sheet's contents as a pill across the page under the hero, held under
+   the header (whose height project-nav.js writes into --pj-top). A rounded
+   white bar on the bone, a soft shadow to lift it, gold hairlines between
+   the items and a thick gold bar under the section being read. Too many
+   items for a phone, so it scrolls sideways there rather than wrapping.
+------------------------------------------------------------------------- */
+#page-detail .pj-tabs{
+  position:sticky; top:var(--pj-top,86px); z-index:40;
+  padding:16px clamp(16px,3.4vw,44px) 0;
+  pointer-events:none;           /* the strip around the pill clicks through */
 }
-#page-detail .pj-nav ul{ border-top-color:var(--rule) }
-#page-detail .pj-nav li{ border-bottom-color:var(--rule) }
-#page-detail .pj-nav button{
-  font:300 14px/1.35 var(--lux-sans); color:var(--mute);
+#page-detail .pj-tabs ul{
+  pointer-events:auto;
+  position:relative;
+  max-width:1600px; margin:0 auto; padding:0 clamp(18px,2.4vw,44px);
+  list-style:none;
+  display:flex; justify-content:safe center;
+  background:#fff;
+  border-radius:999px;
+  box-shadow:0 10px 30px -12px rgba(16,15,14,.28), 0 0 0 1px rgba(16,15,14,.05);
+  overflow-x:auto; scrollbar-width:none;
 }
-#page-detail .pj-nav button::before{ width:1px; background:var(--gold) }
-#page-detail .pj-nav button:hover{ color:var(--ink-1) }
-#page-detail .pj-nav button.on{ color:var(--ink-1); font-weight:400 }
-#page-detail .pj-nav button:focus-visible{ outline:1px solid var(--gold) }
+#page-detail .pj-tabs ul::-webkit-scrollbar{ display:none }
+#page-detail .pj-tabs li{ flex:none; display:flex; align-items:center }
+#page-detail .pj-tabs li + li::before{
+  content:""; width:1px; height:22px; background:var(--bar-rule,rgba(176,141,87,.34));
+}
+#page-detail .pj-tabs button{
+  position:relative;
+  padding:24px clamp(14px,1.3vw,20px);
+  background:none; border:0; cursor:pointer; white-space:nowrap;
+  font:500 13px/1 var(--lux-sans); letter-spacing:.08em; text-transform:uppercase;
+  color:#4C4A45;
+  transition:color .25s ease;
+}
+#page-detail .pj-tabs button::after{
+  content:""; position:absolute; left:clamp(14px,1.3vw,20px); right:clamp(14px,1.3vw,20px); bottom:0;
+  height:6px; background:var(--gold);
+  transform:scaleX(0); transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+#page-detail .pj-tabs button:hover{ color:var(--ink-1) }
+#page-detail .pj-tabs button.on{ color:var(--ink-1); font-weight:600 }
+#page-detail .pj-tabs button.on::after{ transform:scaleX(1) }
+#page-detail .pj-tabs button:focus-visible{ outline:1px solid var(--gold); outline-offset:-6px }
+/* Centred while it fits; from the left once it has to scroll, or the first
+   items would be cut off out of reach. */
+@media (max-width:1200px){
+  #page-detail .pj-tabs ul{ justify-content:flex-start }
+}
+@media (max-width:900px){
+  #page-detail .pj-tabs{ padding-top:10px }
+  #page-detail .pj-tabs button{ padding:18px 12px; font-size:12.5px }
+  #page-detail .pj-tabs button::after{ height:4px }
+}
+
+/* ---- The details row ----------------------------------------------------
+   Location, status, product and the rest side by side under a gold rule, the
+   phone line and RERA number at the end of the row. */
+#page-detail .pj-info{
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:24px clamp(32px,4vw,64px);
+  padding-top:22px; border-top:1px solid var(--gold);
+}
+#page-detail .pj-info dl{
+  margin:0; display:flex; flex-wrap:wrap; gap:20px clamp(32px,4vw,64px);
+}
+#page-detail .pj-info dt{
+  margin:0;
+  font:400 12px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold);
+}
+#page-detail .pj-info dd{
+  margin:10px 0 0; font:400 17px/1.4 var(--lux); color:var(--ink-1);
+}
+#page-detail .pj-info-side{ display:grid; gap:12px; justify-items:end; text-align:right }
+#page-detail .pj-info-side .pj-rera{ margin:0 }
+@media (max-width:900px){
+  #page-detail .pj-info-side{ justify-items:start; text-align:left }
+}
 #page-detail .pj-call{
-  font:300 12.5px/1.5 var(--lux-sans); letter-spacing:.08em;
+  font:400 14px/1.5 var(--lux-sans); letter-spacing:.06em;
   color:var(--mute); border-bottom-color:var(--rule);
 }
 #page-detail .pj-call:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
 #page-detail .pj-rera{
   background:transparent; border:0; border-left:1px solid var(--gold);
   padding:4px 0 4px 14px;
-  font:300 11.5px/1.65 var(--lux-sans); color:var(--mute);
+  font:400 13px/1.65 var(--lux-sans); color:var(--mute);
 }
 
 /* ---- The sheet ---------------------------------------------------------- */
@@ -322,11 +393,11 @@
   max-width:40ch;
   font:400 clamp(19px,1.9vw,27px)/1.52 var(--lux); color:var(--ink-1);
 }
-#page-detail .pj-note{ font:300 14.5px/1.7 var(--lux-sans); color:var(--mute) }
+#page-detail .pj-note{ font:400 15.5px/1.7 var(--lux-sans); color:var(--mute) }
 
 #page-detail .pj-map{ border-color:var(--rule); background:var(--bone-2) }
 #page-detail .pj-dir{
-  font:400 10.5px/1 var(--lux-sans); letter-spacing:.24em;
+  font:400 12px/1 var(--lux-sans); letter-spacing:.16em;
   color:var(--ink-1); border-bottom:1px solid var(--gold);
 }
 #page-detail .pj-dir:hover{ color:var(--gold); border-bottom-color:var(--gold) }
@@ -338,7 +409,7 @@
 
 #page-detail .pj-amen li{
   border-bottom-color:var(--rule);
-  font:300 15px/1.5 var(--lux-sans); color:var(--say);
+  font:400 15.5px/1.5 var(--lux-sans); color:var(--say);
 }
 #page-detail .pj-amen li::before,
 #page-detail .pj-amen li:nth-child(even)::before{
@@ -350,7 +421,7 @@
 #page-detail .pj-plan img{ background:#fff }
 #page-detail .pj-plan span{
   border-top-color:var(--rule);
-  font:300 10px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold);
+  font:400 12px/1 var(--lux-sans); letter-spacing:.16em; color:var(--gold);
 }
 
 #page-detail .pj-close{ padding-top:clamp(40px,6vh,64px); border-top:1px solid var(--rule) }
@@ -360,7 +431,7 @@
   text-transform:none; letter-spacing:0; color:var(--ink-1);
 }
 #page-detail .pj-close p{
-  max-width:46ch; font:300 clamp(14px,1.05vw,16.5px)/1.76 var(--lux-sans); color:var(--mute);
+  max-width:46ch; font:400 clamp(15px,1.1vw,17px)/1.76 var(--lux-sans); color:var(--mute);
 }
 #page-detail .pj-close-act{ margin-top:clamp(28px,4vh,40px); gap:13px }
 
@@ -481,6 +552,70 @@
 }
 #page-contact .ct-lines a:hover b{ color:var(--gold-lt) }
 
+/* ---- Build with RWD ------------------------------------------------------
+   Moved from the homepage: the words on the left, the three ways in on the
+   right, a row each with the whole row the link. On the bone, between the
+   phone lines and the forms.
+------------------------------------------------------------------------- */
+#page-contact .bw{
+  max-width:1280px; margin:0 auto;
+  padding:clamp(64px,9vh,110px) clamp(24px,3.4vw,44px) 0;
+  display:grid; gap:clamp(24px,5vw,72px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  align-items:start;
+}
+@media (max-width:820px){ #page-contact .bw{ grid-template-columns:1fr; gap:26px } }
+#page-contact .bw h2{
+  margin:clamp(16px,2.2vh,24px) 0 0; max-width:16ch;
+  font:400 clamp(29px,3.6vw,58px)/1.09 var(--lux); color:var(--ink-1);
+}
+#page-contact .bw p{
+  margin:0; max-width:52ch;
+  font:300 clamp(14px,1.02vw,16px)/1.78 var(--lux-sans); color:var(--mute);
+}
+#page-contact .bw .bw-sub{
+  margin-top:clamp(14px,2vh,20px);
+  font:400 clamp(17px,1.5vw,21px)/1.5 var(--lux); font-style:italic; color:var(--say);
+}
+#page-contact .land-lede{ margin-top:clamp(18px,2.4vh,26px) }
+#page-contact .land-ways{ list-style:none; margin:0; padding:0; border-top:1px solid var(--rule) }
+#page-contact .land-ways li{ border-bottom:1px solid var(--rule) }
+#page-contact .land-ways a{
+  display:grid; grid-template-columns:auto 1fr auto; gap:clamp(16px,2vw,30px);
+  align-items:baseline; padding:clamp(20px,3vh,30px) 0; color:inherit; text-decoration:none;
+}
+#page-contact .land-ways .wy-n{
+  font:400 clamp(11px,.82vw,12.5px)/1 var(--lux-sans);
+  letter-spacing:.22em; color:var(--gold); font-variant-numeric:tabular-nums;
+}
+#page-contact .lw-body{ display:grid; gap:6px }
+#page-contact .lw-for{
+  font:400 10px/1.3 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold);
+}
+#page-contact .lw-body b{
+  font:400 clamp(20px,1.7vw,26px)/1.15 var(--lux); color:var(--ink-1); transition:color .25s ease;
+}
+#page-contact .lw-say{
+  font:300 clamp(13.5px,.98vw,15px)/1.7 var(--lux-sans); color:var(--mute); max-width:48ch;
+}
+#page-contact .lw-go{
+  align-self:center; display:inline-flex; align-items:center; justify-content:center;
+  gap:12px; white-space:nowrap;
+  padding:clamp(14px,1.8vh,17px) clamp(20px,1.8vw,28px);
+  font:400 clamp(10.5px,.82vw,12px)/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  color:#F4F1EA; background:var(--ink-1); border:1px solid var(--ink-1);
+  transition:background .38s ease, color .38s ease;
+}
+#page-contact .lw-go i{ font-style:normal; transition:transform .3s cubic-bezier(.22,.61,.36,1) }
+#page-contact .land-ways a:hover .lw-body b{ color:var(--gold) }
+#page-contact .land-ways a:hover .lw-go{ background:transparent; color:var(--ink-1) }
+#page-contact .land-ways a:hover .lw-go i{ transform:translateX(4px) }
+#page-contact .land-ways a:focus-visible{ outline:2px solid var(--gold); outline-offset:4px }
+@media (max-width:620px){
+  #page-contact .land-ways a{ grid-template-columns:auto 1fr }
+  #page-contact .lw-go{ grid-column:2; justify-self:start; margin-top:8px }
+}
+
 #page-contact .ct-body{
   width:auto; max-width:1280px;
   padding:clamp(64px,9vh,110px) clamp(24px,3.4vw,44px);
@@ -547,94 +682,206 @@
 #page-contact .ct-map{ border-color:var(--rule); background:var(--bone-2) }
 
 
-/* ==== BOOK A SITE VISIT ================================================== */
+/* ==== ENQUIRE ============================================================
+   One panel on the building. The Corniche render fills the screen; over it a
+   wide dark panel in two halves — the words on a thinner veil so the picture
+   still shows through, the form on a deeper one so the fields read cleanly.
+   Fields are a single hairline each with the label sitting in it, lifting
+   above the line once there is something typed.
+========================================================================= */
 
-#page-enquiry .eq-in{ width:auto; max-width:1280px; padding-inline:clamp(24px,3.4vw,44px) }
-
-/* Bark, like the About opening: the page where a visitor commits to coming
-   and seeing gets a plate of the building's own material. */
-#page-enquiry .eq-hero{
-  position:relative; overflow:hidden;
-  background:var(--bark); color:var(--paper-i);
-  padding:clamp(96px,14vh,160px) 0 clamp(56px,8vh,96px);
+#page-enquiry .enq{
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:calc(100svh - 68px);
+  display:grid; place-items:center;
+  padding:clamp(48px,9vh,120px) clamp(16px,4vw,64px);
+  background:var(--bark);
 }
-#page-enquiry .eq-hero::before{
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(60% 80% at 0% 100%, rgba(176,141,87,.16), transparent 70%);
+#page-enquiry .enq-bg{
+  position:absolute; inset:0; z-index:-2;
+  width:100%; height:100%; object-fit:cover;
+  transform:scale(1.04);
 }
-#page-enquiry .eq-hero .eq-in{ position:relative }
-#page-enquiry .eq-kicker{
-  gap:12px; margin-bottom:0;
-  font:300 clamp(9.5px,.78vw,11.5px)/1 var(--lux-sans);
-  letter-spacing:.3em; color:var(--gold-lt);
-}
-#page-enquiry .eq-kicker i{ width:6px; height:6px; background:var(--gold) }
-#page-enquiry .eq-sub{
-  margin-top:clamp(24px,3.4vh,38px); max-width:48ch;
-  padding-left:clamp(18px,2vw,30px); border-left:1px solid var(--gold);
-  font:300 clamp(14px,1.08vw,17px)/1.78 var(--lux-sans); color:rgba(244,241,234,.78);
+#page-enquiry .enq::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg, rgba(16,15,14,.30), rgba(16,15,14,.55));
 }
 
-#page-enquiry .eq-body{
-  gap:clamp(40px,6vw,110px);
-  padding-block:clamp(64px,9vh,110px) clamp(84px,11vh,148px);
+#page-enquiry .enq-panel{
+  width:100%; max-width:1280px;
+  display:grid; grid-template-columns:1fr 1fr;
+  box-shadow:0 40px 120px -30px rgba(0,0,0,.6);
 }
-#page-enquiry .eq-grid{ gap:clamp(26px,3.6vh,36px) clamp(24px,3vw,44px); margin-top:30px }
-#page-enquiry .eq-form .pj-rule[style]{ margin-top:clamp(48px,7vh,72px)!important }
-#page-enquiry .eq-act{ margin-top:clamp(40px,6vh,56px); gap:26px }
-#page-enquiry .eq-alt{
-  font:300 12.5px/1 var(--lux-sans); letter-spacing:.08em;
-  color:var(--mute); border-bottom-color:var(--rule);
+#page-enquiry .enq-say,
+#page-enquiry .enq-side{
+  -webkit-backdrop-filter:blur(18px) saturate(1.1);
+          backdrop-filter:blur(18px) saturate(1.1);
 }
-#page-enquiry .eq-alt:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
+#page-enquiry .enq-say{
+  padding:clamp(40px,6vw,96px) clamp(28px,5vw,88px);
+  display:flex; flex-direction:column; justify-content:center;
+  background:rgba(43,33,26,.55);
+  color:var(--paper-i);
+}
+/* The dark half: the form, then the OR column with the accounts. */
+#page-enquiry .enq-side{
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(24px,3vw,48px);
+  padding:clamp(40px,6vw,96px) clamp(24px,3vw,48px) clamp(40px,6vw,96px) clamp(28px,5vw,88px);
+  background:rgba(16,15,14,.86);
+  color:var(--paper-i);
+}
+#page-enquiry .enq-form{ position:relative; min-width:0 }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #page-enquiry .enq-say{ background:rgba(43,33,26,.88) }
+  #page-enquiry .enq-side{ background:#14110F }
+}
 
-/* The project being booked: a bark card, as the home page's ongoing pair. */
-#page-enquiry .eq-card{
-  background:var(--bark); color:var(--paper-i);
-  border:0; border-top:1px solid var(--gold);
+/* ---- The words ---------------------------------------------------------- */
+#page-enquiry .enq-kicker{
+  display:flex; align-items:center; gap:12px; margin:0;
+  font:400 11px/1 var(--lux-sans); letter-spacing:.32em; text-transform:uppercase;
+  color:var(--gold-lt);
 }
-#page-enquiry .eq-shot{ background:var(--ink-1) }
-#page-enquiry .eq-card-in{ padding:clamp(26px,2.8vw,38px) }
-#page-enquiry .eq-card-plain{ padding-top:4px }
-#page-enquiry .eq-card-plain .pj-rule span{ color:var(--gold-lt) }
-#page-enquiry .eq-card-plain .pj-rule i{ background:var(--rule-i) }
-#page-enquiry .eq-say{
-  font:400 clamp(17px,1.4vw,20px)/1.55 var(--lux); font-style:italic;
-  color:rgba(244,241,234,.9);
+#page-enquiry .enq-kicker i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
+#page-enquiry .enq-say h1{
+  margin:clamp(20px,3vh,30px) 0 0;
+  font:400 clamp(38px,4.6vw,72px)/1.04 var(--lux);
+  letter-spacing:-.01em; text-transform:none; color:#fff;
+  text-wrap:balance;
 }
-#page-enquiry .eq-loc{
-  margin-bottom:10px;
-  font:300 10px/1.3 var(--lux-sans); letter-spacing:.28em; color:var(--gold-lt);
+#page-enquiry .enq-say h1 em{ font-style:italic; color:var(--gold-lt) }
+#page-enquiry .enq-lede{
+  margin:clamp(22px,3.4vh,34px) 0 0; max-width:44ch;
+  padding-left:clamp(16px,1.6vw,24px); border-left:1px solid var(--gold);
+  font:400 clamp(15px,1.15vw,18px)/1.7 var(--lux-sans);
+  color:rgba(244,241,234,.82);
 }
-#page-enquiry .eq-card h2{
-  font:400 clamp(24px,2.3vw,34px)/1.1 var(--lux);
-  text-transform:none; letter-spacing:0; color:var(--paper-i);
+
+/* ---- The form ----------------------------------------------------------- */
+#page-enquiry .enq-form{ display:flex; flex-direction:column; gap:clamp(22px,3.4vh,34px) }
+#page-enquiry .enq-form h2{
+  margin:0 0 clamp(4px,1vh,10px);
+  font:500 clamp(24px,2vw,32px)/1.1 var(--lux-sans); letter-spacing:.01em;
+  text-transform:none; color:#fff;
 }
-#page-enquiry .eq-tag{
-  margin-top:12px;
-  font:400 clamp(15px,1.2vw,18px)/1.5 var(--lux); font-style:italic;
-  color:rgba(244,241,234,.86);
+
+#page-enquiry .enq-f{ position:relative; display:block; padding-top:14px }
+#page-enquiry .enq-f input,
+#page-enquiry .enq-f textarea{
+  display:block; width:100%;
+  padding:12px 2px 12px;
+  background:transparent; color:#fff;
+  border:0; border-bottom:1px solid rgba(244,241,234,.28); border-radius:0;
+  font:400 16px/1.4 var(--lux-sans);
+  outline:none; resize:none; overflow:hidden;
+  transition:border-color .3s ease;
 }
-#page-enquiry .eq-facts{ margin-top:clamp(22px,3vh,30px); border-top-color:rgba(203,174,128,.34) }
-#page-enquiry .eq-facts > div{ padding:16px 14px 6px 0 }
-#page-enquiry .eq-facts b{ font:400 clamp(19px,1.6vw,24px)/1 var(--lux); color:var(--paper-i) }
-#page-enquiry .eq-facts span{
-  margin-top:8px;
-  font:300 9.5px/1.4 var(--lux-sans); letter-spacing:.24em; color:rgba(244,241,234,.55);
+#page-enquiry .enq-f textarea{ min-height:48px }
+/* The label sits on the line like a placeholder, and lifts above it on
+   focus or once filled — the space is there either way, so nothing jumps. */
+#page-enquiry .enq-f > span{
+  position:absolute; left:2px; top:26px;
+  font:400 15px/1.2 var(--lux-sans); color:rgba(244,241,234,.62);
+  pointer-events:none; transform-origin:left top;
+  transition:transform .3s cubic-bezier(.22,.61,.36,1), color .3s ease, letter-spacing .3s ease;
 }
-#page-enquiry .eq-rera{ font:300 11px/1.65 var(--lux-sans); color:var(--mute-i) }
-#page-enquiry .eq-more{
-  font:400 10.5px/1 var(--lux-sans); letter-spacing:.24em;
-  color:var(--paper-i); border-bottom:1px solid var(--gold);
+#page-enquiry .enq-f small{ font-size:.85em; color:rgba(244,241,234,.42) }
+#page-enquiry .enq-f :is(input,textarea):focus + span,
+#page-enquiry .enq-f :is(input,textarea):not(:placeholder-shown) + span{
+  transform:translateY(-24px) scale(.74);
+  color:var(--gold-lt); letter-spacing:.14em; text-transform:uppercase;
 }
-#page-enquiry .eq-more:hover{ color:var(--gold-lt) }
-#page-enquiry .eq-lines{ border-top-color:var(--rule-i) }
-#page-enquiry .eq-lines a{ border-right-color:var(--rule-i); transition:background .4s ease }
-#page-enquiry .eq-lines a:hover{ background:rgba(255,255,255,.05) }
-#page-enquiry .eq-lines span{
-  font:300 9.5px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold-lt);
+/* A gold line draws across under the field being typed in. */
+#page-enquiry .enq-f::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--gold); transform:scaleX(0); transform-origin:left;
+  transition:transform .45s cubic-bezier(.22,.61,.36,1);
 }
-#page-enquiry .eq-lines b{ font:400 15.5px/1.25 var(--lux); color:var(--paper-i) }
+#page-enquiry .enq-f:focus-within::after{ transform:scaleX(1) }
+#page-enquiry .enq-f input:-webkit-autofill{
+  -webkit-text-fill-color:#fff;
+  -webkit-box-shadow:0 0 0 1000px #1A1613 inset;
+  caret-color:#fff;
+}
+
+#page-enquiry .enq-btn{
+  margin-top:clamp(8px,1.6vh,16px);
+  width:100%; padding:20px 24px;
+  background:var(--gold); color:#100F0E;
+  border:1px solid var(--gold); border-radius:0; cursor:pointer;
+  font:500 13px/1 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase;
+  transition:background .35s ease, color .35s ease, border-color .35s ease;
+}
+#page-enquiry .enq-btn:hover{ background:var(--gold-lt); border-color:var(--gold-lt) }
+#page-enquiry .enq-btn:focus-visible{ outline:2px solid #fff; outline-offset:3px }
+#page-enquiry .enq-btn:disabled{ opacity:.7; cursor:progress }
+
+#page-enquiry .enq-alt{
+  margin:0; text-align:center;
+  font:400 14px/1.6 var(--lux-sans); color:rgba(244,241,234,.66);
+}
+#page-enquiry .enq-alt a{
+  margin-left:6px; color:var(--gold-lt);
+  border-bottom:1px solid transparent; transition:border-color .3s ease, color .3s ease;
+}
+#page-enquiry .enq-alt a:hover{ color:#fff; border-bottom-color:var(--gold) }
+#page-enquiry .enq-alt span{ margin-left:6px; color:rgba(244,241,234,.35) }
+
+/* Results, restyled for the dark panel. */
+#page-enquiry .enq-form .form-ok{
+  background:rgba(176,141,87,.14); color:var(--paper-i);
+  border-left:2px solid var(--gold); padding:16px 18px;
+  font:400 14px/1.5 var(--lux-sans);
+}
+#page-enquiry .enq-form .form-fail{
+  background:rgba(192,80,47,.14); color:var(--paper-i);
+  font:400 14px/1.55 var(--lux-sans);
+}
+#page-enquiry .enq-form .form-fail a{ color:var(--gold-lt) }
+
+/* ---- OR, and the accounts ----------------------------------------------- */
+/* A column of rule, OR, rule, with the icons standing beside the OR. */
+#page-enquiry .enq-or{
+  display:grid; grid-template-columns:auto auto; grid-template-rows:1fr auto 1fr;
+  align-items:center; justify-items:center; gap:16px clamp(20px,2.4vw,40px);
+}
+#page-enquiry .enq-or-l{ width:1px; height:100%; min-height:40px; background:rgba(244,241,234,.22) }
+#page-enquiry .enq-or > .enq-or-l:first-child{ grid-area:1/1 }
+#page-enquiry .enq-or-t{ grid-area:2/1 }
+#page-enquiry .enq-or > .enq-or-l:nth-child(3){ grid-area:3/1 }
+#page-enquiry .enq-or .enq-social{ grid-area:1/2/4/3; align-self:center }
+#page-enquiry .enq-or-t{
+  font:500 13px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  color:rgba(244,241,234,.75);
+}
+
+@media (max-width:900px){
+  #page-enquiry .enq{ padding:0; place-items:stretch }
+  #page-enquiry .enq-panel{ grid-template-columns:1fr; box-shadow:none }
+  #page-enquiry .enq-say{ padding:clamp(56px,10vh,96px) 22px 40px; background:rgba(43,33,26,.5) }
+  #page-enquiry .enq-side{
+    grid-template-columns:1fr; gap:32px;
+    padding:40px 22px calc(48px + var(--bar-h,0px));
+  }
+  /* On a phone the column lies down: rule, OR, rule, then the icons in a row. */
+  #page-enquiry .enq-or{
+    grid-template-columns:1fr auto 1fr; grid-template-rows:auto auto; gap:18px 16px;
+  }
+  #page-enquiry .enq-or-l{ width:100%; height:1px; min-height:0 }
+  #page-enquiry .enq-or > .enq-or-l:first-child{ grid-area:1/1 }
+  #page-enquiry .enq-or-t{ grid-area:1/2 }
+  #page-enquiry .enq-or > .enq-or-l:nth-child(3){ grid-area:1/3 }
+  #page-enquiry .enq-or .enq-social{ grid-area:2/1/3/4; flex-direction:row; justify-content:center }
+}
+
+@media (prefers-reduced-motion: no-preference){
+  #page-enquiry .enq-say > *,
+  #page-enquiry .enq-form{ animation:pgRise 1.05s cubic-bezier(.22,.61,.36,1) both }
+  #page-enquiry .enq-say > :nth-child(2){ animation-delay:.10s }
+  #page-enquiry .enq-say > :nth-child(3){ animation-delay:.22s }
+  #page-enquiry .enq-form{ animation-delay:.16s }
+}
 
 
 /* ==== FOOTER =============================================================
@@ -654,11 +901,6 @@ body > footer .foot-brand p{
   font:400 clamp(15px,1.1vw,17px)/1.55 var(--lux); font-style:italic;
   color:rgba(244,241,234,.7);
 }
-body > footer .foot-social{ gap:22px; margin-top:clamp(22px,3vh,30px) }
-body > footer .foot-social a{
-  font:300 10px/1 var(--lux-sans); letter-spacing:.26em; color:var(--mute-i);
-}
-body > footer .foot-social a:hover{ color:var(--paper-i); border-bottom-color:var(--gold) }
 body > footer .foot-col h5{
   margin-bottom:clamp(18px,2.6vh,24px);
   font:300 10px/1 var(--lux-sans); letter-spacing:.3em; color:var(--gold-lt);
@@ -688,16 +930,13 @@ body > footer .foot-bottom{
   #page-projects .proj-grid .proj-card.rv:nth-child(3n){ transition-delay:.26s }
 
   :is(#page-projects,#page-careers) .page-hero .inner > *,
-  #page-contact .ct-hero .ct-in > *,
-  #page-enquiry .eq-hero .eq-in > *{
+  #page-contact .ct-hero .ct-in > *{
     animation:pgRise 1.05s cubic-bezier(.22,.61,.36,1) both;
   }
   :is(#page-projects,#page-careers) .page-hero .inner > :nth-child(2),
-  #page-contact .ct-hero .ct-in > :nth-child(2),
-  #page-enquiry .eq-hero .eq-in > :nth-child(2){ animation-delay:.10s }
+  #page-contact .ct-hero .ct-in > :nth-child(2){ animation-delay:.10s }
   :is(#page-projects,#page-careers) .page-hero .inner > :nth-child(3),
-  #page-contact .ct-hero .ct-in > :nth-child(3),
-  #page-enquiry .eq-hero .eq-in > :nth-child(3){ animation-delay:.22s }
+  #page-contact .ct-hero .ct-in > :nth-child(3){ animation-delay:.22s }
   #page-careers .page-hero .inner > :nth-child(4){ animation-delay:.34s }
 }
 

@@ -3,12 +3,12 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { COMING_SOON } from '../../data/coming-soon';
+import { picturedFirst } from '../../lib/shot';
 
 const all = (await getCollection('projects')).map((p) => p.data);
-const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
 
-const ongoing = all.filter((p) => p.status === 'ongoing').sort(byName);
-const completed = all.filter((p) => p.status === 'completed').sort(byName);
+const ongoing = all.filter((p) => p.status === 'ongoing').sort(picturedFirst);
+const completed = all.filter((p) => p.status === 'completed').sort(picturedFirst);
 
 /* The flagship needs a render — the lead slot is too big to hold a drawn
    plate — and it needs to be a project whose page is on this site. Sorted by
@@ -183,6 +183,7 @@ const schema = [{
   </div>
 </section>
 
+<script src="/assets/js/cards.js" is:inline></script>
 <script is:inline>
   (function () {
     var form = document.getElementById('pl-filter');

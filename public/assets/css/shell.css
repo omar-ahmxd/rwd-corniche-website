@@ -15,16 +15,37 @@
   --grey:#7C7C78;
   --line:#E3E3DC;
   --line-dark:#242426;
-  --disp:'Archivo Black',sans-serif;
-  --body:'Archivo',sans-serif;
-  --mono:'IBM Plex Mono',monospace;
+  /* Every face on the site is now one of rwd.in's own (see --rwd-sans and
+     --rwd-serif below): Lora for headlines and figures, Maven Pro for
+     everything that is read as text or as a label. The old names stay so
+     no rule had to change — only what they point at. */
+  --disp:var(--rwd-serif);
+  --body:var(--rwd-sans);
+  --mono:var(--rwd-sans);
   /* The redesign's two faces. Declared here rather than in hero.css, where
      they were: pages.css reaches for --lux-sans fifty-two times and chrome.css
      six, and both are loaded on pages hero.css is not — so off the homepage
      the header, the footer and every page body fell back to an unstyled face.
      Tokens the whole site reads belong in the sheet the whole site loads. */
-  --lux:'Playfair Display','Times New Roman',Georgia,serif;
-  --lux-sans:'Jost','Archivo',system-ui,sans-serif;
+  --lux:var(--rwd-serif);
+  --lux-sans:var(--rwd-sans);
+
+  /* RWD's own two faces, taken off rwd.in rather than chosen here: Maven Pro
+     is the workhorse there — body, navigation, buttons and project titles
+     alike — and Lora is kept for the big editorial headlines and nothing
+     else. --lux, --lux-sans, --disp, --body and --mono all point here. */
+  --rwd-sans:'Maven Pro',system-ui,sans-serif;
+  --rwd-serif:'Lora',Georgia,'Times New Roman',serif;
+}
+/* The project index and atlas follow the homepage's project cards: Maven Pro
+   for everything, headlines and figures included. Re-pointing the serif tokens
+   here, rather than rule by rule, catches every heading on both. The project
+   sheet is left out: in all-sans it read as a different site from the rest. */
+#page-projects,#page-atlas{
+  --lux:var(--rwd-sans); --disp:var(--rwd-sans); --rwd-serif:var(--rwd-sans);
+  /* Maven Pro has no italic; without this the serif's italic lines come out
+     as a browser-slanted sans. Upright, they still read by weight and colour. */
+  font-synthesis:none;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}

@@ -24,6 +24,10 @@ const statusLabel = { ongoing: 'Now Selling', upcoming: 'Coming Soon', completed
 const shortName = p.name.replace(/^RWD\s*/, '');
 const isProvisional = (id: string) => p.provisional.includes(id);
 
+/* No prices anywhere on the site: RWD wants buyers to call or enquire for
+   them, so the schema carries no price field and nothing here prints one. */
+const availLabel = 'Availability';
+
 const title = p.seoTitle ?? `${p.name} — ${p.kind} in ${p.loc}, ${p.locality}`;
 const description =
   p.seoDescription ??
@@ -87,7 +91,7 @@ if (p.faqs.length) {
 const sections = [
   { id: 'overview',     label: 'Overview',            on: true },
   { id: 'reasons',      label: 'Why this project',    on: p.reasons.length > 0 },
-  { id: 'availability', label: 'Availability & Price', on: p.availability.length > 0 },
+  { id: 'availability', label: availLabel,            on: p.availability.length > 0 },
   { id: 'plans',        label: 'Floor Plans',         on: p.plans.length > 0 },
   { id: 'amenities',    label: 'Features & Amenities', on: p.amenities.length > 0 },
   { id: 'specifications', label: 'Specifications',    on: p.specifications.length > 0 },
@@ -142,23 +146,26 @@ const monthName = (m: string) =>
     </div>
   )}
 
+  <!-- The sheet's contents, across the page under the hero rather than down
+       a rail beside it, and held under the header as the page scrolls. -->
+  <nav class="pj-tabs" aria-label="On this page">
+    <ul>{sections.map((s) => <li><button type="button" data-go={s.id}>{s.label}</button></li>)}</ul>
+  </nav>
+
   <div class="pj-body">
-    <aside class="pj-rail">
+    <!-- What the rail used to hold above the nav, laid out as one row. -->
+    <div class="pj-info">
       <dl>
-        <dt>Location</dt><dd>{p.loc}</dd>
-        <dt>Status</dt><dd>{statusLabel}</dd>
-        {p.spec && (<><dt>Product</dt><dd>{p.spec}</dd></>)}
-        <dt>Price</dt><dd>{p.price}</dd>
-        {p.possession && (<><dt>Possession</dt><dd>{p.possession}</dd></>)}
+        <div><dt>Location</dt><dd>{p.loc}</dd></div>
+        <div><dt>Status</dt><dd>{statusLabel}</dd></div>
+        {p.spec && <div><dt>Product</dt><dd>{p.spec}</dd></div>}
+        {p.possession && <div><dt>Possession</dt><dd>{p.possession}</dd></div>}
       </dl>
-      <nav class="pj-nav" aria-label="On this page">
-        <ul>{sections.map((s) => <li><button type="button" data-go={s.id}>{s.label}</button></li>)}</ul>
-      </nav>
-      <div class="pj-act">
+      <div class="pj-info-side">
         <a class="pj-call" href="tel:+914440094009">Call sales · 044 4009 4009</a>
+        {p.rera && <p class="pj-rera">TN RERA No: {p.rera}</p>}
       </div>
-      {p.rera && <p class="pj-rera">TN RERA No: {p.rera}</p>}
-    </aside>
+    </div>
 
     <div class="pj-main">
       <Section id="overview" label="Overview">
@@ -172,16 +179,15 @@ const monthName = (m: string) =>
       )}
 
       {p.availability.length > 0 && (
-        <Section id="availability" label="Availability & Price">
+        <Section id="availability" label={availLabel}>
           <Provisional when={isProvisional('availability')} />
           <table class="pj-avail">
-            <thead><tr><th>Configuration</th><th>Area</th><th>Price</th><th>Status</th></tr></thead>
+            <thead><tr><th>Configuration</th><th>Area</th><th>Status</th></tr></thead>
             <tbody>
               {p.availability.map((u) => (
                 <tr>
                   <td data-th="Configuration"><b>{u.config}</b></td>
                   <td data-th="Area">{u.area}</td>
-                  <td data-th="Price">{u.price ?? p.price}</td>
                   <td data-th="Status">
                     <span class:list={['pj-pill', u.state]}>
                       {STATE_LABEL[u.state]}{u.units !== undefined && u.state !== 'sold-out' ? ` · ${u.units}` : ''}

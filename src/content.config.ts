@@ -10,8 +10,6 @@ import { glob } from 'astro/loaders';
    wants monthly construction updates and live unit availability — data that
    changes often and gets edited by people who are not looking at the code. */
 
-const money = z.string().describe('Written as it should be displayed: "₹1.15 Cr onwards", or "Price on Request".');
-
 /* A figure and its label, as the project header prints them: ['229', 'Apartments']. */
 const fact = z.tuple([z.string(), z.string()]);
 
@@ -39,7 +37,6 @@ const projects = defineCollection({
     /* ---- headline ---------------------------------------------------- */
     tagline: z.string().optional(),
     spec: z.string().optional(),
-    price: money.default('Price on Request'),
     possession: z.string().optional(),
     rera: z.string().optional(),
     /* A project with its own domain links out instead of getting a page. */
@@ -115,7 +112,6 @@ const projects = defineCollection({
     availability: z.array(z.object({
       config: z.string(),
       area: z.string(),
-      price: money.optional(),
       units: z.number().int().min(0).optional(),
       state: z.enum(['available', 'few-left', 'sold-out']).default('available'),
     })).default([]),

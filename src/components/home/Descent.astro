@@ -15,6 +15,26 @@
    homepage including this, so hero.css and home.css still apply without a
    single edit. The two links are the only other change — the hash router
    they pointed at is gone, so they point at the real pages. */
+
+/* The headline folds on a letter at a time as the keyhole opens (after
+   React Bits' FoldText): each letter hinged at its top edge and swung down
+   into place. Split here, at build time — words kept whole so a line never
+   breaks inside one, the italic carried on its letters — so the browser has
+   only a transition to run, and hero.css starts it on .curtain.in. */
+type Run = { text: string; em?: boolean };
+const HEADLINE: Run[][] = [
+  [{ text: 'Built on ' }, { text: 'Trust.', em: true }],
+  [{ text: 'Designed for ' }, { text: 'Life.', em: true }],
+];
+const FOLD_START = 0.12, FOLD_STEP = 0.035;
+let n = 0;
+const headline = HEADLINE.map((line) =>
+  line.flatMap(({ text, em }) =>
+    text.split(/(\s+)/).filter(Boolean).map((word) =>
+      /^\s+$/.test(word)
+        ? { space: true as const }
+        : { em, letters: Array.from(word).map((c) => ({ c, d: (FOLD_START + n++ * FOLD_STEP).toFixed(3) })) })));
+const headlineText = HEADLINE.map((l) => l.map((r) => r.text).join('')).join(' ');
 ---
 <div class="page-home-top">
   <!-- ---- The descent -------------------------------------------------
@@ -41,69 +61,36 @@
     <div class="veil" id="veil" aria-hidden="true"></div>
   </div>
 
-  <!-- Sits in the sky above the crown and travels up out of frame at 1.28x
-       the plate, so it is gone by the time the building arrives. Set in the
-       hero's own type, not the site's: this one surface screams. -->
-  <div class="sky" id="sky">
-    <p class="sky-line"><span>Building Lasting</span><span>Relationships</span></p>
-    <div class="sky-credit" aria-hidden="true">
-      <i></i>
-      <p class="sky-name">RWD Corniche</p>
-      <p class="sky-place">Egmore, Chennai</p>
+  <!-- The curtain, held over the descent rather than arriving at the end of
+       it. The words are what the visitor came for, so they are on screen the
+       moment the door opens and stay there; the building travels behind them
+       for the length of the track and the two leave together. hero.js adds
+       .in as the threshold is crossed, which is what starts the reveal — the
+       page's own observer would have played it behind the splash. -->
+  <section class="curtain">
+    <div class="curtain-inner">
+      <!-- A column, not a banner. Everything hangs off one left edge, with a
+           vertical hairline marking it. -->
+      <div class="ct-plate">
+        <p class="ct-eyebrow"><span class="dots"><i></i><i></i></span>Chennai &middot; Est. 2006 &middot; RERA-Registered Developer</p>
+        <h1 class="ct-fold"><span class="sr-only">{headlineText}</span><span aria-hidden="true">{headline.map((line, li) => (
+          <Fragment>{li > 0 && <br />}{line.map((w) => 'space' in w ? ' ' : (
+            <span class:list={['ct-word', { 'is-em': w.em }]}>{w.letters.map((l) => (
+              <span class="fold-seg"><span class="fold-pc" style={`--d:${l.d}s`}>{l.c}</span></span>
+            ))}</span>
+          ))}</Fragment>
+        ))}</span></h1>
+        <div class="ct-rule"></div>
+        <p class="ct-sub">Since 2006, RWD has been creating thoughtfully
+          planned homes and communities across Chennai &mdash; combining disciplined
+          execution, purposeful design and a relationship-first approach.</p>
+        <div class="ct-act">
+          <a class="ct-btn ct-solid" href="/projects/">Explore Projects</a>
+          <a class="ct-btn ct-line" href="/enquiry/">Book a Site Visit</a>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <!-- Timed to the descent: data-a and data-b are the scroll fractions the
-       card lives between, and hero.js fades and drifts it across that band.
-       Sides alternate so the eye is moved rather than parked. -->
-  <div class="facts" id="facts">
-
-    <article class="fact fact-r" data-a=".13" data-b=".29">
-      <div class="fact-in">
-        <p class="fact-label">Our roots</p>
-        <p class="fact-fig">1997</p>
-        <p class="fact-note">Building in Chennai nine years before the
-          RWD name existed.</p>
-      </div>
-    </article>
-
-    <article class="fact fact-l" data-a=".30" data-b=".46">
-      <div class="fact-in">
-        <p class="fact-label">Across Chennai</p>
-        <p class="fact-fig">Homes &amp; plots</p>
-        <p class="fact-note">Apartments, villas and plotted communities,
-          from Egmore to OMR.</p>
-      </div>
-    </article>
-
-    <article class="fact fact-r" data-a=".47" data-b=".63">
-      <div class="fact-in">
-        <p class="fact-label">Recognition</p>
-        <p class="fact-fig">2021</p>
-        <p class="fact-note">Most Sustainable Project of the Year, Times
-          Business Awards &mdash; RWD Lemongraz.</p>
-      </div>
-    </article>
-
-    <article class="fact fact-l" data-a=".64" data-b=".79">
-      <div class="fact-in">
-        <p class="fact-label">Leadership</p>
-        <p class="fact-fig">CREDAI TN</p>
-        <p class="fact-note">Our chairman, Mr. W. S. Habib, is President of
-          CREDAI Tamil Nadu.</p>
-      </div>
-    </article>
-
-    <article class="fact fact-r" data-a=".80" data-b=".94">
-      <div class="fact-in">
-        <p class="fact-label">What we build</p>
-        <p class="fact-fig">Relationships</p>
-        <p class="fact-note">Every venture begins with one, and every one
-          begins with trust.</p>
-      </div>
-    </article>
-
-  </div>
+  </section>
 
   <!-- An ink sheet with a keyhole cut out of it. Scaling the cut-out — not
        the sheet — is what makes it read as moving through the hole rather
@@ -237,30 +224,12 @@
     </div>
   </div>
 
-  <section class="curtain">
-    <div class="curtain-inner">
-      <!-- A column, not a banner. Everything hangs off one left edge, with a
-           vertical hairline marking it. -->
-      <div class="ct-plate">
-        <p class="ct-eyebrow" data-reveal><span class="dots"><i></i><i></i></span>Chennai &middot; Est. 2006 &middot; RERA-Registered Developer</p>
-        <h1 data-reveal>Built on <em>Trust.</em><br>Designed for <em>Life.</em></h1>
-        <div class="ct-rule" data-reveal></div>
-        <p class="ct-sub" data-reveal>Since 2006, RWD has been creating thoughtfully
-          planned homes and communities across Chennai &mdash; combining disciplined
-          execution, purposeful design and a relationship-first approach.</p>
-        <div class="ct-act" data-reveal>
-          <a class="ct-btn ct-solid" href="/projects/">Explore Projects</a>
-          <a class="ct-btn ct-line" href="/enquiry/">Book a Site Visit</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Figures written out in full so the page reads correctly with no
        JavaScript; reveal.js zeroes them and counts them back up. -->
   <section class="stats">
     <div class="stats-inner">
-      <div class="eyebrow"><span class="dots"><i></i><i></i></span> The Record</div>
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span></div>
+      <h2 class="sec-title">The Record</h2>
       <div class="stat-band" data-reveal>
         <div class="stat"><div class="num"><span data-count="6500">6,500</span><em>+</em></div><div class="lbl">Happy Residents</div></div>
         <div class="stat"><div class="num"><span data-count="13.5" data-decimals="1">13.5</span><em>M</em></div><div class="lbl">Sq. Ft. Completed</div></div>

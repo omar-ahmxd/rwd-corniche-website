@@ -1,20 +1,170 @@
 ---
+/* Why RWD.
+
+   A card carousel after React Bits' Carousel, ported to plain JS in why.js
+   and without its 3D turn: one reason at a time in a rounded frame, dragged
+   or swiped sideways, dots under it to jump.
+
+   Each card is a picture of RWD's own work that makes the reason concrete —
+   the city around a site, a planned community, a frame mid-build, an
+   entrance, a building lit at night — with its number, its line drawing on
+   a glass tile, its title and its sentence over it. The card coming into the
+   frame plays in: the picture settles from a slow zoom, the drawing draws
+   itself, the words rise.
+
+   The drawings are line diagrams rather than icons: a site with its radii, a
+   plan with its daylight, a wall section against its checks, two rings that
+   share a centre, a line that keeps climbing past handover. Gold on bark.
+
+   With no JavaScript the track simply scrolls sideways and snaps to a card,
+   so every reason is still reachable. */
+
+const REASONS = [
+  {
+    n: '01',
+    title: 'Location with logic',
+    say: 'We look beyond the pin code — studying connectivity, neighbourhood growth, infrastructure and long-term livability before we commit to a location.',
+    art: 'site',
+    /* The city around the site, from above: the first frame of the film. */
+    img: '/assets/media/frames/f_000.webp',
+  },
+  {
+    n: '02',
+    title: 'Thoughtful planning',
+    say: 'From master plans to individual homes, we focus on usable space, daylight, ventilation, movement and everyday practicality.',
+    art: 'plan',
+    img: '/assets/media/about-lemongraz.jpg',
+  },
+  {
+    n: '03',
+    title: 'Quality with process',
+    say: 'Quality is designed into the process — through defined specifications, checks, coordination and disciplined project execution.',
+    art: 'spec',
+    /* The frame mid-build, the structure up and the crane still on it. */
+    img: '/assets/media/frames/f_090.webp',
+  },
+  {
+    n: '04',
+    title: 'Transparency in relationships',
+    say: 'Clear communication and long-term relationships have been central to RWD since its beginning.',
+    art: 'trust',
+    img: '/assets/media/about-waterfront.jpg',
+  },
+  {
+    n: '05',
+    title: 'Value beyond possession',
+    say: 'We aim to create developments that remain relevant, maintainable and valuable well beyond handover.',
+    art: 'value',
+    /* Corniche at dusk, lit and lived in. */
+    img: '/assets/media/projects/rwd-corniche-dusk-800.jpg',
+  },
+];
 ---
-  <section class="block">
-    <div class="block-head rv">
-      <div>
-        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Why RWD</div>
-        <h2>Good real estate is more than a building.</h2>
-      </div>
-      <p class="lead">It is the sum of the right location, a plan that works,
-        disciplined execution and a developer who stays accountable. That is the
-        standard we aim to bring to every RWD address.</p>
+<section class="block why-sec">
+  <div class="block-head rv">
+    <div>
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span></div>
+      <h2 class="sec-title">Why RWD</h2>
+      <p class="sec-sub">Good real estate is more than a building.</p>
     </div>
-    <ul class="why rv">
-      <li><span class="wy-n">01</span><h3>Location with logic</h3><p>We look beyond the pin code &mdash; studying connectivity, neighbourhood growth, infrastructure and long-term livability before we commit to a location.</p></li>
-      <li><span class="wy-n">02</span><h3>Thoughtful planning</h3><p>From master plans to individual homes, we focus on usable space, daylight, ventilation, movement and everyday practicality.</p></li>
-      <li><span class="wy-n">03</span><h3>Quality with process</h3><p>Quality is designed into the process &mdash; through defined specifications, checks, coordination and disciplined project execution.</p></li>
-      <li><span class="wy-n">04</span><h3>Transparency in relationships</h3><p>Clear communication and long-term relationships have been central to RWD since its beginning.</p></li>
-      <li><span class="wy-n">05</span><h3>Value beyond possession</h3><p>We aim to create developments that remain relevant, maintainable and valuable well beyond handover.</p></li>
-    </ul>
-  </section>
+    <p class="lead">It is the sum of the right location, a plan that works,
+      disciplined execution and a developer who stays accountable. That is the
+      standard we aim to bring to every RWD address.</p>
+  </div>
+
+  <div class="why-car rv" id="why" role="region" aria-roledescription="carousel" aria-label="Why RWD">
+    <div class="why-frame">
+      <ol class="why-track">
+        {REASONS.map((r, i) => (
+          <li class="why-card" aria-roledescription="slide" aria-label={`${i + 1} of ${REASONS.length}: ${r.title}`}>
+            <img class="wy-img" src={r.img} alt="" decoding="async" />
+            <div class="wy-head">
+              <span class="wy-n">{r.n}</span>
+            <div class="wy-art" aria-hidden="true">
+            {r.art === 'site' && (
+              /* A site read against its surroundings: the street grid it sits
+                 in, the distances that matter drawn as radii, the pin last. */
+              <svg viewBox="0 0 240 170">
+                <g class="wy-faint">
+                  <path d="M0 34h240M0 85h240M0 136h240" />
+                  <path d="M44 0v170M100 0v170M156 0v170M212 0v170" />
+                </g>
+                <circle class="wy-dash" cx="100" cy="85" r="30" />
+                <circle class="wy-dash" cx="100" cy="85" r="52" />
+                <circle class="wy-dash" cx="100" cy="85" r="74" />
+                <path class="wy-fill" d="M100 99s12-13 12-21a12 12 0 1 0-24 0c0 8 12 21 12 21Z" />
+                <circle class="wy-cut" cx="100" cy="78" r="4.4" />
+              </svg>
+            )}
+            {r.art === 'plan' && (
+              /* A plan, with the two things a plan is judged on drawn in:
+                 where the light comes from and where the air crosses. */
+              <svg viewBox="0 0 240 170">
+                <rect x="16" y="16" width="208" height="138" />
+                <path d="M112 16v54M112 96v58M16 84h96M166 16v138" />
+                <path class="wy-faint" d="M112 70a26 26 0 0 1 26 26" />
+                <path class="wy-dash" d="M196 38l-62 46" />
+                <path class="wy-dash" d="M196 72l-62 46" />
+                <path class="wy-fill" d="M140 78l-8 6 9 3Z" />
+                <path class="wy-fill" d="M140 112l-8 6 9 3Z" />
+                <g class="wy-faint">
+                  <path d="M34 34h54M34 50h34" />
+                </g>
+              </svg>
+            )}
+            {r.art === 'spec' && (
+              /* A wall against its specification: the section on the left, the
+                 checks that sign it off on the right. */
+              <svg viewBox="0 0 240 170">
+                <rect x="24" y="20" width="58" height="130" />
+                <path class="wy-faint" d="M38 20v130M52 20v130M66 20v130" />
+                <g>
+                  <path class="wy-tick" d="M108 44l7 7 13-15" />
+                  <path class="wy-tick" d="M108 85l7 7 13-15" />
+                  <path class="wy-tick" d="M108 126l7 7 13-15" />
+                </g>
+                <g class="wy-faint">
+                  <path d="M142 44h74M142 85h74M142 126h74" />
+                  <path d="M142 56h50M142 97h50M142 138h50" />
+                </g>
+              </svg>
+            )}
+            {r.art === 'trust' && (
+              /* Two parties, and the ground they actually hold in common. */
+              <svg viewBox="0 0 240 170">
+                <circle cx="96" cy="85" r="52" />
+                <circle cx="144" cy="85" r="52" />
+                <path class="wy-faint" d="M120 40v90" />
+                <circle class="wy-fill" cx="96" cy="85" r="3.4" />
+                <circle class="wy-fill" cx="144" cy="85" r="3.4" />
+                <path class="wy-dash" d="M96 85h48" />
+              </svg>
+            )}
+            {r.art === 'value' && (
+              /* The line does not stop at handover, which is the whole claim. */
+              <svg viewBox="0 0 240 170">
+                <path class="wy-faint" d="M20 150h200M20 150V24" />
+                <path d="M20 132 L70 118 L120 100 L170 74 L220 40" />
+                <path class="wy-dash" d="M120 26v124" />
+                <circle class="wy-cut" cx="120" cy="100" r="5" />
+                <path class="wy-fill" d="M220 40l-13 1 6 8Z" />
+              </svg>
+            )}
+          </div>
+            </div>
+            <div class="wy-body">
+              <h3 class="wy-t">{r.title}</h3>
+              <p class="wy-say">{r.say}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="why-dots" role="group" aria-label="Choose a reason">
+      {REASONS.map((r, i) => (
+        <button type="button" class:list={['why-dot', { 'is-on': i === 0 }]}
+                aria-label={`Show ${r.title}`} aria-current={i === 0 ? 'true' : 'false'}></button>
+      ))}
+    </div>
+  </div>
+</section>

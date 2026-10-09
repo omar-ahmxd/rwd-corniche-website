@@ -1,40 +1,104 @@
 ---
+import { cardShot } from '../lib/shot';
 import { projectHref } from '../lib/urls';
 import type { CollectionEntry } from 'astro:content';
 
 /* Brief §02: "Make RWD project cards informative; do not force users to open
    every project just to understand the basics." So the card carries status,
-   product, the headline figures, price and RERA — not a name and a picture.
+   product, the headline figures, and RERA — not a name and a picture.
 
-   `lead` turns it on its side for the flagship: render one side, the case for
-   it the other. */
+   The sheet is read top to bottom and widens as it goes: picture, then the
+   name with the way in, then where it is, then the two figures a buyer asks
+   for first, then the rest of the numbers on their own panel, then the three
+   things anyone actually wants to do with a project. Each band is a rule
+   apart from the next, so the card reads as a record rather than as a
+   paragraph with a photograph over it.
+
+   It is an <article>, not an <a>. A card with three buttons and a share
+   control in it cannot be one link — anchors do not nest, and a screen reader
+   handed a single link containing five actions has no way to offer any of
+   them. The name's link is stretched over the whole card instead (.pl-link),
+   and everything that is its own action is lifted above it.
+
+   `lead` turns it on its side for the flagship: render one side, the sheet
+   the other. */
 interface Props {
   project: CollectionEntry<'projects'>['data'];
   lead?: boolean;
-  /* How many of the grid's six columns this card occupies: 2 upright, 3
-     landscape, 6 a full-width closing feature. Wider cards have room for
-     more of the project's figures. */
+  /* Kept so the pages that set it still typecheck. The grid is two up and
+     every card is the same card now — the old six-column spans were what let
+     a row be three narrow cards, and this sheet has no narrow form. */
   span?: number;
 }
-const { project: p, lead = false, span = 2 } = Astro.props;
+const { project: p, lead = false } = Astro.props;
 
 const href = projectHref(p);
 const isExternal = Boolean(p.external);
 const statusLabel = { ongoing: 'Now selling', upcoming: 'Coming soon', completed: 'Delivered' }[p.status];
-/* `thumb: null` means the project has no usable picture — Serenity's only
-   image is a price-and-phone advert — so it falls through to the drawn plate
-   rather than to the gallery. Nullish coalescing alone walks past the null. */
-const shot = p.thumb === null
-  ? undefined
-  : p.thumb ?? p.img ?? p.gallery.renders[0] ?? p.gallery.site[0];
+const shot = cardShot(p);
 const initial = p.name.replace(/^RWD\s*/, '').charAt(0);
 const isPlots = /plot/i.test(p.kind);
-const facts = p.specs.slice(0, lead || span >= 6 ? 4 : span >= 3 ? 3 : 2);
 const rera = p.rera?.split('·')[0].trim();
+
+/* ---- Which figure goes where -------------------------------------------
+   The two cells under the rule are the two questions a buyer asks before any
+   other: how many of them, and how big. Everything else is a number they
+   will want eventually, and goes on the panel below. Chosen by what the
+   label says rather than by position, because the projects list their specs
+   in whatever order suits the project — Corniche leads with apartments,
+   Vista Marbella with plots.
+------------------------------------------------------------------------ */
+type Fact = readonly [string, string];
+const specs: Fact[] = p.specs;
+
+const COUNT = /apartment|home|plot|villa|unit|flat/i;
+const CONFIG = /bhk|bedroom|config/i;
+
+const pick = (re: RegExp) => specs.find(([, label]) => re.test(label));
+const countFact = pick(COUNT);
+const configFact = pick(CONFIG);
+
+/* Whatever the two rules did not find, filled from the top of the list so a
+   project with oddly labelled specs still shows two cells. */
+const keys: Fact[] = [];
+for (const f of [countFact, configFact]) if (f && !keys.includes(f)) keys.push(f);
+for (const f of specs) { if (keys.length >= 2) break; if (!keys.includes(f)) keys.push(f); }
+
+const restFacts = specs.filter((f) => !keys.includes(f)).slice(0, 3);
+
+/* ---- The panel ----------------------------------------------------------
+   The figures the two cells above did not take, on their own strip.
+
+   Four of the projects carry no `specs` array at all — Palm and Sunshine
+   describe themselves in one line of prose and nothing else. Theirs would be
+   a bone box with a label in the corner and a hole beside it, so that line
+   goes where the figures would have been and the panel is never empty.
+------------------------------------------------------------------------ */
+const panelBody = restFacts.length ? 'nums' : p.spec ? 'said' : 'none';
+
+/* No price on the card: RWD gives prices on enquiry only. */
+
+/* ---- Actions ------------------------------------------------------------
+   The brochure is served when the project has one. Until it does, the button
+   asks for it instead of promising a file that is not there — which is what
+   the schema's `gated` flag was always for.
+------------------------------------------------------------------------ */
+const brochure = p.downloads.find((d) => /brochure/i.test(d.label));
+const enquiry = `/enquiry/?project=${p.slug}`;
+const brochureHref = brochure && !brochure.gated
+  ? brochure.file
+  : `${enquiry}&want=brochure`;
+
+/* The icon each figure gets, by what its label is about. */
+function iconFor(label: string) {
+  if (CONFIG.test(label)) return 'bed';
+  if (/floor|storey|tower/i.test(label)) return 'floors';
+  if (/acre|hectare|land/i.test(label)) return 'land';
+  if (/sq|ft|area|size/i.test(label)) return 'area';
+  return 'units';
+}
 ---
-<a class="pl-card" href={href}
-   target={isExternal ? '_blank' : undefined}
-   rel={isExternal ? 'noopener' : undefined}>
+<article class:list={['pl-card', { 'is-ext': isExternal }]}>
   <div class="pl-shot">
     {shot ? (
       <img src={shot} alt={`${p.name}, ${p.loc}`} loading="lazy" />
@@ -56,27 +120,107 @@ const rera = p.rera?.split('·')[0].trim();
       </span>
     )}
     <span class:list={['pl-tag', { 'is-on': p.status === 'ongoing' }]}><i></i>{statusLabel}</span>
+
+    <!-- Its own control, above the stretched link. navigator.share where the
+         browser has it, the clipboard everywhere else (cards.js). -->
+    <button class="pl-share" type="button"
+            data-share={href} data-share-title={`${p.name}, ${p.loc}`}
+            aria-label={`Share ${p.name}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/>
+        <path d="M8.3 10.8 15.7 6.6M8.3 13.2l7.4 4.2"/>
+      </svg>
+      <span class="pl-share-ok" aria-hidden="true">Link copied</span>
+    </button>
   </div>
 
   <div class="pl-body">
-    <p class="pl-loc">{p.loc}</p>
-    <h3>{p.name}</h3>
-    {lead && p.tagline && <p class="pl-say">{p.tagline}</p>}
-    {p.spec && <p class="pl-spec">{p.spec}</p>}
+    <div class="pl-head">
+      <h3>
+        <a class="pl-link" href={href}
+           target={isExternal ? '_blank' : undefined}
+           rel={isExternal ? 'noopener' : undefined}>{p.name}</a>
+      </h3>
+      <span class="pl-arrow" aria-hidden="true">
+        <svg viewBox="0 0 30 16"><path d="M0 8h27M21 2l6 6-6 6"/></svg>
+      </span>
+    </div>
 
-    {facts.length > 0 && (
-      <ul class="pl-facts">
-        {facts.map(([value, label]) => <li><b>{value}</b><span>{label}</span></li>)}
+    <p class="pl-loc">
+      <svg class="pl-pin" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 22s7-7.1 7-12a7 7 0 1 0-14 0c0 4.9 7 12 7 12Z"/>
+        <circle cx="12" cy="10" r="2.6"/>
+      </svg>{p.loc}
+    </p>
+
+    {lead && p.tagline && <p class="pl-say">{p.tagline}</p>}
+
+    {keys.length > 0 && (
+      <ul class="pl-keys">
+        {keys.map(([value, label]) => (
+          <li>
+            <span class="pl-ico" data-ico={iconFor(label)} aria-hidden="true">
+              {iconFor(label) === 'bed' ? (
+                <svg viewBox="0 0 28 24">
+                  <path d="M2 18V5M2 11h24v7M26 18v3M2 21v-3"/>
+                  <path d="M6 11V8h6v3"/>
+                </svg>
+              ) : iconFor(label) === 'floors' ? (
+                <svg viewBox="0 0 28 24">
+                  <path d="M14 2 26 8 14 14 2 8l12-6Z"/><path d="m2 13 12 6 12-6"/>
+                </svg>
+              ) : iconFor(label) === 'land' ? (
+                <svg viewBox="0 0 28 24">
+                  <path d="M3 20 14 3l11 17H3Z"/><path d="M9 20h10"/>
+                </svg>
+              ) : iconFor(label) === 'area' ? (
+                <svg viewBox="0 0 28 24">
+                  <path d="M3 3h22v18H3V3Z"/><path d="M3 9h6V3M25 15h-6v6"/>
+                </svg>
+              ) : (
+                <svg viewBox="0 0 28 24">
+                  <path d="M4 22V4h12v18M16 22V10h8v12M2 22h24"/>
+                  <path d="M8 8h4M8 12h4M8 16h4M19 14h2M19 18h2"/>
+                </svg>
+              )}
+            </span>
+            <span class="pl-key-t">
+              <span class="pl-key-l">{label}</span>
+              <b class="pl-key-v">{value}</b>
+            </span>
+          </li>
+        ))}
       </ul>
     )}
 
-    <p class="pl-meta">
-      <span class="pl-price">{p.price}</span>
-      {rera && <span class="pl-rera">RERA {rera}</span>}
-    </p>
+    {panelBody !== 'none' && (
+    <div class:list={['pl-panel', `is-${panelBody}`, 'no-price']}>
+      {panelBody === 'nums' && (
+        <div class="pl-nums">
+          {restFacts.map(([value, label]) => (
+            <span class="pl-unit"><b>{value}</b><span>{label}</span></span>
+          ))}
+        </div>
+      )}
+      {panelBody === 'said' && <p class="pl-said">{p.spec}</p>}
+    </div>
+    )}
 
-    <span class="pl-go">
-      {isExternal ? 'Visit project site' : 'View project'}<i>{isExternal ? '↗' : '→'}</i>
-    </span>
+    <!-- Always present, never empty. The render below the fold takes whatever
+         height the body leaves it, so a band that appears on some cards and
+         not on others made two pictures in the same row differ by its height.
+         A project with no RERA number carries its type and city instead —
+         both true, and the band keeps its place. -->
+    <p class="pl-rera">{rera ? `RERA ${rera}` : `${p.kind} · ${p.locality}`}</p>
+
+    <div class="pl-act">
+      <a class="pl-btn pl-btn-go" href={href}
+         target={isExternal ? '_blank' : undefined}
+         rel={isExternal ? 'noopener' : undefined}
+         tabindex="-1">{isExternal ? 'Visit site' : 'View project'}</a>
+      <a class="pl-btn pl-btn-doc" href={brochureHref}
+         download={brochure && !brochure.gated ? '' : undefined}>Brochure</a>
+      <a class="pl-btn pl-btn-ask" href={enquiry}>Enquire now</a>
+    </div>
   </div>
-</a>
+</article>

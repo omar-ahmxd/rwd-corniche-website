@@ -38,19 +38,11 @@
      plate has to be at least vw/.98 wide. */
   var VISIBLE_MAX = 0.97;
 
-  /* The sky line rides a little faster than the plate so it leaves the frame
-     before the crown reaches it — parallax at parity would have the words
-     still on screen when the timber arrives, and reading type over cladding
-     is exactly what the empty sky was for. */
-  var SKY_RATE = 1.28;
-  var SKY_HOLD = 0.015;             // fully lit for the first breath
-  var SKY_OUT  = 0.105;             // and gone by here
-
-  /* Fact cards: a quarter of each band spent arriving, a quarter leaving,
-     half of it simply legible. DRIFT is how far the card travels over its
-     whole band — small, because it is annotation, not the subject. */
-  var FACT_FADE  = 0.26;
-  var FACT_DRIFT = 46;
+  /* The least descent worth scrolling, in screens. A viewport too tall and
+     narrow to hold the plate at the framing above gets the plate widened
+     until it has this much to travel through, so the track always has a
+     building moving in it rather than a still. */
+  var MIN_RUN = 1;
 
   var frame   = document.getElementById('frame');
   var plate   = document.getElementById('plate');
@@ -61,18 +53,6 @@
   var keyhole = document.getElementById('keyhole');
   var hole    = document.getElementById('khhole');
   var curtain = document.querySelector('.curtain');
-  var sky     = document.getElementById('sky');
-
-  /* Read once: each card carries the scroll band it lives in. */
-  var facts = [].map.call(document.querySelectorAll('.fact'), function (el) {
-    return {
-      el: el,
-      inner: el.querySelector('.fact-in'),
-      a: parseFloat(el.getAttribute('data-a')),
-      b: parseFloat(el.getAttribute('data-b')),
-      lit: -1
-    };
-  });
 
   var elBoot = document.getElementById('boot');
   var elFill = document.getElementById('bootfill');
@@ -86,6 +66,11 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var ready = false, raf = 0, travel = 0, lift = 0;
+
+  /* The curtain is written into the page already on screen, so its entrance
+     is this file's to time rather than the page observer's. Marked here so
+     that a visit where this script never runs still reads the words. */
+  if (curtain) document.documentElement.classList.add('hero-live');
 
   /* ---- The bar waits for the door ---------------------------------------
      The key travels into the lock and the opening takes the screen; until it
@@ -128,6 +113,21 @@
        screen — then pulled back until FLOORS fit, as far as VISIBLE_MAX. */
     var fitW = (1 - CROWN_AT) * vh / (FLOORS * RATIO);
     var w = Math.max(vw / VISIBLE_MAX, Math.min(vw / VISIBLE, fitW));
+
+    /* The plate has to cover the screen and then have somewhere to go. On a
+       tall, narrow viewport — a phone held upright — the width the framing
+       asks for gives a plate shorter than the window: a band of ink under the
+       street, and a descent with no travel in it, so the track scrolled past
+       a frozen picture. Both were there before and both are now the opening
+       screen, because the curtain is held over the descent rather than
+       arriving after it.
+
+       So the plate is widened until it covers the window and has a window's
+       worth of height left to travel through. The tower stays centred on
+       TOWER_X; what this costs is sky and neighbours at the sides, which is
+       the right thing to lose on a phone and is why the hint still asks for
+       landscape. A wide screen is already past this and never feels it. */
+    w = Math.max(w, vh * (1 + MIN_RUN) / RATIO);
     var h = w * RATIO;
 
     rig.style.width = w + 'px';
@@ -138,18 +138,7 @@
        CROWN_AT rather than wherever the width put it. Never negative: a plate
        pushed down would open on ink. */
     lift = Math.max(0, Math.min(travel, h * CROWN - vh * CROWN_AT));
-    seatSky(h * CROWN - lift);
     place();
-  }
-
-  /* Centred in the band of sky between the header and the crown. Left to the
-     stylesheet where that band is too shallow to hold the block at all. */
-  function seatSky(crown) {
-    if (!sky) return;
-    var bar = document.querySelector('body>header');
-    var top = bar ? bar.offsetHeight : 0;
-    var room = crown - top - sky.offsetHeight;
-    sky.style.top = room > 0 ? Math.round(top + room / 2) + 'px' : '';
   }
 
   function progress() {
@@ -166,44 +155,18 @@
     rig.style.transform =
       'translate3d(0,' + (-(lift + p * run)).toFixed(2) + 'px,0)';
 
-    if (sky) {
-      sky.style.transform =
-        'translate3d(0,' + (-p * run * SKY_RATE).toFixed(2) + 'px,0)';
-      sky.style.opacity = p <= SKY_HOLD ? '1'
-        : String(Math.max(0, 1 - (p - SKY_HOLD) / (SKY_OUT - SKY_HOLD)));
-    }
+    /* The hero's exit. The descent ends where the track does, and from there
+       the whole hero — the plate and the words held over it — is carried up
+       by whatever has been scrolled past it, so the record band slides over
+       the picture rather than the picture showing through it.
 
-    for (var i = 0; i < facts.length; i++) {
-      var f = facts[i];
-      var u = (p - f.a) / (f.b - f.a);
-      var o = 0;
-      if (u > 0 && u < 1) {
-        o = u < FACT_FADE ? u / FACT_FADE
-          : u > 1 - FACT_FADE ? (1 - u) / FACT_FADE : 1;
-      }
-      /* Rounded before comparing, so a card holding at full strength is not
-         restyled on every frame of the scroll. */
-      var q = Math.round(o * 100);
-      if (q !== f.lit) {
-        f.lit = q;
-        f.el.style.opacity = q / 100;
-        f.el.style.visibility = q ? 'visible' : 'hidden';
-      }
-      if (q) {
-        f.inner.style.transform =
-          'translate3d(0,' + ((0.5 - u) * FACT_DRIFT).toFixed(1) + 'px,0)';
-      }
-    }
-
-    /* Past the plate the frame is only an ink rectangle behind the page. */
-    if (curtain && curtain.offsetParent !== null) {
-      var over = window.scrollY -
-        (curtain.offsetTop + curtain.offsetHeight - window.innerHeight);
-      frame.style.transform = over > 0
-        ? 'translate3d(0,' + (-over) + 'px,0)' : '';
-    } else {
-      frame.style.transform = '';
-    }
+       The two travel together deliberately: the curtain is part of the shot
+       for as long as the shot is on screen, and it leaves with it. */
+    var over = track ? window.scrollY - (track.offsetTop + track.offsetHeight -
+                                         window.innerHeight) : 0;
+    var off = over > 0 ? 'translate3d(0,' + (-over) + 'px,0)' : '';
+    frame.style.transform = off;
+    if (curtain) curtain.style.transform = off;
   }
 
   function onScroll() {
@@ -274,7 +237,10 @@
   if (drop) drop.setAttribute('transform', 'translate(0,' + KEY_DROP + ')');
   setKey(KEY_FROM);
 
-  function litSky() { if (sky) sky.classList.add('in'); }
+  /* The curtain, lit as the door gives way — so the words are resolving
+     while the threshold is being crossed rather than waiting on the far side
+     of it. From here they hold for the whole descent. */
+  function litCurtain() { if (curtain) curtain.classList.add('in'); }
 
   /* ---- The key ----------------------------------------------------------
      "Every home begins" above the keyhole, "with a key" below it, and a key
@@ -405,7 +371,7 @@
     if (!keyhole || !hole || still) {
       if (keyhole) keyhole.hidden = true;
       if (intro) intro.hidden = true;
-      litSky();
+      litCurtain();
       return done();
     }
 
@@ -434,7 +400,7 @@
       /* While the opening is still committing, so the words resolve as the
          threshold is crossed rather than after it — but late enough that the
          1.2s fade is not spent behind ink. */
-      if (t > 0.70) litSky();
+      if (t > 0.70) litCurtain();
       setKey(KEY_FROM * Math.exp(KEY_LOG * e), keywayAt(ms));
       rig.style.scale = String(1 - PUSH * Math.pow(1 - e, 3));
       /* Eyes adjusting to the day as the door opens (alive.js), on this
@@ -507,10 +473,11 @@
     function step(now) {
       if (done) return;
       if (!t0) t0 = now;
-      /* 30s for the full descent. The five fact cards each hold a sixth of
-         the track, so this gives every one of them about five seconds on
-         screen — brisk, but long enough to read a figure and its line. Any
-         faster and the rail becomes decoration. */
+      /* 30s for the full descent — crown to street at a pace where the jali
+         screens and the timber read as detail rather than streaking past.
+         The visitor is not waiting on it: the curtain is already on screen
+         and already readable, and the first wheel or touch hands the scroll
+         straight back. */
       var t = (now - t0) / 30000;
       if (t >= 1) { window.scrollTo(0, target); release(); return; }
       window.scrollTo(0, from + (target - from) * ramp(t));

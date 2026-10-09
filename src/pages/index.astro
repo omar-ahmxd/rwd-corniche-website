@@ -7,30 +7,31 @@ import Chairman from '../components/home/Chairman.astro';
 import Why from '../components/home/Why.astro';
 import Beyond from '../components/home/Beyond.astro';
 import Legacy from '../components/home/Legacy.astro';
-import Land from '../components/home/Land.astro';
 import Close from '../components/home/Close.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { TESTIMONIALS } from '../data/testimonials';
 import { buildPins } from '../lib/atlas';
 import { projectHref } from '../lib/urls';
+import { picturedFirst } from '../lib/shot';
 
 const all = (await getCollection('projects')).map((p) => p.data);
-const ongoing = all.filter((p) => p.status === 'ongoing');
 
-/* The completed three the old homepage featured. */
-const featured = ['rwd-corniche-egmore', 'rwd-atlantis-nungambakkam', 'rwd-palm-medavakkam']
-  .map((slug) => all.find((p) => p.slug === slug))
-  .filter((p): p is (typeof all)[number] => Boolean(p));
+/* Every project, in the order a visitor wants them: what can be bought now,
+   then what has been delivered. The homepage used to carry two hand-picked
+   lists — three ongoing in one block and three completed in another — which
+   meant eight of the fourteen were not on it at all, and adding a project
+   meant editing this file. The carousel carries the whole portfolio, so it
+   is now the collection that decides what is on the homepage. */
+const RANK = { ongoing: 0, upcoming: 1, completed: 2 };
+const carousel = [...all].sort(
+  (a, b) => RANK[a.status] - RANK[b.status] || picturedFirst(a, b));
+const nowSelling = all.filter((p) => p.status === 'ongoing').length;
 
 /* The footprint's pins, built on the server from the same collection the
    atlas uses — so a new project appears on both maps without either of them
    keeping its own list. */
 const pins = buildPins(all);
 
-/* The lead is whichever ongoing project actually has a render. Everything
-   else stacks beside it, so adding a fourth never breaks the composition. */
-const lead = ongoing.find((p) => p.img) ?? ongoing[0];
-const rest = ongoing.filter((p) => p !== lead);
 
 const schema = [{
   '@context': 'https://schema.org',
@@ -88,45 +89,60 @@ const schema = [{
 
 <Descent />
 
-  <section class="block rwd-cards">
+  <!-- The whole portfolio, one project in front at a time. Ongoing first,
+       delivered behind them; arrows, dots, swipe, drag and the arrow keys
+       all move it by one card. -->
+  <section class="block rwd-cards pl-car-sec">
     <div class="block-head rv">
-      <div>
-        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Featured Projects</div>
-        <h2>Places we are shaping now.</h2>
+      <div class="eyebrow"><span class="dots"><i></i><i></i></span></div>
+      <h2>The Portfolio</h2>
+      <p class="pl-car-sub">Every RWD address.</p>
+      <p class="lead">{all.length} projects across Chennai &mdash; {nowSelling} now
+        selling, the rest delivered and lived in.</p>
+
+      <div class="pl-car-dots" role="tablist" aria-label="Projects">
+        {carousel.map((p, i) => (
+          <button type="button" role="tab" class="pl-car-dot"
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  aria-label={`Show ${p.name}`}></button>
+        ))}
       </div>
-      <p class="lead">Explore RWD&rsquo;s current residential and plotted communities
-        across Chennai&rsquo;s established neighbourhoods and emerging growth
-        corridors.</p>
+
+      <a class="btn btn-dark" href="/projects/">View All Projects</a>
     </div>
-    <div class="pl-grid">
-      {lead && (
-        <div class="pl-slot rv is-lead" data-slot="lead">
-          <ProjectCard project={lead} lead={true} />
-        </div>
-      )}
-      {rest.map((p) => (
-        <div class="pl-slot rv s3"><ProjectCard project={p} span={3} /></div>
-      ))}
+
+    <!-- A depth stack (after React Bits' DepthCarousel, ported to plain JS in
+         cards.js): the focused project in front, the next ones receding
+         behind it to the right, darker and softer the further back they sit.
+         Without the script the cards simply sit in a row and scroll. -->
+    <div class="pl-car" data-carousel tabindex="0" role="group"
+         aria-roledescription="carousel" aria-label="RWD projects">
+      <div class="pl-car-stage">
+        {carousel.map((p, i) => (
+          <div class="pl-car-item" aria-roledescription="slide"
+               aria-label={`${i + 1} of ${carousel.length}: ${p.name}`}>
+            <ProjectCard project={p} />
+            <span class="pl-car-tint" aria-hidden="true"></span>
+          </div>
+        ))}
+      </div>
+      <!-- Previous at the start of the card area, in the gap between the words
+           and the stack; next at the far end. -->
+      <button type="button" class="pl-car-btn is-prev" data-car="prev" aria-label="Previous project">
+        <svg viewBox="0 0 30 16" aria-hidden="true"><path d="M30 8H3M9 2 3 8l6 6"/></svg>
+      </button>
+      <button type="button" class="pl-car-btn is-next" data-car="next" aria-label="Next project">
+        <svg viewBox="0 0 30 16" aria-hidden="true"><path d="M0 8h27M21 2l6 6-6 6"/></svg>
+      </button>
+      <div class="pl-car-ctrl">
+        <p class="pl-car-count"><b data-car-now>01</b> / {String(carousel.length).padStart(2, '0')}</p>
+      </div>
     </div>
   </section>
 
   <Chairman />
   <Why />
 
-  <section class="block rwd-cards" style="padding-top:0">
-    <div class="block-head rv">
-      <div>
-        <div class="eyebrow"><span class="dots"><i></i><i></i></span> Delivered</div>
-        <h2>Completed Landmarks</h2>
-      </div>
-      <a class="btn btn-dark" href="/projects/">View All Projects</a>
-    </div>
-    <div class="pl-grid">
-      {featured.map((p) => (
-        <div class="pl-slot rv"><ProjectCard project={p} /></div>
-      ))}
-    </div>
-  </section>
 
   <div class="band-dark">
     <section class="block">
@@ -141,7 +157,7 @@ const schema = [{
           <div class="testi rv">
             <p class="q">{t.quote}</p>
             <div class="who">
-              <span class="dots"><i></i><i></i></span>
+              <span class="dash" aria-hidden="true">-</span>
               <div><div class="nm">{t.name}</div><div class="pj">{t.project}</div></div>
             </div>
           </div>
@@ -165,7 +181,6 @@ const schema = [{
     <script type="application/json" id="tn-data" set:html={JSON.stringify(pins)}></script>
   </section>
 
-  <Land />
   <Close />
 </section>
 
@@ -184,4 +199,6 @@ const schema = [{
 <script src="/assets/js/alive.js" is:inline></script>
 <script src="/assets/js/hero.js" is:inline></script>
 <script src="/assets/js/footprint.js" is:inline></script>
+<script src="/assets/js/cards.js" is:inline></script>
+<script src="/assets/js/why.js" is:inline></script>
 </Base>

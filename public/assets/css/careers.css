@@ -17,8 +17,8 @@
   --ink-1:#100F0E;
   --rule:rgba(16,15,14,.14);
   --mute:#6C6860;
-  --lux:'Playfair Display',Georgia,serif;
-  --lux-sans:'Jost','Archivo',sans-serif;
+  --lux:var(--rwd-serif);
+  --lux-sans:var(--rwd-sans);
 }
 
 /* The head holds its place while the five pass it — the same device the

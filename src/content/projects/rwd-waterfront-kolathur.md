@@ -9,7 +9,6 @@ geo: { lat: 13.1451368, lng: 80.2046961 }
 
 tagline: More room for life, in a connected Kolathur address.
 spec: 2, 3 & 4 BHK · 229 Apartments
-price: Price on Request
 rera: TN/29/BUILDING/0203/2023
 
 seoTitle: RWD Waterfront — 2, 3 & 4 BHK Apartments in Kolathur, Chennai

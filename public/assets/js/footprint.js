@@ -44,7 +44,7 @@
     '<p class="tn-cap-eyebrow"><span class="dots"><i></i><i></i></span>Chennai footprint</p>' +
     '<h2>Covering the length and breadth of Chennai.</h2>' +
     '<p class="tn-cap-text">From central Chennai to fast-growing western, northern and southern ' +
-    'corridors, RWD has built across neighbourhoods with different needs, price points and ' +
+    'corridors, RWD has built across neighbourhoods with different needs and ' +
     'lifestyles.</p>' +
     '<p class="tn-cap-count">' + built + ' projects delivered or under way · ' + soon +
     ' coming soon</p></article>';
@@ -65,14 +65,13 @@
     '<svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true">' +
     '<path class="tn-ring" d="M5.78 27.32A17 17 0 1 1 34.22 27.32L20 49Z"/>' +
     '<path class="tn-body" d="M8.01 25.61A14.2 14.2 0 1 1 31.99 25.61L20 44.5Z"/>' +
-    '<circle class="tn-dot-g" cx="17.2" cy="13" r="2"/>' +
-    '<circle class="tn-dot-b" cx="22.8" cy="13" r="2"/>' +
-    '<text class="tn-word" x="20" y="25" text-anchor="middle"' +
-    ' textLength="20" lengthAdjust="spacingAndGlyphs">RWD</text></svg>';
+    /* The logo artwork itself, centred on the disc (centre 20,18; r 14.2). */
+    '<image href="/assets/media/brand/rwd-mark.png" x="8.5" y="13.4"' +
+    ' width="23" height="9.24" preserveAspectRatio="xMidYMid meet"/></svg>';
 
   var icon = function (p) {
     return L.divIcon({
-      className: 'tn-marker ' + (p.soon ? 'is-soon' : 'is-built'),
+      className: 'tn-marker ' + (p.soon ? 'is-soon' : p.status === 'ongoing' ? 'is-ongoing' : 'is-built'),
       html: TN_PIN,
       iconSize: [40, 50],
       iconAnchor: [20 - p.dx, 49],
@@ -108,7 +107,7 @@
   var card = function (p) {
     return '<div class="tn-card">' +
       '<div class="tn-card-media">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : mark(p)) +
-        '<span class="tn-card-tag' + (p.soon ? ' is-soon' : '') + '"><i></i>' +
+        '<span class="tn-card-tag ' + (p.soon ? 'is-soon' : p.status === 'ongoing' ? 'is-ongoing' : 'is-built') + '"><i></i>' +
         (p.soon ? 'Coming soon' : STATUS[p.status] || '') + '</span></div>' +
       '<div class="tn-card-body">' +
         '<p class="tn-card-loc">' + esc(p.place) + '</p>' +

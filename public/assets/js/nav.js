@@ -39,6 +39,8 @@
     group.classList.toggle('open', open);
     var btn = group.querySelector('.subtoggle');
     if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    /* The Projects panel always reopens on its groups. */
+    if (!open && drill && group.contains(drill)) view('root');
   }
 
   function closeAll(except) {
@@ -62,6 +64,53 @@
       if (e.target.closest('a')) setSub(group, false);
     });
   });
+
+  /* ---- Projects: groups, then a column to their right -------------------
+     The panel opens on its three groups. A group opens its projects in a
+     column beside them. It always reopens on the groups alone — closing by
+     click, Escape or the pointer leaving all put it back.
+  ---------------------------------------------------------------------- */
+
+  var drill = nav.querySelector('.sub-drill');
+
+  function view(name, focusEl) {
+    if (!drill) return;
+    drill.setAttribute('data-view', name);
+    [].forEach.call(drill.querySelectorAll('.drill-go'), function (b) {
+      b.setAttribute('aria-expanded', b.getAttribute('data-go') === name ? 'true' : 'false');
+    });
+    if (focusEl) focusEl.focus();
+  }
+
+  if (drill) {
+    drill.addEventListener('click', function (e) {
+      var go = e.target.closest('.drill-go');
+      var back = e.target.closest('.drill-back');
+      if (!go && !back) return;
+      /* Keep the click from reaching the toggle's outside-click close. */
+      e.stopPropagation();
+      if (go) {
+        /* The same group again closes its column; another swaps it. Keyboard
+           users land on the first project in the column they opened. */
+        var name = go.getAttribute('data-go');
+        if (drill.getAttribute('data-view') === name) { view('root'); return; }
+        view(name, e.detail === 0
+          ? drill.querySelector('[data-pane="' + name + '"] a') : null);
+      } else {
+        var from = drill.getAttribute('data-view');
+        view('root', drill.querySelector('.drill-go[data-go="' + from + '"]'));
+      }
+    });
+
+    var group = drill.closest('.has-sub');
+    /* Hover opens the panel on a fine pointer, so leaving it is a close. A
+       short delay lets the reset happen after the fade, not during it. */
+    group.addEventListener('mouseleave', function () {
+      setTimeout(function () {
+        if (!group.classList.contains('open') && !group.matches(':hover')) view('root');
+      }, 220);
+    });
+  }
 
   document.addEventListener('click', function (e) {
     if (!nav.contains(e.target)) closeAll(null);

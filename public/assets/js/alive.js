@@ -87,8 +87,12 @@
      building settles before the camera starts to breathe. */
   var FX = 6, FY = 4, FK = 0.014;
 
+  /* Off: the float read as the picture wandering rather than as a camera.
+     true brings it back. */
+  var HANDHELD = false;
+
   function handheld() {
-    if (still) return;
+    if (still || !HANDHELD) return;
     var t0 = 0;
     function step(now) {
       if (!t0) t0 = now;
