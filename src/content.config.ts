@@ -82,7 +82,9 @@ const projects = defineCollection({
     /* Brief §08.9: landmarks grouped and with drive times, not a flat list. */
     nearby: z.array(z.object({
       group: z.enum(['Employment', 'Education', 'Healthcare', 'Retail', 'Transit']),
-      items: z.array(z.object({ name: z.string(), mins: z.number().optional() })),
+      /* Brochures print distance ("2.4 km") at least as often as drive
+         time, and the two are not interchangeable, so each has its own field. */
+      items: z.array(z.object({ name: z.string(), mins: z.number().optional(), distance: z.string().optional() })),
     })).default([]),
     /* Brief §08.13: 8-12 real buyer questions. Also feeds FAQPage JSON-LD,
        which is what wins the expandable answers in Google results. */

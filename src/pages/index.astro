@@ -1,4 +1,5 @@
 ---
+import { v } from '../lib/asset';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Descent from '../components/home/Descent.astro';
@@ -44,7 +45,7 @@ const schema = [{
   foundingDate: '2006',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Level 5, Diamond Dune, #323, Poonamallee High Road, Aminjikarai',
+    streetAddress: 'Level 2, Diamond Dune, #323, Poonamallee High Road, Aminjikarai',
     addressLocality: 'Chennai',
     postalCode: '600029',
     addressRegion: 'Tamil Nadu',
@@ -195,10 +196,10 @@ const schema = [{
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="/assets/js/key3d.js" is:inline></script>
-<script src="/assets/js/alive.js" is:inline></script>
-<script src="/assets/js/hero.js" is:inline></script>
-<script src="/assets/js/footprint.js" is:inline></script>
-<script src="/assets/js/cards.js" is:inline></script>
-<script src="/assets/js/why.js" is:inline></script>
+<script type="module" src={v('/assets/js/key3d.js')} is:inline></script>
+<script src={v('/assets/js/alive.js')} is:inline></script>
+<script src={v('/assets/js/hero.js')} is:inline></script>
+<script src={v('/assets/js/footprint.js')} is:inline></script>
+<script src={v('/assets/js/cards.js')} is:inline></script>
+<script src={v('/assets/js/why.js')} is:inline></script>
 </Base>

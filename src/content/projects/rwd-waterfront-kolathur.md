@@ -9,7 +9,7 @@ geo: { lat: 13.1451368, lng: 80.2046961 }
 
 tagline: More room for life, in a connected Kolathur address.
 spec: 2, 3 & 4 BHK · 229 Apartments
-rera: TN/29/BUILDING/0203/2023
+rera: TN/29/BUILDING/0203/2023 dated 12.05.2023
 
 seoTitle: RWD Waterfront — 2, 3 & 4 BHK Apartments in Kolathur, Chennai
 seoDescription: >-
@@ -23,26 +23,59 @@ specs:
   - ['1046–2185', 'Sq. Ft.']
   - ['2·3·4', 'BHK']
 
-img: https://www.rwd.in/wp-content/uploads/2023/05/E1.jpg
+img: /assets/media/projects/rwd-waterfront-kolathur/front-1600.jpg
 
 gallery:
-  renders:
-    - https://www.rwd.in/wp-content/uploads/2023/05/E1.jpg
-    - https://www.rwd.in/wp-content/uploads/2023/05/E2.jpg
-    - https://www.rwd.in/wp-content/uploads/2023/05/E3.jpg
-    - https://www.rwd.in/wp-content/uploads/2023/05/E4.jpg
-  amenities:
-    - https://www.rwd.in/wp-content/uploads/2023/05/A1.jpg
-    - https://www.rwd.in/wp-content/uploads/2023/05/A2.jpg
   site: []
+  renders:
+  - /assets/media/projects/rwd-waterfront-kolathur/front-1600.jpg
+  - /assets/media/projects/rwd-waterfront-kolathur/aerial-lake-1600.jpg
+  - /assets/media/projects/rwd-waterfront-kolathur/night-lake-1600.jpg
+  - /assets/media/projects/rwd-waterfront-kolathur/blocks-bc-1600.jpg
+  - /assets/media/projects/rwd-waterfront-kolathur/blocks-ab-1600.jpg
+  - /assets/media/projects/rwd-waterfront-kolathur/clubhouse-1600.jpg
+  - /assets/media/projects/rwd-waterfront-kolathur/pool-1600.jpg
+  amenities: []
 
 plans:
-  - { label: 'Floor Plan 01', img: 'https://www.rwd.in/wp-content/uploads/2023/05/F1.jpg' }
-  - { label: 'Floor Plan 02', img: 'https://www.rwd.in/wp-content/uploads/2023/05/F2.jpg' }
-  - { label: 'Block A', img: 'https://www.rwd.in/wp-content/uploads/2023/05/AF1.jpg' }
-  - { label: 'Block A2', img: 'https://www.rwd.in/wp-content/uploads/2023/05/A2F1.jpg' }
-  - { label: 'Block B', img: 'https://www.rwd.in/wp-content/uploads/2023/05/BF1.jpg' }
-  - { label: 'Block C', img: 'https://www.rwd.in/wp-content/uploads/2023/05/CF1.jpg' }
+- label: Site cum Stilt Plan
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-site-stilt.jpg
+- label: Site cum Typical Floor Plan
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-site-typical.jpg
+- label: Block A Typical Floor Plan
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-block-a.jpg
+  config: 2 BHK
+  area: 1046 / 1047 sq. ft.
+- label: 2BHK + 2T – 1046 sq. ft.
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-2bhk-1046.jpg
+  config: 2 BHK + 2T
+  area: 1046 sq. ft.
+- label: Block B Typical Floor Plan
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-block-b.jpg
+  config: 3 BHK / 4 BHK
+  area: 1544–2185 sq. ft.
+- label: Block C Typical Floor Plan
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-block-c.jpg
+  config: 3 BHK
+  area: 1568–1703 sq. ft.
+- label: 3BHK + 3T – 1545 sq. ft.
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-3bhk-1545.jpg
+  config: 3 BHK + 3T
+  area: 1545 sq. ft.
+- label: 3BHK + 3T – 1593 sq. ft.
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-3bhk-1593.jpg
+  config: 3 BHK + 3T
+  area: 1593 sq. ft.
+- label: 3BHK + 3T – 1703 sq. ft.
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-3bhk-1703.jpg
+  config: 3 BHK + 3T
+  area: 1703 sq. ft.
+- label: 4BHK + 3T – 2185 sq. ft.
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-4bhk-2185.jpg
+  config: 4 BHK + 3T
+  area: 2185 sq. ft.
+- label: Outdoor amenities plan
+  img: /assets/media/projects/rwd-waterfront-kolathur/plan-outdoor-amenities.jpg
 
 videos:
   - { id: '9yLOt7QLNys', label: 'Virtual Tour' }
@@ -58,26 +91,87 @@ reasons:
   - 2.36 acres for 229 homes, which leaves the common areas and landscape genuinely usable.
 
 amenities:
-  - group: Wellness
-    items: ['Swimming Pool', 'Gymnasium', 'Yoga / Meditation Room']
-  - group: Sports
-    items: ['Nets Cricket', 'Jogging Track']
-  - group: Community
-    items: ['Multipurpose Hall', 'AV Room', 'Indoor Games Room', 'Café']
-  - group: Landscape
-    items: ['Landscaped Garden']
-  - group: Safety
-    items: ['CCTV & Biometric Access']
-  - group: Convenience
-    items: ['Wi-Fi Zones', 'Solar Panels']
+- group: Wellness
+  items:
+  - Swimming pool with change room
+  - Gymnasium (indoor gym)
+  - Outdoor gym area
+  - Yoga room
+  - Outdoor yoga deck
+  - Meditation area
+  - Jogging track
+- group: Sports
+  items:
+  - Half basket ball court
+  - Amphitheatre stage cum basket ball court
+  - Cricket practice net
+  - Rock climbing play area
+  - Table tennis
+  - Chess
+  - Indoor games
+- group: Kids
+  items:
+  - Children's play area
+  - Sandpit
+  - Trampoline
+- group: Community
+  items:
+  - World class club house
+  - Multipurpose hall
+  - AV room
+  - Amphitheatre
+- group: Convenience
+  items:
+  - Convenio store
+  - 100% power back up for common area
+  - 800/1000 watts backup for apartments
+  - Fire sump & domestic sump
+  - STP
+  - WTP
+- group: Landscape
+  items:
+  - Landscaped garden with amenities
+  - Arrival court with pergola
+  - Seating under the tree
+  - Raised platform for sitting
+  - Sitting area
+  - Hedges
+  - Basket weave pavement
+  - Mexican carpet grass
+- group: Safety
+  items:
+  - Branded lifts with Auto Rescue Device
 
 nearby:
-  - group: Transit
-    items: [{ name: 'Perambur Railway Station' }, { name: 'Retteri Junction' }]
-  - group: Employment
-    items: [{ name: 'Ambattur Industrial Estate' }, { name: 'Padi Industrial Area' }]
-  - group: Retail
-    items: [{ name: 'Anna Nagar' }]
+- group: Education
+  items:
+  - name: Narayana E-Techno School
+  - name: Velammal School
+  - name: Green Field Chennai International School
+- group: Healthcare
+  items:
+  - name: Prashanth Super Speciality Hospital
+  - name: Government Hospital
+  - name: DRJ Hospital
+- group: Retail
+  items:
+  - name: Annai Super Market
+  - name: Reliance Market
+  - name: Vasanth & Co
+  - name: The Legend Saravana Store
+  - name: Kolathur Fish Market
+- group: Transit
+  items:
+  - name: Madhavaram Mofussil Bus Terminus (MMBT)
+  - name: Metro Train
+  - name: Madhavaram Ring Road
+  - name: National Highway 716
+  - name: Perambur Red Hills High Road
+  - name: 100 Feet Road
+  - name: Guntur Chennai High Road
+  - name: Chennai RTO (North)
+  - name: Anna Nagar
+    mins: 10
 
 faqs:
   - q: What configurations are available at RWD Waterfront?
@@ -93,11 +187,6 @@ faqs:
   - q: How do I book a site visit?
     a: Use the enquiry form on this page, call the sales desk on 044 4009 4009, or message us on WhatsApp.
 
-availability:
-  - { config: '2 BHK', area: '1046–1210 sq. ft.', state: 'available' }
-  - { config: '3 BHK', area: '1340–1620 sq. ft.', state: 'available' }
-  - { config: '4 BHK', area: '1890–2185 sq. ft.', state: 'few-left' }
-
 construction:
   - { month: '2026-08', milestone: 'Structural work in progress', gated: true }
   - { month: '2026-05', milestone: 'Superstructure — upper floors', gated: true }
@@ -108,10 +197,44 @@ construction:
 # the drive-time landmarks are structure, not confirmed fact — RWD supplies
 # the real values. Removing an id from this list is what publishes it.
 provisional:
-  - availability
-  - construction
-  - nearby
-  - specifications
+- construction
+thumb: /assets/media/projects/rwd-waterfront-kolathur/front-800.jpg
+specifications:
+- head: Structure
+  body: RCC framed structure
+- head: Masonry
+  body: 200 mm and 100 mm thick wall – Light Weight Blocks
+- head: Plastering
+  body: 'Internal: Cement plastering / Gypsum plastering · External: Waterproof cement plastering'
+- head: Joinery
+  body: 'Main door: Teak wood frame with veneer flush shutter · Bedroom doors: Ghana / Equivalent frames
+    with laminated flush shutter · Toilet door: Ghana / Equivalent frames with laminated flush shutters
+    · Balcony French door: UPVC sliding two track · Windows: UPVC sliding windows, two track (no grills)
+    · Ventilators: Aluminium / UPVC frame with glass louvers (no grills)'
+- head: Flooring
+  body: 'Living, foyer, dining: 800 mm x 800 mm vitrified tile · Bedrooms: 800 mm x 800 mm vitrified tile
+    · Kitchen: 800 mm x 800 mm vitrified tile · Master bathroom: 600 mm x 600 mm vitrified tiles, ceramic
+    tiles for walls · Other bathroom: 600 mm x 600 mm vitrified tiles, ceramic tiles for walls · Utility
+    room: Anti-skid tiles · Balcony: Anti-skid tiles · Kitchen finishes: Wall tiling (dadoing) up to 2''0"
+    from kitchen counter; counter – 20 mm thick black granite with edge nosing · Staircase & common areas:
+    Kota stone / Granite / MS hand rail · Stilt floor: Screed concrete · Driveway: Paver block · Balcony:
+    MS hand rail with paint finish'
+- head: Plumbing & Sanitary
+  body: 'Pipes: UPVC / CPVC / as per IS · Master toilet: Hindware / Equivalent · Other toilet: Hindware
+    / Equivalent · CP fittings: Jaguar / Equivalent · Provision: Provision for geyser & washing machine
+    · Toilet ceiling: Grid type ceiling with LED two lights · Kitchen counter: Black top granite with
+    L angle support'
+- head: Painting
+  body: 'Ceiling: Two coat putty + emulsion paint · Internal: Emulsion paint with putty · External: Weather
+    proof paint'
+- head: Electrical
+  body: 'Internal: 3 phase supply & AC provision in all rooms – bedrooms & in living/dining · ISI brand
+    pipes · TV point in all bedrooms & in living · Switches: Anchor / GreatWhite'
+- head: Elevators
+  body: Branded lifts with Auto Rescue Device – Johnson / Kone
+downloads:
+- label: Brochure
+  file: /assets/downloads/rwd-waterfront-kolathur-brochure.pdf
 ---
 
 RWD Waterfront brings contemporary apartment living to Kolathur, combining

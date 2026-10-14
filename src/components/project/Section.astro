@@ -5,6 +5,6 @@ interface Props { id: string; label: string }
 const { id, label } = Astro.props;
 ---
 <section class="pj-sec" id={`s-${id}`}>
-  <div class="pj-rule"><span set:html={label} /><i></i></div>
+  <div class="pj-rule"><h2><span set:html={label} /></h2><i></i></div>
   <slot />
 </section>

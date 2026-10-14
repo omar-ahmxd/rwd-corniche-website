@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import LegalPage from '../../components/LegalPage.astro';
+import { projectHref } from '../../lib/urls';
+
+/* Built from the projects collection, so a registration added to a project's
+   markdown appears here on the next build and the two can never disagree. */
+const order = { ongoing: 0, upcoming: 1, completed: 2 } as const;
+const rows = (await getCollection('projects'))
+  .map((e) => e.data)
+  .filter((p) => p.rera)
+  .sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name));
+const statusLabel = { ongoing: 'Now selling', upcoming: 'Coming soon', completed: 'Delivered' };
+---
+<LegalPage
+  title="RERA Registrations | RWD Chennai"
+  description="Tamil Nadu RERA registration numbers for RWD projects, with a link to verify each one on the TN RERA portal."
+  h1="RERA registrations"
+  lede="The Tamil Nadu RERA registration for each RWD project that carries one. Verify any of them on the regulator's own portal."
+  updated="2026-10-14"
+  here="rera"
+>
+  <h2 id="list">Registered projects</h2>
+  <table class="lg-table">
+    <thead><tr><th>Project</th><th>Location</th><th>Status</th><th>Registration</th></tr></thead>
+    <tbody>
+      {rows.map((p) => (
+        <tr>
+          <td><a href={projectHref(p)}>{p.name}</a></td>
+          <td>{p.loc}</td>
+          <td>{statusLabel[p.status]}</td>
+          <td>{p.rera}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="verify">Verifying a registration</h2>
+  <p>Search for the registration number on the Tamil Nadu Real Estate Regulatory Authority's
+    portal at <a href="https://rera.tn.gov.in/" target="_blank" rel="noopener">rera.tn.gov.in</a>.
+    The portal is the authoritative record of a project's registration, its approved plans
+    and its declared completion date.</p>
+  <p>Projects completed before RERA came into force, or not required to register, are not
+    listed here. If you need the registration or approval details of any RWD project, call
+    <a href="tel:+914440094009">044 4009 4009</a>.</p>
+</LegalPage>

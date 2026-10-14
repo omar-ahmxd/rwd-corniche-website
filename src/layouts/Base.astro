@@ -1,4 +1,5 @@
 ---
+import { v } from '../lib/asset';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -73,18 +74,21 @@ const ogImage = new URL(image, Astro.site).href;
   rel="stylesheet"
 />
 
-<link rel="stylesheet" href="/assets/css/shell.css" />
+<link rel="stylesheet" href={v('/assets/css/shell.css')} />
 <!-- The shared chrome: header, Projects panel, footer, action bar, page
      heroes, project sheet, contact forms, label scale, brand lockup. Sits in
      the slot hero.css used to occupy, so the cascade resolves as it always
      did — and every page gets it, which is what the hash-router site was
      silently relying on. -->
-<link rel="stylesheet" href="/assets/css/site.css" />
-{css.map((href) => <link rel="stylesheet" href={href} />)}
+<link rel="stylesheet" href={v('/assets/css/site.css')} />
+{css.map((href) => <link rel="stylesheet" href={v(href)} />)}
 <!-- Last of the shell: the header, the Projects panel, the drawer and the
      phone action bar. Scoped to body>header and those two bars, so it reaches
      no content and can safely sit after the page's own sheet. -->
-<link rel="stylesheet" href="/assets/css/chrome.css" />
+<link rel="stylesheet" href={v('/assets/css/chrome.css')} />
+<!-- The footer legal row and the privacy line under every form. -->
+<link rel="stylesheet" href={v('/assets/css/legal-ui.css')} />
+<link rel="stylesheet" href={v('/assets/css/flipbook.css')} />
 
 {schema.map((block) => (
   <script type="application/ld+json" set:html={JSON.stringify(block)} />
@@ -128,7 +132,8 @@ const ogImage = new URL(image, Astro.site).href;
   <a href="/enquiry/" class="enquire-tab">Enquire Now</a>
 )}
 
-<script src="/assets/js/nav.js" is:inline></script>
-<script src="/assets/js/reveal.js" is:inline></script>
+<script src={v('/assets/js/nav.js')} is:inline></script>
+<script src={v('/assets/js/reveal.js')} is:inline></script>
+<script src={v('/assets/js/flipbook.js')} is:inline></script>
 </body>
 </html>

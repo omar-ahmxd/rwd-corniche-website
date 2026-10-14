@@ -80,13 +80,13 @@
 }
 #page-projects .pl-eyebrow{
   display:flex; align-items:center; gap:12px; margin:0 0 clamp(16px,2.2vh,24px);
-  font:500 11.5px/1 var(--lux-sans); letter-spacing:.26em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.26em; text-transform:uppercase;
   color:var(--gold-lt);
 }
 #page-projects .pl-eyebrow .dots i{ width:6px; height:6px }
 #page-projects .pl-hero h1{
   margin:0; max-width:15ch;
-  font:400 clamp(40px,5.6vw,86px)/1 var(--lux);
+  font:400 clamp(46px,7.4vw,106px)/1 var(--lux);
   letter-spacing:-.018em; color:var(--paper-i); text-wrap:balance;
   text-shadow:0 2px 30px rgba(0,0,0,.35);
 }
@@ -94,7 +94,7 @@
 #page-projects .pl-lede{
   margin:clamp(18px,2.4vh,26px) 0 0; max-width:50ch;
   padding-left:20px; border-left:1px solid var(--gold);
-  font:300 clamp(14.5px,1.1vw,16.5px)/1.75 var(--lux-sans);
+  font:400 clamp(16px,1.2vw,17.5px)/1.75 var(--lux-sans);
   color:rgba(244,241,234,.82);
 }
 
@@ -106,17 +106,17 @@
 }
 #page-projects .pl-figs div{ display:grid; gap:5px }
 #page-projects .pl-figs b{
-  font:400 clamp(26px,2.7vw,40px)/1 var(--lux); color:var(--paper-i);
+  font:400 clamp(32px,3.4vw,50px)/1 var(--lux); color:var(--paper-i);
   font-variant-numeric:tabular-nums;
 }
 #page-projects .pl-figs span{
-  font:500 10px/1 var(--lux-sans); letter-spacing:.17em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.17em; text-transform:uppercase;
   color:var(--gold-lt);
 }
 #page-projects .pl-hero-cap{
   position:absolute; right:clamp(16px,3vw,32px); bottom:clamp(14px,2vh,20px);
   margin:0;
-  font:500 9.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
   color:rgba(244,241,234,.5);
 }
 
@@ -126,68 +126,73 @@
 }
 
 /* ---- Filter ------------------------------------------------------------
-   A hairline bar that stays under the header while the list scrolls past it,
-   so the controls are reachable at card two hundred as well as card one. */
+   A white panel of its own, floating over the page: a labelled field per
+   filter, and "Clear filters" once anything is
+   set. Sticky under the header on a desktop so the controls stay to hand;
+   on a phone it stays where it is, since stacked it would cover the list. */
 #page-projects .pl-filter{
   position:sticky; top:var(--hdr); z-index:30;
-  background:rgba(243,240,233,.93);
-  -webkit-backdrop-filter:blur(14px) saturate(1.4);
-          backdrop-filter:blur(14px) saturate(1.4);
-  border-block:1px solid var(--rule);
+  padding:16px clamp(24px,3.4vw,52px); background:linear-gradient(var(--bone) 70%, transparent);
 }
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  #page-projects .pl-filter{ background:var(--bone) }
-}
+/* .pl-in's own gutter moves to .pl-filter above, so the panel lines up with
+   the cards below it and keeps clear of a phone's edges. */
 #page-projects .pl-filter-in{
-  display:flex; flex-wrap:wrap; align-items:center; gap:clamp(14px,2vw,30px);
-  padding-block:clamp(13px,1.8vh,18px);
+  max-width:calc(1320px - 104px); margin:0 auto; box-sizing:border-box;
+  display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px 22px;
+  padding:18px clamp(18px,2vw,28px) 20px; background:#fff;
+  border:1px solid var(--rule); border-radius:18px;
+  box-shadow:0 12px 34px rgba(43,33,26,.10);
 }
-#page-projects .pl-filter label{ display:flex; align-items:center; gap:10px }
+#page-projects .pl-filter label{ display:flex; flex-direction:column; gap:8px; flex:1 1 200px }
 #page-projects .pl-filter label > span{
-  font:500 10.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
-  color:var(--mute); white-space:nowrap;
+  font:700 16px/1 var(--lux-sans); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--gold-deep,#8A6B3C); white-space:nowrap;
 }
-/* Underlined, not boxed — the same hairline logic as the rest of the page. */
 #page-projects .pl-filter select{
-  appearance:none; -webkit-appearance:none;
-  padding:6px 26px 6px 0; border:0; border-bottom:1px solid var(--rule);
-  background:transparent url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23B08D57' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right center/12px;
-  font:400 15px/1.4 var(--lux-sans); color:var(--ink-1);
-  cursor:pointer;
+  appearance:none; -webkit-appearance:none; width:100%;
+  height:52px; padding:0 44px 0 16px;
+  border:1px solid var(--rule); border-radius:12px;
+  background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238A6B3C' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center/14px;
+  font:600 17px/1 var(--lux-sans); color:var(--ink-1);
+  cursor:pointer; transition:border-color .2s ease, box-shadow .2s ease;
 }
-#page-projects .pl-filter select:hover{ border-bottom-color:var(--gold) }
-#page-projects .pl-filter select:focus-visible{ outline:2px solid var(--gold); outline-offset:3px }
-#page-projects .pl-count{
-  margin:0 0 0 auto;
-  font:500 11px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
-  color:var(--mute);
+#page-projects .pl-filter select:hover{ border-color:var(--gold) }
+#page-projects .pl-filter select.set{ border-color:var(--ink-1); box-shadow:inset 0 0 0 1px var(--ink-1) }
+#page-projects .pl-filter select:focus-visible{ outline:2px solid var(--gold); outline-offset:2px }
+#page-projects .pl-clear{
+  height:52px; padding:0 18px; border:0; border-radius:12px; cursor:pointer;
+  background:var(--bone-2,#ECE6DA); color:var(--ink-1); font:600 16px/1 var(--lux-sans);
 }
-#page-projects .pl-count b{
-  font:400 19px/1 var(--lux); color:var(--ink-1);
-  font-variant-numeric:tabular-nums; margin-right:7px;
-}
+#page-projects .pl-clear[hidden]{ display:none }
+#page-projects .pl-clear:hover{ background:var(--ink-1); color:#fff }
 @media (max-width:720px){
-  #page-projects .pl-count{ margin-left:0; width:100% }
+  #page-projects .pl-filter{ position:static; background:none }
+  #page-projects .pl-group-head{ flex-wrap:wrap; row-gap:12px }
+  #page-projects .pl-group-head p{ margin-left:0; flex-basis:100% }
+  #page-projects .pl-filter label{ max-width:none; flex-basis:100% }
 }
 
 /* ---- Group heads -------------------------------------------------------- */
 #page-projects .pl-group{ padding-block:clamp(48px,7vh,86px) 0 }
 #page-projects .pl-group[hidden]{ display:none }
 #page-projects .pl-group-head{
-  display:flex; align-items:baseline; gap:clamp(14px,2vw,24px);
+  display:flex; align-items:center; gap:clamp(16px,2vw,28px);
   margin-bottom:clamp(26px,3.6vh,40px);
   padding-bottom:16px; border-bottom:1px solid var(--rule);
 }
+/* The group number as large as the title beside it, in gold, set off by a rule. */
 #page-projects .pl-group-n{
-  font:500 11px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold);
+  padding-right:clamp(16px,2vw,28px); border-right:2px solid var(--gold);
+  font:600 clamp(40px,4.2vw,62px)/1 var(--lux); letter-spacing:0; color:var(--gold);
+  font-variant-numeric:lining-nums tabular-nums;
 }
 #page-projects .pl-group-head h2{
-  margin:0; font:400 clamp(22px,2.4vw,34px)/1.1 var(--lux); color:var(--ink-1);
+  margin:0; font:400 clamp(32px,3.6vw,52px)/1.1 var(--lux); color:var(--ink-1);
 }
 #page-projects .pl-group-head p{
   margin:0 0 0 auto;
-  font:500 10.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
-  color:var(--mute); white-space:nowrap;
+  font:600 17px/1 var(--lux-sans); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-1); white-space:nowrap;
 }
 
 /* ---- Coming soon --------------------------------------------------------
@@ -213,17 +218,17 @@
   padding:16px 0; border-bottom:1px solid var(--rule-i);
 }
 #page-projects .pl-soon-list b{
-  font:400 17px/1.3 var(--lux); color:var(--paper-i); font-weight:400;
+  font:400 20px/1.3 var(--lux); color:var(--paper-i); font-weight:400;
 }
 #page-projects .pl-soon-list span{
-  font:500 10px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
   color:var(--gold-lt); white-space:nowrap;
 }
 
 /* ---- Empty state -------------------------------------------------------- */
 #page-projects .pl-empty{
   padding:clamp(56px,9vh,110px) 0; text-align:center;
-  font:300 17px/1.7 var(--lux-sans); color:var(--mute);
+  font:400 17px/1.7 var(--lux-sans); color:var(--mute);
 }
 #page-projects .pl-empty button{
   margin-left:10px; padding:0 0 3px; background:none; border:0;
@@ -238,7 +243,7 @@
 }
 #page-projects .pl-close h2{
   margin:0 auto; max-width:18ch;
-  font:400 clamp(27px,3.4vw,50px)/1.12 var(--lux); color:var(--ink-1);
+  font:400 clamp(32px,4vw,58px)/1.12 var(--lux); color:var(--ink-1);
 }
 #page-projects .pl-close h2 em{ font-style:italic; color:var(--gold) }
 #page-projects .pl-close-act{
@@ -255,7 +260,7 @@
 #page-projects .btn{
   display:inline-flex; align-items:center; justify-content:center;
   padding:16px 32px; border:1px solid transparent;
-  font:500 11px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
   transition:background .3s, border-color .3s, color .3s;
 }
 #page-projects .btn-solid{ background:var(--ink-1); color:var(--paper-i); border-color:var(--ink-1) }

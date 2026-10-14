@@ -1,156 +1,102 @@
 # Deploying the RWD site
 
-Static site. No build step, no dependencies, no server code. Upload the folder
-and it works.
+Astro 5, static by default, on Vercel. Every marketing page is prerendered to
+real HTML at a real URL; the only server code is the lead endpoint
+(`src/pages/api/lead.ts`), which Vercel runs as a function.
 
 ```
-index.html                    the whole site — markup, styles, router, project data
-assets/css/hero.css           everything the scroll hero and the redesigned pages add
-assets/js/hero.js             the frame scrubber, preloader and opening auto-scroll
-assets/js/nav.js              header states and the Projects dropdown
-assets/js/reveal.js           fade-ins and the counting stat band
-assets/media/frames.json      manifest — filename, byte size, clip boundaries
-assets/media/frames/          181 WebP plates, 1928x1072, 55 MB
-assets/media/habib.jpg        chairman portrait, pre-squared to 601x601
-_headers                      cache rules (Netlify, Cloudflare Pages)
-netlify.toml / vercel.json    host config
-.nojekyll                     stops GitHub Pages running Jekyll over it
-robots.txt
-serve.cmd / serve.sh          local preview
+src/content/projects/*.md   one file per project — the data every project page,
+                            card, map pin, header menu and the RERA page read
+src/content.config.ts       the schema those files are checked against at build
+src/pages/                  one file per route; projects/[slug].astro is the
+                            project sheet, legal/ the five legal pages
+src/pages/api/lead.ts       the one endpoint every form posts to
+src/components/             header, footer, cards, legal page shell
+src/data/                   coming-soon list, testimonials
+public/assets/css, js       the stylesheets and scripts, unbundled
+public/assets/media/        images; projects/<slug>/ holds each project's own
+public/assets/downloads/    brochures and master layouts, served as-is
 ```
 
-Working files — screenshots, the source artifact, the client brief, backups —
-live in `../rwd-source/` and are deliberately **outside** this folder, because a
-drag-and-drop deploy uploads everything in the publish root regardless of
-`.gitignore`.
-
-## Preview locally
-
-Must be served over http. Opening `index.html` from the filesystem blocks the
-manifest fetch, and the page will say so rather than sitting blank.
+## Run it locally
 
 ```bash
-python -m http.server 8123     # http://localhost:8123
+npm ci
+npm run dev        # http://localhost:4321
+npm run build      # what Vercel runs; fails on any project file that breaks the schema
+npx astro check    # type check — run it before pushing
 ```
 
-Windows: double-click `serve.cmd`.
+Node 22 is what Vercel uses. A newer local Node builds fine with a warning.
 
 ## Deploy
 
-**Netlify** — drag the folder onto app.netlify.com/drop, or `netlify deploy --prod --dir .`
-Reads `netlify.toml` and `_headers` automatically.
+`vercel --prod` from this folder, or push to the connected branch. Vercel
+detects Astro; `vercel.json` adds the headers below.
 
-**Vercel** — `vercel --prod` from this folder. Reads `vercel.json`.
+### Environment variables (Vercel → Settings → Environment Variables)
 
-**Cloudflare Pages** — connect the repo, leave the build command empty, output
-directory `/`. Reads `_headers`.
+See `.env.example`. With none set, every form answers 503 and tells the
+visitor to call — it never pretends a lead was sent.
 
-**GitHub Pages** — push and enable Pages on the branch root. `.nojekyll` is
-already here.
-
-## Cache rules matter more than usual here
-
-55 MB of it is 181 immutable files. Set correctly, a returning visitor downloads
-almost nothing.
-
-| path | header |
+| variable | what it does |
 |---|---|
-| `assets/media/frames/*` | `public, max-age=31536000, immutable` |
-| `assets/css/*`, `assets/js/*` | `public, max-age=31536000, immutable` |
-| `assets/media/frames.json` | `public, max-age=3600` |
-| `index.html` | `public, max-age=0, must-revalidate` |
+| `RESEND_API_KEY` | email delivery via resend.com. The sending domain (rwd.in) must be verified in Resend first. |
+| `LEAD_TO` | comma-separated recipients. Default `sales@rwd.in`. |
+| `LEAD_FROM` | default `RWD Website <website@rwd.in>`. |
+| `LEAD_WEBHOOK_URL` | the CRM slot: each lead POSTed as JSON. |
+| `LEAD_WEBHOOK_SECRET` | sent as `Authorization: Bearer …` to the webhook. |
 
-If you ever regenerate frames, either change the filenames or purge the CDN.
+The endpoint's own rate limit is per-instance and best-effort. Add a rate
+limit rule for `/api/lead/` in Vercel's Firewall for the real thing.
 
-## Tuning
+## Cache rules (`vercel.json`)
 
-| what | where | effect |
+| path | header | why |
 |---|---|---|
-| `.track { height }` | `hero.css` | scroll pace. 250vh ≈ 8px per frame. Lower is faster. |
-| `FILM_MS` / `HOLD_MS` / `TEXT_MS` | `hero.js` | the opening auto-scroll: 10s build, 0.55s beat, 2.4s for the headline. |
-| `PHONE_ZOOM_OUT` | `hero.js` | how far a portrait phone pulls back from the plate. |
+| `/assets/media/*` | `max-age=31536000, immutable` | images never change under a filename |
+| `/assets/css/*`, `/assets/js/*` | `max-age=600, must-revalidate` | names carry no version |
+| everything else | `max-age=0, must-revalidate` | pages and downloads |
 
----
+**Because media is immutable, never overwrite an image in place — give the new
+one a new filename.** A returning visitor would otherwise keep the old one for
+a year.
 
-# Before this goes public
+## Editing project content
 
-## 1. Payload — 55 MB, all of it before first paint
+Everything about a project lives in its markdown file's frontmatter.
 
-The preloader waits for every frame, by design: released early, the tower jumps
-between whichever plates have arrived, which reads as a broken page.
+- **Images**: add to `public/assets/media/projects/<slug>/`. Photos are kept
+  at `name-1600.jpg` (gallery, hero) and `name-800.jpg` (cards); plans at
+  `plan-*.jpg`, about 2200px on the long edge so they stay legible full size.
+- **Brochures**: add the PDF to `public/assets/downloads/` and list it under
+  `downloads:`. A label containing "Brochure" also drives the card's Brochure
+  button. Compress large ones first; most RWD brochures arrive at 30–300 MB.
+  Every link to a PDF under `/assets/downloads/` opens in the flip book
+  (`flipbook.js`, with PDF.js and StPageFlip vendored in
+  `public/assets/js/vendor/`); add `download` or `data-noflip` to a link to
+  send it straight to the file instead. Brochures that mix a single cover with
+  double-width spreads have the spreads cut into two pages automatically.
+- **`provisional:`** lists sections whose data RWD has not confirmed. Each
+  prints a "Pending confirmation" note on the page. Removing an id publishes
+  the section as fact.
+- **RERA**: the `rera:` field shows on the project page and is collected onto
+  `/legal/rera/` automatically.
 
-| connection | wait |
-|---|---|
-| good wifi | ~9 s |
-| average 4G | **~38 s** |
-| weak 4G | ~115 s |
+## Cookies and embeds
 
-The brief expects most traffic from WhatsApp, campaigns and search — i.e.
-phones. Thirty-eight seconds loses most of them. **Cut frame count, not
-resolution:** every second frame halves this to ~27 MB and is very hard to see,
-since 90 frames over 250vh is still ~16px of scroll per frame.
+The site sets no cookies and runs no analytics, so there is no cookie banner.
+Google Maps and YouTube frames load directly and set their own cookies; the
+privacy page (`/legal/privacy/#cookies`) names them. Update that section if a
+new third party is added.
 
-## 2. Every project image is hotlinked
+## Before this goes public
 
-80 references to `rwd.in/wp-content/uploads`, plus the Marbella aerial from
-`rwdvistamarbella.in`. They break if either site reorganises, and they put RWD's
-own servers in the critical path. Localise before launch.
-
-Also external: Google Fonts (3 families), 12 Google Maps embeds, 1 YouTube
-embed. The maps and YouTube set cookies — see the cookie-consent gap below.
-
-## 3. The hero film is not an RWD project
-
-The 181 plates are a generic tower in an invented masterplan — eight-lane
-boulevards, an artificial lake, a cricket stadium. The middle third also has a
-known massing defect where the building sheds width as it clads.
-
-The brief is explicit: *"Actual project photography, architectural renders and
-location imagery should dominate. Avoid generic stock."* Indian real-estate
-advertising rules also govern how a project's surroundings may be depicted.
-
-## 4. The proof numbers are disputed
-
-The stat band shows `6,500+ residents · 13.5M sq. ft. · 15+ years · 200+
-projects`, taken from rwd.in. The brief's proof strip says `7,000 families ·
-13.5 million sq. ft. · 100+ completed projects`, and marks all such figures
-**CONFIRM BEFORE GO-LIVE**. Three of the four disagree. Management has to pick.
-
-## 5. vistabliss.in is a parked domain
-
-RWD's own navigation links a *Now Selling* project to a dead site. It returns a
-lander, not a website. It is also the only project on the site with no image,
-because none exists anywhere — not on rwd.in, not on the domain, not in the
-Wayback capture.
-
-## 6. Office address disagrees with itself
-
-| source | address |
-|---|---|
-| rwd.in contact card | Level **2**, Chennai **600029** |
-| rwd.in footer & careers | Level **5**, Chennai **600029** |
-| their Google listing | Level **5**, Chennai **600030** |
-
-The site uses Level 5 / 600029. The map pin will say 600030.
-
-## 7. Still missing against the brief
-
-- **Pages:** Partner with RWD, Customer Zone, Insights
-- **Project template:** specifications, floor-plan filtering, construction
-  updates, downloads/brochure, FAQ, statutory disclaimer, official-website
-  warning
-- **Project cards:** price or "Price on Request", RERA, land size, unit count
-- **Footer legal:** RERA · Privacy · Terms · Disclaimer · **Cookie
-  Preferences** · Official Website Warning — none are links yet, and cookie
-  consent is required given the embeds
-
-## 8. Stale certifications were removed
-
-The About page previously listed ISO 9001:2008, ISO 14001:2004 and OHSAS
-18001:2007. All three are superseded; OHSAS 18001 was withdrawn in 2021. They
-are out until RWD supplies current certificates.
-
----
-
-Production frames, prompts and the anchor set live in the `rwd-img` repo.
-Working files for this build are in `../rwd-source/`.
+1. Set `RESEND_API_KEY` and verify rwd.in in Resend, then send a test lead
+   from each form.
+2. Have RWD's lawyer review the five legal pages under `/legal/`. They are
+   written against what the site actually does, but they are not legal advice,
+   and RWD should name a contact for personal-data requests (currently
+   sales@rwd.in).
+3. Items still waiting on RWD are flagged on the pages themselves as "Pending
+   confirmation"; `grep -rn provisional src/content/projects` lists them.

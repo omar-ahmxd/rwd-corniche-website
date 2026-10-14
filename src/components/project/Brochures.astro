@@ -1,0 +1,56 @@
+---
+/* The project's brochures and layouts, open as a flip book on the page.
+
+   flipbook.js finds [data-flipbook], opens the first file just before the
+   block scrolls into view, and switches file from the tabs. Every file is
+   also one click from a plain download, in the bar and in the row below;
+   without JavaScript the tabs are hidden and that row is all there is. */
+interface Download { label: string; file: string; gated?: boolean }
+interface Props { name: string; slug: string; downloads: Download[] }
+const { name, slug, downloads } = Astro.props;
+const books = downloads.filter((d) => !d.gated && /\.pdf$/i.test(d.file));
+const title = (d: Download) => `${name} — ${d.label}`;
+---
+{books.length > 0 && (
+  <div class="fb-inline" data-flipbook>
+    <div class="fb-bar">
+      {books.length > 1 && (
+        <div class="fb-tabs" role="tablist" aria-label="Choose a brochure">
+          {books.map((d, i) => (
+            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'}
+                    data-fb-file={d.file} data-fb-title={title(d)}>{d.label}</button>
+          ))}
+        </div>
+      )}
+      {books.length === 1 && (
+        <span hidden data-fb-file={books[0].file} data-fb-title={title(books[0])}></span>
+      )}
+      <p class="fb-title">{title(books[0])}</p>
+      <p class="fb-count" aria-live="polite"></p>
+      <div class="fb-act">
+        <button type="button" class="fb-full">Full screen</button>
+        <a class="fb-dl" href={books[0].file} download data-noflip>Download PDF</a>
+      </div>
+    </div>
+    <div class="fb-stage" tabindex="0" aria-label="Brochure pages. Use the arrow keys to turn.">
+      <button type="button" class="fb-nav prev" aria-label="Previous page">‹</button>
+      <div class="fb-hold"></div>
+      <button type="button" class="fb-nav next" aria-label="Next page">›</button>
+      <div class="fb-load"><i></i><span>Opening brochure…</span></div>
+    </div>
+    <p class="fb-hint"></p>
+  </div>
+)}
+
+<div class="pj-dlrow">
+  <p>Download</p>
+  <ul>
+    {downloads.map((d) => (
+      <li>
+        {d.gated
+          ? <a href={`/enquiry/?want=${encodeURIComponent(d.label)}&project=${slug}`}>{d.label} <small>· share your details</small></a>
+          : <a href={d.file} download data-noflip>{d.label} <small>PDF ↓</small></a>}
+      </li>
+    ))}
+  </ul>
+</div>

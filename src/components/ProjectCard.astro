@@ -219,7 +219,7 @@ function iconFor(label: string) {
          rel={isExternal ? 'noopener' : undefined}
          tabindex="-1">{isExternal ? 'Visit site' : 'View project'}</a>
       <a class="pl-btn pl-btn-doc" href={brochureHref}
-         download={brochure && !brochure.gated ? '' : undefined}>Brochure</a>
+         data-flip-title={brochure && !brochure.gated ? `${p.name} — ${brochure.label}` : undefined}>Brochure</a>
       <a class="pl-btn pl-btn-ask" href={enquiry}>Enquire now</a>
     </div>
   </div>

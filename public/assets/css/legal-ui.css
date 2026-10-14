@@ -1,0 +1,11 @@
+@charset "UTF-8";
+/* RWD — the footer's legal links and the privacy line under every enquiry
+   form. Loaded on every page; class-scoped so it reaches nothing else. */
+
+.foot-legal{ display:flex; flex-wrap:wrap; gap:6px 18px }
+.foot-legal a{ color:inherit; text-decoration:none }
+.foot-legal a:hover{ color:#CBAE80 }
+
+/* ---- The line under every enquiry form (added by lead-forms.js) --------- */
+.f-privacy{ margin:12px 0 0; font:400 16px/1.55 var(--lux-sans); opacity:.75 }
+.f-privacy a{ color:inherit; text-underline-offset:3px }

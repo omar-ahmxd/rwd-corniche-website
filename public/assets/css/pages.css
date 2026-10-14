@@ -48,7 +48,7 @@
 /* ---- Shared: labels, heads, actions ------------------------------------- */
 
 :is(#page-projects,#page-careers,#page-contact,#page-enquiry) .eyebrow{
-  font:300 clamp(9.5px,.76vw,11px)/1 var(--lux-sans);
+  font:400 clamp(16px,.76vw,16px)/1 var(--lux-sans);
   letter-spacing:.3em; text-transform:uppercase;
   color:var(--gold); gap:11px;
 }
@@ -92,7 +92,7 @@
 #page-contact .ct-lede{
   margin:clamp(24px,3.4vh,38px) 0 0; max-width:56ch;
   padding-left:clamp(18px,2vw,30px); border-left:1px solid var(--gold);
-  font:300 clamp(14px,1.08vw,17px)/1.78 var(--lux-sans); color:var(--mute);
+  font:400 clamp(16px,1.08vw,17px)/1.78 var(--lux-sans); color:var(--mute);
 }
 
 :is(#page-projects,#page-careers) section.block{
@@ -103,7 +103,7 @@
 /* Actions: ink on bone, paper on a dark plate; both invert on hover. */
 :is(#page-detail,#page-careers,#page-contact,#page-enquiry) .btn{
   padding:clamp(15px,2vh,19px) clamp(26px,2.6vw,40px);
-  font:400 clamp(10.5px,.82vw,12px)/1 var(--lux-sans);
+  font:400 clamp(16px,.82vw,16px)/1 var(--lux-sans);
   letter-spacing:.22em; text-transform:uppercase;
   border:1px solid transparent; gap:12px;
   transition:background .38s ease, color .38s ease, border-color .38s ease;
@@ -125,19 +125,19 @@
    edge — used by the project sheet and the booking form alike. */
 :is(#page-detail,#page-enquiry) .pj-rule{ gap:16px }
 :is(#page-detail,#page-enquiry) .pj-rule span{
-  font:400 clamp(11.5px,.9vw,13px)/1 var(--lux-sans);
+  font:400 clamp(16px,.9vw,16px)/1 var(--lux-sans);
   letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
 }
 :is(#page-detail,#page-enquiry) .pj-rule i{ background:var(--rule) }
 
 /* Form fields: a line to write on rather than a box to fill. */
 :is(#page-contact .f, #page-enquiry .eq-grid) label span{
-  font:300 10px/1 var(--lux-sans); letter-spacing:.26em;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.26em;
   text-transform:uppercase; color:var(--mute);
 }
 :is(#page-contact .f, #page-enquiry .eq-grid) :is(input,select,textarea){
   padding:12px 0 11px;
-  font:300 16px/1.4 var(--lux-sans); color:var(--ink-1);
+  font:400 16px/1.4 var(--lux-sans); color:var(--ink-1);
   background:transparent;
   border:0; border-bottom:1px solid rgba(16,15,14,.26); border-radius:0;
   transition:border-color .3s ease;
@@ -153,7 +153,7 @@
 }
 :is(#page-contact,#page-enquiry) .form-ok{
   background:var(--bark); color:var(--paper-i);
-  font:300 14.5px/1.5 var(--lux-sans);
+  font:400 16px/1.5 var(--lux-sans);
 }
 :is(#page-contact,#page-enquiry) .form-ok .dots i{ width:6px; height:6px }
 
@@ -170,7 +170,7 @@
 #page-projects .filter-btn{
   position:relative; padding:0 0 16px;
   background:none; border:0;
-  font:400 clamp(10.5px,.82vw,12px)/1 var(--lux-sans);
+  font:400 clamp(16px,.82vw,16px)/1 var(--lux-sans);
   letter-spacing:.24em; text-transform:uppercase; color:var(--mute);
   transition:color .3s ease;
 }
@@ -197,12 +197,12 @@
   background:linear-gradient(160deg, var(--bark) 46%, rgba(176,141,87,.30));
 }
 #page-projects .proj-media.type-card .tc-loc{
-  font:300 10px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold-lt);
+  font:400 16px/1 var(--lux-sans); letter-spacing:.26em; color:var(--gold-lt);
 }
 #page-projects .proj-status{
   background:rgba(43,33,26,.80);
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  font:300 10px/1 var(--lux-sans); letter-spacing:.24em;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.24em;
 }
 #page-projects .proj-status.on i,
 #page-projects .proj-status.done i{ background:var(--gold) }
@@ -213,17 +213,17 @@
   text-transform:none; letter-spacing:0; color:var(--ink-1);
 }
 #page-projects .proj-body .loc{
-  font:300 10.5px/1 var(--lux-sans); letter-spacing:.28em;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.28em;
   text-transform:uppercase; color:var(--gold);
 }
-#page-projects .proj-body .spec{ font:300 13.5px/1.6 var(--lux-sans); color:var(--mute) }
+#page-projects .proj-body .spec{ font:400 16px/1.6 var(--lux-sans); color:var(--mute) }
 #page-projects .proj-body .go{
-  font:400 10.5px/1 var(--lux-sans);
+  font:400 16px/1 var(--lux-sans);
   letter-spacing:.24em; text-transform:uppercase; color:var(--ink-1);
 }
 #page-projects .proj-card:hover .go{ color:var(--gold) }
 #page-projects .ext-badge{
-  font:300 9.5px/1 var(--lux-sans); letter-spacing:.14em; color:var(--gold);
+  font:400 16px/1 var(--lux-sans); letter-spacing:.14em; color:var(--gold);
 }
 
 
@@ -237,13 +237,13 @@
 }
 #page-detail .pj-hero-in{ max-width:1280px; padding-inline:clamp(24px,3.4vw,44px) }
 #page-detail .pj-back{
-  font:400 12px/1 var(--lux-sans); letter-spacing:.16em;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.16em;
   text-transform:uppercase; color:rgba(244,241,234,.72);
   transition:color .3s ease;
 }
 #page-detail .pj-back:hover{ color:var(--gold-lt) }
 #page-detail .pj-status{
-  font:400 clamp(12px,.92vw,13.5px)/1.4 var(--lux-sans);
+  font:400 clamp(16px,.92vw,16px)/1.4 var(--lux-sans);
   letter-spacing:.18em; color:rgba(244,241,234,.86);
 }
 #page-detail .pj-status i{ width:6px; height:6px; background:var(--gold) }
@@ -255,7 +255,7 @@
   text-shadow:0 2px 40px rgba(16,15,14,.35);
 }
 #page-detail .pj-hero h1 em{
-  font:400 clamp(12px,1vw,14px)/1 var(--lux-sans);
+  font:400 clamp(16px,1vw,16px)/1 var(--lux-sans);
   letter-spacing:.26em; text-transform:uppercase;
   color:var(--gold-lt); margin-bottom:clamp(14px,2vh,22px);
 }
@@ -276,7 +276,7 @@
 }
 #page-detail .pj-fact span{
   margin-top:12px;
-  font:400 12px/1.4 var(--lux-sans); letter-spacing:.16em; color:var(--gold-lt);
+  font:400 16px/1.4 var(--lux-sans); letter-spacing:.16em; color:var(--gold-lt);
 }
 
 /* ---- Title block -------------------------------------------------------- */
@@ -329,7 +329,7 @@
   position:relative;
   padding:24px clamp(14px,1.3vw,20px);
   background:none; border:0; cursor:pointer; white-space:nowrap;
-  font:500 13px/1 var(--lux-sans); letter-spacing:.08em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.08em; text-transform:uppercase;
   color:#4C4A45;
   transition:color .25s ease;
 }
@@ -349,7 +349,7 @@
 }
 @media (max-width:900px){
   #page-detail .pj-tabs{ padding-top:10px }
-  #page-detail .pj-tabs button{ padding:18px 12px; font-size:12.5px }
+  #page-detail .pj-tabs button{ padding:18px 12px; font-size:16px }
   #page-detail .pj-tabs button::after{ height:4px }
 }
 
@@ -366,7 +366,7 @@
 }
 #page-detail .pj-info dt{
   margin:0;
-  font:400 12px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
   color:var(--gold);
 }
 #page-detail .pj-info dd{
@@ -378,14 +378,14 @@
   #page-detail .pj-info-side{ justify-items:start; text-align:left }
 }
 #page-detail .pj-call{
-  font:400 14px/1.5 var(--lux-sans); letter-spacing:.06em;
+  font:400 16px/1.5 var(--lux-sans); letter-spacing:.06em;
   color:var(--mute); border-bottom-color:var(--rule);
 }
 #page-detail .pj-call:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
 #page-detail .pj-rera{
   background:transparent; border:0; border-left:1px solid var(--gold);
   padding:4px 0 4px 14px;
-  font:400 13px/1.65 var(--lux-sans); color:var(--mute);
+  font:400 16px/1.65 var(--lux-sans); color:var(--mute);
 }
 
 /* ---- The sheet ---------------------------------------------------------- */
@@ -393,11 +393,11 @@
   max-width:40ch;
   font:400 clamp(19px,1.9vw,27px)/1.52 var(--lux); color:var(--ink-1);
 }
-#page-detail .pj-note{ font:400 15.5px/1.7 var(--lux-sans); color:var(--mute) }
+#page-detail .pj-note{ font:400 16px/1.7 var(--lux-sans); color:var(--mute) }
 
 #page-detail .pj-map{ border-color:var(--rule); background:var(--bone-2) }
 #page-detail .pj-dir{
-  font:400 12px/1 var(--lux-sans); letter-spacing:.16em;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.16em;
   color:var(--ink-1); border-bottom:1px solid var(--gold);
 }
 #page-detail .pj-dir:hover{ color:var(--gold); border-bottom-color:var(--gold) }
@@ -409,7 +409,7 @@
 
 #page-detail .pj-amen li{
   border-bottom-color:var(--rule);
-  font:400 15.5px/1.5 var(--lux-sans); color:var(--say);
+  font:400 16px/1.5 var(--lux-sans); color:var(--say);
 }
 #page-detail .pj-amen li::before,
 #page-detail .pj-amen li:nth-child(even)::before{
@@ -421,7 +421,7 @@
 #page-detail .pj-plan img{ background:#fff }
 #page-detail .pj-plan span{
   border-top-color:var(--rule);
-  font:400 12px/1 var(--lux-sans); letter-spacing:.16em; color:var(--gold);
+  font:400 16px/1 var(--lux-sans); letter-spacing:.16em; color:var(--gold);
 }
 
 #page-detail .pj-close{ padding-top:clamp(40px,6vh,64px); border-top:1px solid var(--rule) }
@@ -431,7 +431,7 @@
   text-transform:none; letter-spacing:0; color:var(--ink-1);
 }
 #page-detail .pj-close p{
-  max-width:46ch; font:400 clamp(15px,1.1vw,17px)/1.76 var(--lux-sans); color:var(--mute);
+  max-width:46ch; font:400 clamp(16px,1.1vw,17px)/1.76 var(--lux-sans); color:var(--mute);
 }
 #page-detail .pj-close-act{ margin-top:clamp(28px,4vh,40px); gap:13px }
 
@@ -443,7 +443,7 @@
 #page-careers .cr-why li{
   display:flex; align-items:center;
   padding:0; border:0;
-  font:300 10.5px/1.4 var(--lux-sans); letter-spacing:.24em;
+  font:400 16px/1.4 var(--lux-sans); letter-spacing:.24em;
   text-transform:uppercase; color:var(--say);
 }
 #page-careers .cr-why li + li::before{
@@ -474,7 +474,7 @@
 #page-careers .block-head .lead{
   max-width:56ch; margin:clamp(20px,2.8vh,30px) 0 0;
   padding-left:clamp(18px,2vw,30px); border-left:1px solid var(--gold);
-  font:300 clamp(14px,1.05vw,16.5px)/1.76 var(--lux-sans); color:var(--mute);
+  font:400 clamp(16px,1.05vw,16.5px)/1.76 var(--lux-sans); color:var(--mute);
 }
 #page-careers .block-head .lead a{ color:var(--ink-1); border-bottom:1px solid var(--gold) }
 
@@ -489,18 +489,18 @@
 }
 #page-careers .role-fn{
   margin-bottom:12px;
-  font:300 10px/1 var(--lux-sans); letter-spacing:.28em; color:var(--gold);
+  font:400 16px/1 var(--lux-sans); letter-spacing:.28em; color:var(--gold);
 }
 #page-careers .role h3{
   font:400 clamp(21px,2vw,30px)/1.15 var(--lux); letter-spacing:0; color:var(--ink-1);
 }
 #page-careers .role-req{
   margin-top:12px; max-width:44ch;
-  font:300 14.5px/1.76 var(--lux-sans); color:var(--mute);
+  font:400 16px/1.76 var(--lux-sans); color:var(--mute);
 }
 #page-careers .role-apply{
   margin-top:clamp(18px,2.6vh,26px);
-  font:400 10.5px/1 var(--lux-sans); letter-spacing:.24em;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.24em;
   color:var(--ink-1); border-bottom:1px solid var(--gold); padding-bottom:6px;
   transition:color .3s ease;
 }
@@ -521,7 +521,7 @@
 }
 #page-careers .career-card p{
   margin-top:14px; max-width:52ch;
-  font:300 clamp(14px,1.05vw,16px)/1.76 var(--lux-sans); color:var(--mute-i);
+  font:400 clamp(16px,1.05vw,16px)/1.76 var(--lux-sans); color:var(--mute-i);
 }
 #page-careers .career-card .btn-dark{
   color:var(--paper-i); border-color:rgba(244,241,234,.4);
@@ -544,7 +544,7 @@
 #page-contact .ct-lines a:focus-visible{ outline:1px solid var(--gold); outline-offset:-4px }
 #page-contact .ct-lines span{
   margin-bottom:14px;
-  font:300 10px/1 var(--lux-sans); letter-spacing:.28em; color:var(--gold-lt);
+  font:400 16px/1 var(--lux-sans); letter-spacing:.28em; color:var(--gold-lt);
 }
 #page-contact .ct-lines b{
   font:400 clamp(19px,1.9vw,28px)/1.2 var(--lux); color:var(--paper-i);
@@ -571,7 +571,7 @@
 }
 #page-contact .bw p{
   margin:0; max-width:52ch;
-  font:300 clamp(14px,1.02vw,16px)/1.78 var(--lux-sans); color:var(--mute);
+  font:400 clamp(16px,1.02vw,16px)/1.78 var(--lux-sans); color:var(--mute);
 }
 #page-contact .bw .bw-sub{
   margin-top:clamp(14px,2vh,20px);
@@ -585,24 +585,24 @@
   align-items:baseline; padding:clamp(20px,3vh,30px) 0; color:inherit; text-decoration:none;
 }
 #page-contact .land-ways .wy-n{
-  font:400 clamp(11px,.82vw,12.5px)/1 var(--lux-sans);
+  font:400 clamp(16px,.82vw,16px)/1 var(--lux-sans);
   letter-spacing:.22em; color:var(--gold); font-variant-numeric:tabular-nums;
 }
 #page-contact .lw-body{ display:grid; gap:6px }
 #page-contact .lw-for{
-  font:400 10px/1.3 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold);
+  font:400 16px/1.3 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold);
 }
 #page-contact .lw-body b{
   font:400 clamp(20px,1.7vw,26px)/1.15 var(--lux); color:var(--ink-1); transition:color .25s ease;
 }
 #page-contact .lw-say{
-  font:300 clamp(13.5px,.98vw,15px)/1.7 var(--lux-sans); color:var(--mute); max-width:48ch;
+  font:400 clamp(16px,.98vw,16px)/1.7 var(--lux-sans); color:var(--mute); max-width:48ch;
 }
 #page-contact .lw-go{
   align-self:center; display:inline-flex; align-items:center; justify-content:center;
   gap:12px; white-space:nowrap;
   padding:clamp(14px,1.8vh,17px) clamp(20px,1.8vw,28px);
-  font:400 clamp(10.5px,.82vw,12px)/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  font:400 clamp(16px,.82vw,16px)/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
   color:#F4F1EA; background:var(--ink-1); border:1px solid var(--ink-1);
   transition:background .38s ease, color .38s ease;
 }
@@ -629,20 +629,22 @@
 }
 #page-contact .rt-tabs label{
   padding:0 0 16px;
-  font:400 clamp(10px,.8vw,11.5px)/1.3 var(--lux-sans);
+  font:400 clamp(16px,.8vw,16px)/1.3 var(--lux-sans);
   letter-spacing:.22em; color:var(--mute);
 }
 #page-contact .rt-tabs label:hover{ color:var(--ink-1) }
 #page-contact .rt-tabs label::after{ height:1px; background:var(--gold) }
 @media (max-width:620px){
+  /* The phone's two-column grid (site.css): a long label wraps inside its
+     cell instead of pushing the grid past the screen. */
   #page-contact .rt-tabs{ gap:0 12px }
-  #page-contact .rt-tabs label{ padding:14px 6px; letter-spacing:.14em }
+  #page-contact .rt-tabs label{ min-width:0; padding:14px 4px; white-space:normal; letter-spacing:.08em }
 }
 
 #page-contact .f{ gap:clamp(26px,3.6vh,36px) clamp(24px,3.4vw,52px) }
 #page-contact .f-note{
   padding-left:clamp(18px,2vw,30px); border-left:1px solid var(--gold);
-  font:300 clamp(14px,1.05vw,16px)/1.7 var(--lux-sans); color:var(--mute);
+  font:400 clamp(16px,1.05vw,16px)/1.7 var(--lux-sans); color:var(--mute);
 }
 #page-contact .f-act{ margin-top:clamp(6px,1vh,12px) }
 #page-contact .rt-say{
@@ -664,19 +666,19 @@
   font:400 clamp(26px,2.6vw,40px)/1.1 var(--lux);
   text-transform:none; letter-spacing:0; color:var(--ink-1);
 }
-#page-contact .ct-row{ font:300 15px/1.75 var(--lux-sans); color:var(--say); gap:16px }
+#page-contact .ct-row{ font:400 16px/1.75 var(--lux-sans); color:var(--say); gap:16px }
 #page-contact .ct-row svg{ width:15px; height:15px; margin-top:5px; fill:var(--gold) }
 #page-contact .ct-row b{ font:400 17px/1.5 var(--lux); color:var(--ink-1) }
 #page-contact .ct-row a{ color:var(--say); border-bottom-color:var(--rule) }
 #page-contact .ct-row a:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
 #page-contact .pj-dir{
-  font:400 10.5px/1 var(--lux-sans); letter-spacing:.24em;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.24em;
   color:var(--ink-1); border-bottom:1px solid var(--gold);
 }
 #page-contact .pj-dir:hover{ color:var(--gold) }
 #page-contact .ct-social{ border-top-color:var(--rule) }
 #page-contact .ct-social a{
-  font:300 10.5px/1 var(--lux-sans); letter-spacing:.24em; color:var(--mute);
+  font:400 16px/1 var(--lux-sans); letter-spacing:.24em; color:var(--mute);
 }
 #page-contact .ct-social a:hover{ color:var(--ink-1); border-bottom-color:var(--gold) }
 #page-contact .ct-map{ border-color:var(--rule); background:var(--bone-2) }
@@ -740,7 +742,7 @@
 /* ---- The words ---------------------------------------------------------- */
 #page-enquiry .enq-kicker{
   display:flex; align-items:center; gap:12px; margin:0;
-  font:400 11px/1 var(--lux-sans); letter-spacing:.32em; text-transform:uppercase;
+  font:400 16px/1 var(--lux-sans); letter-spacing:.32em; text-transform:uppercase;
   color:var(--gold-lt);
 }
 #page-enquiry .enq-kicker i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
@@ -754,7 +756,7 @@
 #page-enquiry .enq-lede{
   margin:clamp(22px,3.4vh,34px) 0 0; max-width:44ch;
   padding-left:clamp(16px,1.6vw,24px); border-left:1px solid var(--gold);
-  font:400 clamp(15px,1.15vw,18px)/1.7 var(--lux-sans);
+  font:400 clamp(16px,1.15vw,18px)/1.7 var(--lux-sans);
   color:rgba(244,241,234,.82);
 }
 
@@ -782,11 +784,11 @@
    focus or once filled — the space is there either way, so nothing jumps. */
 #page-enquiry .enq-f > span{
   position:absolute; left:2px; top:26px;
-  font:400 15px/1.2 var(--lux-sans); color:rgba(244,241,234,.62);
+  font:400 16px/1.2 var(--lux-sans); color:rgba(244,241,234,.62);
   pointer-events:none; transform-origin:left top;
   transition:transform .3s cubic-bezier(.22,.61,.36,1), color .3s ease, letter-spacing .3s ease;
 }
-#page-enquiry .enq-f small{ font-size:.85em; color:rgba(244,241,234,.42) }
+#page-enquiry .enq-f small{ font-size:1em; color:rgba(244,241,234,.42) }
 #page-enquiry .enq-f :is(input,textarea):focus + span,
 #page-enquiry .enq-f :is(input,textarea):not(:placeholder-shown) + span{
   transform:translateY(-24px) scale(.74);
@@ -810,7 +812,7 @@
   width:100%; padding:20px 24px;
   background:var(--gold); color:#100F0E;
   border:1px solid var(--gold); border-radius:0; cursor:pointer;
-  font:500 13px/1 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase;
   transition:background .35s ease, color .35s ease, border-color .35s ease;
 }
 #page-enquiry .enq-btn:hover{ background:var(--gold-lt); border-color:var(--gold-lt) }
@@ -819,7 +821,7 @@
 
 #page-enquiry .enq-alt{
   margin:0; text-align:center;
-  font:400 14px/1.6 var(--lux-sans); color:rgba(244,241,234,.66);
+  font:400 16px/1.6 var(--lux-sans); color:rgba(244,241,234,.66);
 }
 #page-enquiry .enq-alt a{
   margin-left:6px; color:var(--gold-lt);
@@ -832,11 +834,11 @@
 #page-enquiry .enq-form .form-ok{
   background:rgba(176,141,87,.14); color:var(--paper-i);
   border-left:2px solid var(--gold); padding:16px 18px;
-  font:400 14px/1.5 var(--lux-sans);
+  font:400 16px/1.5 var(--lux-sans);
 }
 #page-enquiry .enq-form .form-fail{
   background:rgba(192,80,47,.14); color:var(--paper-i);
-  font:400 14px/1.55 var(--lux-sans);
+  font:400 16px/1.55 var(--lux-sans);
 }
 #page-enquiry .enq-form .form-fail a{ color:var(--gold-lt) }
 
@@ -852,7 +854,7 @@
 #page-enquiry .enq-or > .enq-or-l:nth-child(3){ grid-area:3/1 }
 #page-enquiry .enq-or .enq-social{ grid-area:1/2/4/3; align-self:center }
 #page-enquiry .enq-or-t{
-  font:500 13px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
   color:rgba(244,241,234,.75);
 }
 
@@ -898,22 +900,22 @@ body > footer .foot-top{ gap:clamp(36px,4vw,64px); border-bottom-color:var(--rul
 body > footer .lock{ color:var(--paper-i) }
 body > footer .foot-brand p{
   margin-top:clamp(20px,3vh,28px); max-width:30ch;
-  font:400 clamp(15px,1.1vw,17px)/1.55 var(--lux); font-style:italic;
+  font:400 clamp(16px,1.1vw,17px)/1.55 var(--lux); font-style:italic;
   color:rgba(244,241,234,.7);
 }
 body > footer .foot-col h5{
   margin-bottom:clamp(18px,2.6vh,24px);
-  font:300 10px/1 var(--lux-sans); letter-spacing:.3em; color:var(--gold-lt);
+  font:400 16px/1 var(--lux-sans); letter-spacing:.3em; color:var(--gold-lt);
 }
 body > footer .foot-col a{
   padding:6px 0;
-  font:300 14.5px/1.5 var(--lux-sans); color:rgba(244,241,234,.82);
+  font:400 16px/1.5 var(--lux-sans); color:rgba(244,241,234,.82);
   transition:color .3s ease;
 }
 body > footer .foot-col a:hover{ color:var(--gold-lt) }
-body > footer .foot-col .addr{ font:300 14.5px/1.8 var(--lux-sans); color:rgba(244,241,234,.72) }
+body > footer .foot-col .addr{ font:400 16px/1.8 var(--lux-sans); color:rgba(244,241,234,.72) }
 body > footer .foot-bottom{
-  font:300 10px/1.4 var(--lux-sans); letter-spacing:.2em;
+  font:400 16px/1.4 var(--lux-sans); letter-spacing:.2em;
   text-transform:uppercase; color:rgba(244,241,234,.45);
 }
 
@@ -964,11 +966,11 @@ body > footer .foot-bottom{
 }
 #page-projects .proj-filter label{ display:grid; gap:9px }
 #page-projects .proj-filter label > span{
-  font:500 11.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  font:500 16px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
   color:var(--grey);
 }
 #page-projects .proj-filter select{
-  width:100%; padding:13px 14px; font:400 15px/1.4 var(--body);
+  width:100%; padding:13px 14px; font:400 16px/1.4 var(--body);
   color:var(--ink); background:var(--paper);
   border:1px solid var(--line); border-radius:0;
 }
@@ -977,16 +979,16 @@ body > footer .foot-bottom{
 /* Sits on the label baseline with the menus, not under them. */
 #page-projects .proj-count{
   align-self:end; margin:0; padding-bottom:13px;
-  font:500 11.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  font:500 16px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
   color:var(--grey);
 }
-#page-projects .proj-count b{ font-size:15px; color:var(--ink) }
+#page-projects .proj-count b{ font-size:16px; color:var(--ink) }
 
 #page-projects .proj-slot[hidden]{ display:none }
 
 #page-projects .proj-empty{
   padding:48px 0; text-align:center;
-  font:300 16px/1.6 var(--lux-sans); color:var(--mute,#6C6860);
+  font:400 16px/1.6 var(--lux-sans); color:var(--mute,#6C6860);
 }
 #page-projects .proj-empty button{
   margin-left:8px; padding:0; background:none; border:0;
@@ -997,8 +999,189 @@ body > footer .foot-bottom{
 #page-projects .proj-meta,
 #page-home .proj-meta{
   display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px;
-  font:500 11px/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase;
+  font:500 16px/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase;
   color:var(--grey);
 }
 #page-projects .proj-meta .proj-rera,
 #page-home .proj-meta .proj-rera{ color:var(--green-deep,#4E7A17) }
+
+/* ==== CONTACT: the form as a form ==========================================
+   It was hairlines on bone — tracked labels over an underline — and read as
+   page text rather than something to fill in. Now one white card holds the
+   route tabs (pills, the chosen one dark) and the fields (white boxes with a
+   gold label, two even columns), the same field style as the Landowners and
+   Channel Partners forms. */
+#page-contact .rt{
+  max-width:1080px; margin:0 auto;
+  padding:clamp(22px,3vw,40px) clamp(18px,3vw,44px) clamp(26px,3.4vw,44px);
+  background:#fff; border:1px solid var(--rule); border-radius:22px;
+  box-shadow:0 22px 60px rgba(43,33,26,.10);
+}
+
+/* Route tabs */
+#page-contact .rt-tabs{
+  display:flex; flex-wrap:wrap; gap:10px; margin:0 0 clamp(24px,3vh,34px);
+  padding:0 0 clamp(20px,2.6vh,28px); border-bottom:1px solid var(--rule);
+}
+#page-contact .rt-tabs label{
+  padding:13px 20px; border:1px solid var(--rule); border-radius:999px;
+  background:var(--bone); white-space:nowrap; cursor:pointer;
+  font:600 16px/1 var(--lux-sans); letter-spacing:.02em; text-transform:none; color:var(--ink-1);
+  transition:background .2s ease, border-color .2s ease, color .2s ease;
+}
+#page-contact .rt-tabs label::after{ display:none }
+#page-contact .rt-tabs label:hover{ border-color:var(--ink-1) }
+#page-contact :is(#r1:checked ~ .rt-tabs label[for=r1], #r2:checked ~ .rt-tabs label[for=r2],
+  #r3:checked ~ .rt-tabs label[for=r3], #r4:checked ~ .rt-tabs label[for=r4],
+  #r5:checked ~ .rt-tabs label[for=r5], #r6:checked ~ .rt-tabs label[for=r6]){
+  background:var(--ink-1); border-color:var(--ink-1); color:#fff;
+}
+#page-contact :is(#r1,#r2,#r3,#r4,#r5,#r6):focus-visible ~ .rt-tabs label{ outline:none }
+#page-contact :is(#r1:focus-visible ~ .rt-tabs label[for=r1], #r2:focus-visible ~ .rt-tabs label[for=r2],
+  #r3:focus-visible ~ .rt-tabs label[for=r3], #r4:focus-visible ~ .rt-tabs label[for=r4],
+  #r5:focus-visible ~ .rt-tabs label[for=r5], #r6:focus-visible ~ .rt-tabs label[for=r6]){
+  outline:2px solid var(--gold); outline-offset:2px;
+}
+@media (max-width:620px){
+  /* One swipeable row of pills on a phone. */
+  #page-contact .rt-tabs{ display:flex; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:8px;
+    margin-inline:calc(-1 * clamp(18px,3vw,44px)); padding-inline:clamp(18px,3vw,44px) }
+  #page-contact .rt-tabs::-webkit-scrollbar{ display:none }
+  #page-contact .rt-tabs label{ flex:none; padding:12px 16px; white-space:nowrap; letter-spacing:.02em }
+}
+
+/* Fields */
+#page-contact .f{
+  max-width:none; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px clamp(18px,2.4vw,28px); align-items:end;
+}
+@media (max-width:640px){ #page-contact .f{ grid-template-columns:minmax(0,1fr) } }
+#page-contact .f label{ gap:10px }
+#page-contact .f label span{
+  font:700 16px/1.2 var(--lux-sans); letter-spacing:.1em; text-transform:uppercase; color:var(--gold-deep,#8A6B3C);
+}
+#page-contact .f :is(input,select,textarea){
+  width:100%; height:54px; padding:0 16px; box-sizing:border-box;
+  background:#fff; border:1px solid rgba(16,15,14,.16); border-radius:12px;
+  font:500 17px/1.4 var(--lux-sans); color:var(--ink-1);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+#page-contact .f textarea{ height:auto; min-height:130px; padding:14px 16px; line-height:1.6; resize:vertical }
+#page-contact .f select{
+  appearance:none; -webkit-appearance:none; padding-right:44px; cursor:pointer;
+  background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238A6B3C' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center/14px;
+}
+#page-contact .f :is(input,textarea)::placeholder{ color:#9A958C; opacity:1 }
+#page-contact .f :is(input,select,textarea):hover{ border-color:var(--gold) }
+#page-contact .f :is(input,select,textarea):focus{ outline:0; border-color:var(--ink-1); box-shadow:0 0 0 3px rgba(176,141,87,.22) }
+#page-contact .f :is(input,select,textarea):focus-visible{ outline:0 }
+
+/* The intro line and the plain Careers panel */
+#page-contact .f-note{
+  grid-column:1/-1; max-width:none; margin:0 0 4px; padding:0; border:0;
+  font:400 18px/1.6 var(--lux-sans); color:var(--say);
+}
+#page-contact .rt-say{ font-size:19px; color:var(--say) }
+
+/* Buttons and the privacy line */
+#page-contact .f-act{ grid-column:1/-1; margin-top:6px; gap:12px }
+#page-contact .rt .btn{
+  border-radius:999px; padding:17px 30px;
+  font:600 16px/1 var(--lux-sans); letter-spacing:.1em;
+}
+#page-contact .f .f-privacy{ grid-column:1/-1; margin:0; font-size:16px; opacity:.85 }
+
+/* ==== CONTACT: Build with RWD as three cards ==============================
+   The heading across the top, then a white card per way in — landowners,
+   talent, investors — each with a light-tinted icon, its number, the title,
+   one line and a pill button. The list rows it replaces were narrow text
+   columns beside square buttons and read as fine print. */
+#page-contact .bw{
+  display:block; max-width:1180px; margin:0 auto;
+  padding:clamp(64px,9vh,110px) clamp(24px,3.4vw,44px);
+}
+#page-contact .bw > div:first-child{ max-width:760px; margin:0 0 clamp(30px,4.4vh,48px) }
+#page-contact .bw h2{ margin:0; font:600 clamp(36px,4vw,58px)/1.05 var(--lux); color:var(--ink-1) }
+#page-contact .bw .bw-sub{
+  margin:14px 0 0; font:400 italic clamp(21px,1.8vw,26px)/1.35 var(--lux); color:var(--gold-deep,#8A6B3C);
+}
+#page-contact .bw .land-lede{ margin:16px 0 0; max-width:60ch; font:400 19px/1.65 var(--lux-sans); color:var(--say) }
+
+#page-contact .land-ways{
+  list-style:none; margin:0; padding:0; border:0;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;
+}
+@media (max-width:960px){ #page-contact .land-ways{ grid-template-columns:minmax(0,1fr) } }
+#page-contact .land-ways li{ border:0 }
+#page-contact .land-ways a{
+  display:flex; flex-direction:column; gap:0; height:100%; box-sizing:border-box;
+  padding:clamp(24px,2.4vw,32px); text-decoration:none; color:var(--ink-1);
+  background:#fff; border:1px solid var(--rule); border-radius:18px;
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+#page-contact .land-ways a:hover{ transform:translateY(-4px); box-shadow:0 20px 48px rgba(43,33,26,.12); border-color:var(--gold) }
+#page-contact .bw-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:22px }
+#page-contact .bw-ico{ display:grid; place-items:center; width:56px; height:56px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.05) }
+#page-contact .bw-ico svg{ display:block }
+#page-contact .land-ways li:nth-child(1) .bw-ico{ background:#E6F0E2; color:#4F7A43 }
+#page-contact .land-ways li:nth-child(2) .bw-ico{ background:#ECE7F4; color:#6A5A93 }
+#page-contact .land-ways li:nth-child(3) .bw-ico{ background:#F7F0D6; color:#9A7A1E }
+#page-contact .land-ways .wy-n{
+  font:600 clamp(32px,2.8vw,42px)/1 var(--lux); letter-spacing:0; color:var(--gold); opacity:.9;
+}
+#page-contact .lw-body{ display:flex; flex-direction:column; gap:8px; flex:1 }
+#page-contact .lw-for{
+  font:700 16px/1.2 var(--lux-sans); letter-spacing:.12em; text-transform:uppercase; color:var(--gold-deep,#8A6B3C);
+}
+#page-contact .lw-body b{ font:600 clamp(23px,1.9vw,28px)/1.2 var(--lux); color:var(--ink-1); transition:color .2s ease }
+#page-contact .lw-say{ font:400 17px/1.6 var(--lux-sans); color:var(--say) }
+#page-contact .lw-go{
+  align-self:flex-start; margin-top:24px; grid-column:auto;
+  display:inline-flex; align-items:center; gap:10px; padding:15px 24px; border-radius:999px;
+  background:var(--ink-1); color:#fff; border:1px solid var(--ink-1);
+  font:600 16px/1 var(--lux-sans); letter-spacing:.06em; text-transform:none;
+}
+#page-contact .lw-go i{ font-style:normal; color:#CBAE80 }
+#page-contact .land-ways a:hover .lw-body b{ color:var(--ink-1) }
+#page-contact .land-ways a:hover .lw-go{ background:var(--gold); border-color:var(--gold); color:#100F0E }
+#page-contact .land-ways a:hover .lw-go i{ color:#100F0E }
+#page-contact .land-ways a:focus-visible{ outline:2px solid var(--gold); outline-offset:3px }
+#page-contact .bw-top .wy-n{ margin-left:auto; padding:0; border:0 }
+#page-contact .land-ways a{ align-items:stretch }
+
+/* Build with RWD, classic: no tinted icons, no lifted cards. Three columns
+   under a gold rule — numeral, label, title, a line, and an underlined link —
+   in the same editorial register as the rest of the site. */
+#page-contact .bw-ico{ display:none }
+#page-contact .land-ways{ gap:clamp(28px,3.4vw,56px) }
+#page-contact .land-ways a{
+  padding:28px 0 0; background:none; border:0; border-top:2px solid var(--gold);
+  border-radius:0; box-shadow:none;
+}
+#page-contact .land-ways a:hover{ transform:none; box-shadow:none; border-color:var(--ink-1) }
+#page-contact .bw-top{ margin-bottom:18px }
+#page-contact .bw-top .wy-n{ margin-left:0; font-size:clamp(34px,3vw,46px); opacity:1 }
+#page-contact .lw-go{
+  margin-top:22px; padding:0 0 6px; border:0; border-bottom:1px solid var(--gold); border-radius:0;
+  background:none; color:var(--ink-1); font:600 16px/1 var(--lux-sans); letter-spacing:.04em;
+}
+#page-contact .lw-go i{ color:var(--gold); transition:transform .25s ease }
+#page-contact .land-ways a:hover .lw-go{ background:none; color:var(--ink-1); border-bottom-color:var(--ink-1) }
+#page-contact .land-ways a:hover .lw-go i{ color:var(--ink-1); transform:translateX(4px) }
+@media (max-width:960px){ #page-contact .land-ways{ gap:36px } }
+/* Bordered columns: a hairline frame on each, the gold rule kept on top. */
+#page-contact .land-ways{ gap:clamp(18px,2vw,26px) }
+#page-contact .land-ways a{
+  padding:clamp(26px,2.6vw,36px); border:1px solid rgba(16,15,14,.18); border-top:2px solid var(--gold);
+}
+#page-contact .land-ways a:hover{ border-color:var(--ink-1) }
+/* The way-in as an outlined button inside each bordered column. */
+#page-contact .lw-go{
+  margin-top:24px; padding:15px 24px; border:1px solid var(--ink-1); border-radius:0;
+  background:transparent; color:var(--ink-1);
+  font:600 16px/1 var(--lux-sans); letter-spacing:.1em; text-transform:uppercase;
+  transition:background .25s ease, color .25s ease, border-color .25s ease;
+}
+#page-contact .lw-go i{ color:var(--gold) }
+#page-contact .land-ways a:hover .lw-go{ background:var(--ink-1); color:#fff; border-color:var(--ink-1) }
+#page-contact .land-ways a:hover .lw-go i{ color:#CBAE80 }

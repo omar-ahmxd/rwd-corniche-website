@@ -1,4 +1,5 @@
 ---
+import { v } from '../../lib/asset';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
@@ -69,12 +70,19 @@ const schema = [{
         <span class="ed-n">02</span>
         <h2>Currently open for registration</h2>
       </div>
-      <ul class="ed-list rv">
-        {selling.map((p) => <li>{p.name} — {p.loc}</li>)}
+      <ul class="ed-projs rv">
+        {selling.map((p) => (
+          <li>
+            <a href={`/projects/${p.slug}/`}>
+              {(p.thumb || p.img) && <img src={p.thumb || p.img} alt="" loading="lazy" />}
+              <span class="ed-projs-k">{p.spec || p.kind}</span>
+              <b>{p.name}</b>
+              <span class="ed-projs-loc">{p.loc}</span>
+              <span class="ed-projs-go">View project <i aria-hidden="true">→</i></span>
+            </a>
+          </li>
+        ))}
       </ul>
-      <p class="ed-prov"><b>Pending confirmation</b>Eligibility is listed here as
-        every project currently selling. RWD to confirm which projects are actually
-        open to channel partners, and on what commercial terms.</p>
     </div>
   </section>
 
@@ -122,16 +130,13 @@ const schema = [{
   <div class="ed-dark">
     <div class="ed-in">
       <section class="ed-close">
-        <h2>Already registered?</h2>
-        <div class="ed-body rv" style="max-width:56ch;margin:18px auto 0;text-align:left">
-          <p>A partner login — inventory, bookings and payouts behind an account —
-            is the next step after registration, and it needs somewhere to keep
-            partner accounts. It is not live yet, so this page does not offer a
-            sign-in that would go nowhere. Until it is, the partner desk is the
-            fastest route.</p>
+        <h2>Already a <em>partner?</em></h2>
+        <div class="ed-body rv" style="max-width:52ch;margin:18px auto 0;text-align:center">
+          <p>For inventory, bookings, site visits and payouts, go straight to the
+            partner desk by phone or WhatsApp.</p>
         </div>
         <div class="ed-close-act">
-          <a class="btn btn-solid" href="#register">Register now</a>
+          <a class="btn btn-solid" href="tel:+914440094009">Call 044 4009 4009</a>
           <a class="btn btn-line" href="https://api.whatsapp.com/send?phone=919500018201"
              target="_blank" rel="noopener">WhatsApp the partner desk</a>
         </div>
@@ -140,5 +145,5 @@ const schema = [{
   </div>
 </section>
 
-<script src="/assets/js/lead-forms.js" is:inline></script>
+<script src={v('/assets/js/lead-forms.js')} is:inline></script>
 </Base>

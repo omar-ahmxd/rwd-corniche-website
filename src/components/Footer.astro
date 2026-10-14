@@ -1,7 +1,7 @@
 ---
 /* Brief §03 gives the footer five groups. Contact details are rwd.in's own;
-   the brief flags that final numbers and the office address need management
-   confirmation before launch. */
+   the office is Level 2, Diamond Dune, as RWD's current brochures print it
+   (Vista Marbella 2024, Limelight, Ibis County). */
 import Social from './Social.astro';
 ---
 <footer>
@@ -33,12 +33,18 @@ import Social from './Social.astro';
       </div>
       <div class="foot-col">
         <h5>Corporate Office</h5>
-        <div class="addr">Level 5, &quot;Diamond Dune&quot; #323,<br />Poonamallee High Road,<br />Aminjikarai, Chennai — 600 029</div>
+        <div class="addr">Level 2, &quot;Diamond Dune&quot; #323,<br />Poonamallee High Road,<br />Aminjikarai, Chennai — 600 029</div>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© {new Date().getFullYear()} RWD. All rights reserved.</span>
-      <span>Terms · Privacy · Disclaimer</span>
+      <nav class="foot-legal" aria-label="Legal">
+        <a href="/legal/rera/">RERA</a>
+        <a href="/legal/privacy/">Privacy</a>
+        <a href="/legal/terms/">Terms</a>
+        <a href="/legal/disclaimer/">Disclaimer</a>
+        <a href="/legal/official-website/">Official Website Warning</a>
+      </nav>
     </div>
   </div>
 </footer>

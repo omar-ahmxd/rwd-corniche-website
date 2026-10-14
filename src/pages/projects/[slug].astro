@@ -1,7 +1,10 @@
 ---
+import { v } from '../../lib/asset';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/project/Section.astro';
+import Brochures from '../../components/project/Brochures.astro';
+import Amenities from '../../components/project/Amenities.astro';
 import Provisional from '../../components/project/Provisional.astro';
 
 /* One route, fourteen pages, one per markdown file. This is the whole SEO
@@ -91,6 +94,7 @@ if (p.faqs.length) {
 const sections = [
   { id: 'overview',     label: 'Overview',            on: true },
   { id: 'reasons',      label: 'Why this project',    on: p.reasons.length > 0 },
+  { id: 'downloads',    label: p.downloads.length > 1 ? 'Brochures' : 'Brochure', on: p.downloads.length > 0 },
   { id: 'availability', label: availLabel,            on: p.availability.length > 0 },
   { id: 'plans',        label: 'Floor Plans',         on: p.plans.length > 0 },
   { id: 'amenities',    label: 'Features & Amenities', on: p.amenities.length > 0 },
@@ -99,12 +103,41 @@ const sections = [
   { id: 'gallery',      label: 'Gallery',             on: photos.length > 0 },
   ...p.videos.map((v, i) => ({ id: `film${i}`, label: v.label, on: true })),
   { id: 'construction', label: 'Construction Updates', on: p.construction.length > 0 },
-  { id: 'downloads',    label: 'Downloads',           on: p.downloads.length > 0 },
   { id: 'faqs',         label: 'FAQ',                 on: p.faqs.length > 0 },
   { id: 'enquire',      label: 'Enquire',             on: true },
 ].filter((s) => s.on);
 
 const STATE_LABEL = { available: 'Available', 'few-left': 'Few left', 'sold-out': 'Sold out' };
+/* A specification arrives as one line, "Main door: teak … · Bedroom doors: …".
+   Split on the middle dots into one point each, and lift a short lead-in
+   before a colon ("Main door") out as its own bold label. */
+const specParts = (body: string) =>
+  body.split(/\s+·\s+/).filter(Boolean).map((part) => {
+    const m = part.match(/^([^:]{2,32}):\s+(.+)$/);
+    return m ? { k: m[1], v: m[2] } : { k: '', v: part };
+  });
+/* Nearby landmarks: one card per group, with an icon, a count, the first
+   few places and the rest behind "Show more". A trailing "(upcoming)" or
+   "(planned)" becomes a tag; minutes or a distance sit at the right. */
+const NEAR_SHOWN = 6;
+const svg = (d: string) =>
+  `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const NEAR_ICON: Record<string, string> = {
+  Education: svg('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'),
+  Healthcare: svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>'),
+  Employment: svg('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>'),
+  Transit: svg('<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>'),
+  Retail: svg('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
+  default: svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+};
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const nearRow = (it: { name: string; mins?: number; distance?: string }) => {
+  const m = it.name.match(/^(.*?)\s*\((upcoming|planned)\)\s*(.*)$/i);
+  const name = m ? `${m[1]}${m[3] ? ' ' + m[3] : ''}` : it.name;
+  const tag = m ? `<em class="pj-nc-tag">${m[2][0].toUpperCase()}${m[2].slice(1).toLowerCase()}</em>` : '';
+  const far = it.mins !== undefined ? `${it.mins} min` : it.distance ?? '';
+  return `<span class="pj-nc-name">${esc(name)}${tag}</span>${far ? `<span class="pj-mins">${esc(far)}</span>` : ''}`;
+};
 const monthName = (m: string) =>
   new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -130,8 +163,8 @@ const monthName = (m: string) =>
         <div class="pj-scrim"></div>
       </>
     )}
+    <a class="pj-back" href="/projects/"><span aria-hidden="true">←</span> All projects</a>
     <div class="pj-hero-in">
-      <a class="pj-back" href="/projects/">← All projects</a>
       <p class="pj-status"><i></i>{statusLabel} · {p.loc}</p>
       <h1><em>RWD</em>{shortName}</h1>
       {p.tagline && <p class="pj-tag">{p.tagline}</p>}
@@ -162,8 +195,8 @@ const monthName = (m: string) =>
         {p.possession && <div><dt>Possession</dt><dd>{p.possession}</dd></div>}
       </dl>
       <div class="pj-info-side">
-        <a class="pj-call" href="tel:+914440094009">Call sales · 044 4009 4009</a>
-        {p.rera && <p class="pj-rera">TN RERA No: {p.rera}</p>}
+        {p.rera && <p class="pj-rera"><b>TN RERA No.</b> {p.rera}</p>}
+        <a class="pj-call" href="tel:+914440094009"><span>Call sales</span> 044 4009 4009</a>
       </div>
     </div>
 
@@ -175,6 +208,12 @@ const monthName = (m: string) =>
       {p.reasons.length > 0 && (
         <Section id="reasons" label="Why this project">
           <ol class="pj-reasons">{p.reasons.map((r) => <li>{r}</li>)}</ol>
+        </Section>
+      )}
+
+      {p.downloads.length > 0 && (
+        <Section id="downloads" label={p.downloads.length > 1 ? 'Brochures' : 'Brochure'}>
+          <Brochures name={p.name} slug={p.slug} downloads={p.downloads} />
         </Section>
       )}
 
@@ -220,23 +259,25 @@ const monthName = (m: string) =>
       {p.amenities.length > 0 && (
         <Section id="amenities" label="Features & Amenities">
           <Provisional when={isProvisional('amenities')} note="Grouping carried over from the old site — RWD to confirm the categories." />
-          <div class="pj-groups">
-            {p.amenities.map((g) => (
-              <div class="pj-group">
-                <h3>{g.group}</h3>
-                <ul class="pj-amen">{g.items.map((a) => <li>{a}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+          <Amenities groups={p.amenities} />
         </Section>
       )}
 
       {p.specifications.length > 0 && (
         <Section id="specifications" label="Specifications">
           <Provisional when={isProvisional('specifications')} />
-          <dl class="pj-specs">
-            {p.specifications.map((s) => (<><dt>{s.head}</dt><dd>{s.body}</dd></>))}
-          </dl>
+          <div class="pj-specs">
+            {p.specifications.map((s) => (
+              <div class="pj-spec">
+                <h3>{s.head}</h3>
+                <ul>
+                  {specParts(s.body).map((it) => (
+                    <li>{it.k && <b>{it.k}</b>}{it.v}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </Section>
       )}
 
@@ -256,17 +297,28 @@ const monthName = (m: string) =>
           {p.nearby.length > 0 && (
             <>
               <Provisional when={isProvisional('nearby')} note="Landmarks are correct; drive times are not yet confirmed by RWD." />
-              <div class="pj-groups pj-near">
-                {p.nearby.map((g) => (
-                  <div class="pj-group">
-                    <h3>{g.group}</h3>
-                    <ul>
-                      {g.items.map((it) => (
-                        <li>{it.name}{it.mins !== undefined && <span class="pj-mins">{it.mins} min</span>}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+              <div class="pj-near">
+                {p.nearby.map((g) => {
+                  const rows = g.items.map(nearRow);
+                  /* "Show 1 more" is a click for nothing: fold only when it saves 3+. */
+                  const shown = rows.length > NEAR_SHOWN + 2 ? NEAR_SHOWN : rows.length;
+                  return (
+                    <div class="pj-nc">
+                      <div class="pj-nc-head">
+                        <span class="pj-nc-ico" aria-hidden="true" set:html={NEAR_ICON[g.group] ?? NEAR_ICON.default} />
+                        <h3>{g.group}</h3>
+                        <span class="pj-nc-n">{rows.length}</span>
+                      </div>
+                      <ul>{rows.slice(0, shown).map((r) => <li set:html={r} />)}</ul>
+                      {rows.length > shown && (
+                        <details class="pj-nc-more">
+                          <summary>Show {rows.length - shown} more</summary>
+                          <ul>{rows.slice(shown).map((r) => <li set:html={r} />)}</ul>
+                        </details>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </>
           )}
@@ -334,20 +386,6 @@ const monthName = (m: string) =>
         </Section>
       )}
 
-      {p.downloads.length > 0 && (
-        <Section id="downloads" label="Downloads">
-          <div class="pj-dl">
-            {p.downloads.map((d) => (
-              <a class:list={['pj-dl-item', { gated: d.gated }]}
-                 href={d.gated ? `/enquiry/?want=${encodeURIComponent(d.label)}&project=${p.slug}` : d.file}>
-                <b>{d.label}</b>
-                <span>{d.gated ? 'Share your details to download' : 'Download'}</span>
-              </a>
-            ))}
-          </div>
-        </Section>
-      )}
-
       {p.faqs.length > 0 && (
         <Section id="faqs" label="Frequently asked">
           <div class="pj-faqs">
@@ -386,5 +424,5 @@ const monthName = (m: string) =>
 </article>
 </section>
 
-<script src="/assets/js/project-nav.js" is:inline></script>
+<script src={v('/assets/js/project-nav.js')} is:inline></script>
 </Base>

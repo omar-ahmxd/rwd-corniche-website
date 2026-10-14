@@ -1,0 +1,67 @@
+---
+/* Features & Amenities: a headline count, a chip per category that narrows
+   the cards to it, and a card per category with its icon and its items
+   ticked off. Cards flow in columns so a long list and a short one sit
+   side by side without a gap under the short one. Without JavaScript the
+   chips are hidden and every card shows. */
+interface Group { group: string; items: string[] }
+interface Props { groups: Group[] }
+const { groups } = Astro.props;
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+
+const svg = (d: string) =>
+  `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON: Record<string, string> = {
+  Wellness: svg('<path d="M12 21c-4-2.5-7-6-7-10a7 7 0 0 1 7-7 7 7 0 0 1 7 7c0 4-3 7.5-7 10z"/><path d="M12 21V9"/><path d="M12 13l-3-3M12 16l3-3"/>'),
+  Sports: svg('<circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c3 1 5.5 0 8.5-3M20.5 14.5c-3-1-5.5 0-8.5 3M8 3.8c2 3 2 6 .5 9.7M16 20.2c-2-3-2-6-.5-9.7"/>'),
+  Kids: svg('<circle cx="12" cy="8" r="5"/><path d="M12 13v2M12 15c-1 2 1 3 0 6"/><path d="M10 13h4"/>'),
+  Community: svg('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.2c.6-.1 1.3-.2 2-.2 2.8 0 5 2.2 5 5"/>'),
+  Convenience: svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+  Landscape: svg('<path d="M12 22v-6"/><path d="M12 16c-4 0-7-2.5-7-6 0-2.5 1.6-4.4 3.6-5.2A4.5 4.5 0 0 1 12 2a4.5 4.5 0 0 1 3.4 2.8C17.4 5.6 19 7.5 19 10c0 3.5-3 6-7 6z"/>'),
+  Safety: svg('<path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+};
+const fallback = svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>');
+const key = (g: string) => g.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<div class="am" data-amen>
+  <div class="am-top">
+    <p class="am-total"><b>{total}</b> amenities across {groups.length} {groups.length === 1 ? 'category' : 'categories'}</p>
+    {groups.length > 1 && (
+      <div class="am-chips" role="group" aria-label="Show a category">
+        <button type="button" aria-pressed="true" data-am="all">All</button>
+        {groups.map((g) => (
+          <button type="button" aria-pressed="false" data-am={key(g.group)}>{g.group} <span>{g.items.length}</span></button>
+        ))}
+      </div>
+    )}
+  </div>
+  <div class="am-cards">
+    {groups.map((g) => (
+      <section class="am-card" data-am-group={key(g.group)}>
+        <header>
+          <span class="am-ico" aria-hidden="true" set:html={ICON[g.group] ?? fallback} />
+          <h3>{g.group}</h3>
+          <span class="am-n">{g.items.length}</span>
+        </header>
+        <ul>{g.items.map((a) => <li>{a}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+(function () {
+  document.querySelectorAll('[data-amen]').forEach(function (box) {
+    var chips = box.querySelectorAll('[data-am]');
+    var cards = box.querySelectorAll('[data-am-group]');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var k = c.getAttribute('data-am');
+        chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+        cards.forEach(function (card) { card.hidden = k !== 'all' && card.getAttribute('data-am-group') !== k; });
+        box.classList.toggle('am-one', k !== 'all');
+      });
+    });
+  });
+}());
+</script>

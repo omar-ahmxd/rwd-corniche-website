@@ -15,13 +15,9 @@
 /_backup/
 /_source/
 
-# Local-only helpers.
-/serve.cmd
-/serve.sh
+# Docs, not site.
 /DEPLOY.md
 
-# The 181-frame scrubber the hero used before the descent. 56MB, referenced by
-# nothing in the site any more — only by the cache rules, which have been
-# repointed. Still in git; excluded here so it stops being uploaded.
-/assets/media/frames/
-/assets/media/frames.json
+# Local build output and caches: Vercel builds from source.
+/dist/
+/.astro/

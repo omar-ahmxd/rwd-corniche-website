@@ -55,7 +55,7 @@
    The furniture over it carries the brand instead. */
 #page-atlas .leaflet-control-attribution{
   background:rgba(255,255,255,.82); color:#5A554E;
-  font:400 10px/1.5 var(--lux-sans); padding:3px 8px;
+  font:400 16px/1.5 var(--lux-sans); padding:3px 8px;
 }
 #page-atlas .leaflet-control-attribution a{ color:#6B5A3A }
 
@@ -76,7 +76,7 @@
 }
 #page-atlas .at-where-k{
   margin:0 0 6px;
-  font:500 10px/1 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase;
   color:var(--gold);
 }
 #page-atlas .at-where-v{
@@ -84,7 +84,7 @@
 }
 #page-atlas .at-where-d{
   margin:8px 0 0;
-  font:500 10.5px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
   color:var(--mute);
 }
 
@@ -97,17 +97,17 @@
 }
 #page-atlas .at-title{
   margin:0; display:flex; align-items:baseline; gap:12px;
-  font:500 10.5px/1 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.24em; text-transform:uppercase;
   color:var(--gold);
 }
 #page-atlas .at-title b{
-  font:400 15px/1 var(--lux); letter-spacing:.02em; color:var(--ink-1);
+  font:400 16px/1 var(--lux); letter-spacing:.02em; color:var(--ink-1);
 }
 #page-atlas .at-chips{ display:flex; gap:7px; flex-wrap:wrap; margin-left:auto }
 #page-atlas .at-chip{
   padding:8px 15px; background:rgba(255,255,255,.88); border:1px solid var(--rule);
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  font:500 10px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
   color:var(--mute); cursor:pointer;
   transition:color .25s, border-color .25s, background .25s;
 }
@@ -142,7 +142,7 @@
 /* Place labels, ours rather than the basemap's. */
 #page-atlas .at-label{
   background:none; border:0; pointer-events:none; white-space:nowrap;
-  font:500 9.5px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
   color:var(--ink-1);
   text-shadow:0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff;
 }
@@ -168,7 +168,7 @@
   position:absolute; left:0; top:0;
   display:inline-flex; align-items:center; gap:8px; padding:8px 14px;
   background:rgba(7,7,10,.82);
-  font:500 9.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
   color:var(--paper-i);
 }
 #page-atlas .at-card-tag i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
@@ -178,35 +178,35 @@
 #page-atlas .at-card-in{ padding:clamp(18px,2.4vw,24px) }
 #page-atlas .at-card-loc{
   margin:0 0 6px;
-  font:500 10px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
   color:var(--gold);
 }
 #page-atlas .at-card-in h2{
   margin:0; font:400 clamp(21px,2vw,27px)/1.14 var(--lux); color:var(--ink-1);
 }
 #page-atlas .at-card-say{
-  margin:10px 0 0; font:300 italic 14.5px/1.55 var(--lux); color:var(--say);
+  margin:10px 0 0; font:400 italic 16px/1.55 var(--lux); color:var(--say);
 }
 #page-atlas .at-card-spec{
-  margin:10px 0 0; font:300 13.5px/1.6 var(--lux-sans); color:var(--mute);
+  margin:10px 0 0; font:400 16px/1.6 var(--lux-sans); color:var(--mute);
 }
 #page-atlas .at-card-meta{
   display:flex; flex-wrap:wrap; gap:5px 14px; margin:14px 0 0; padding-top:13px;
   border-top:1px solid var(--rule);
-  font:500 10px/1.5 var(--lux-sans); letter-spacing:.14em; text-transform:uppercase;
+  font:500 16px/1.5 var(--lux-sans); letter-spacing:.14em; text-transform:uppercase;
   color:var(--mute);
 }
 #page-atlas .at-card-meta .at-rera{ color:var(--gold) }
 #page-atlas .at-card-go{
   display:flex; align-items:center; justify-content:space-between; gap:12px;
   margin-top:16px; padding:14px 18px; background:var(--ink-1); color:var(--paper-i);
-  font:500 10.5px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase;
   transition:background .25s;
 }
 #page-atlas .at-card-go:hover{ background:var(--gold); color:var(--ink-1) }
 #page-atlas .at-card-soon{
   margin:14px 0 0; padding-top:13px; border-top:1px solid var(--rule);
-  font:300 13.5px/1.6 var(--lux-sans); color:var(--mute);
+  font:400 16px/1.6 var(--lux-sans); color:var(--mute);
 }
 #page-atlas .at-card-x{
   position:absolute; right:0; top:0; z-index:2;
@@ -239,7 +239,7 @@
 #page-atlas .at-hint{
   position:absolute; right:clamp(14px,2.4vw,30px); bottom:clamp(14px,2vh,20px); z-index:410;
   margin:0; pointer-events:none;
-  font:500 9.5px/1.6 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  font:500 16px/1.6 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
   color:var(--ink-1); text-align:right;
   text-shadow:0 0 4px #fff, 0 0 8px #fff;
   transition:opacity .5s;
@@ -250,7 +250,7 @@
 /* The status badge when a card has no render to sit it on. */
 #page-atlas .at-card-flag{
   display:inline-flex; align-items:center; gap:8px; margin:0 0 14px;
-  font:500 9.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
   color:var(--gold);
 }
 #page-atlas .at-card-flag i{ width:6px; height:6px; border-radius:50%; background:var(--gold) }
@@ -281,7 +281,7 @@
 #page-atlas .at-tip-body{ padding:13px 15px 15px }
 #page-atlas .at-tip-tag{
   display:flex; align-items:center; gap:7px; margin:0 0 8px;
-  font:500 9px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
   color:var(--gold);
 }
 #page-atlas .at-tip-tag i{ width:5px; height:5px; border-radius:50%; background:var(--gold) }
@@ -293,9 +293,9 @@
 }
 #page-atlas .at-tip-loc{
   margin:5px 0 0;
-  font:500 9.5px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
+  font:500 16px/1 var(--lux-sans); letter-spacing:.18em; text-transform:uppercase;
   color:var(--gold);
 }
 #page-atlas .at-tip-spec{
-  margin:9px 0 0; font:300 12.5px/1.5 var(--lux-sans); color:var(--mute);
+  margin:9px 0 0; font:400 16px/1.5 var(--lux-sans); color:var(--mute);
 }

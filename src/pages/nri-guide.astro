@@ -1,4 +1,5 @@
 ---
+import { v } from '../lib/asset';
 import Base from '../layouts/Base.astro';
 
 /* The NRI guide.
@@ -203,5 +204,5 @@ const schema = [
   </div>
 </section>
 
-<script src="/assets/js/lead-forms.js" is:inline></script>
+<script src={v('/assets/js/lead-forms.js')} is:inline></script>
 </Base>

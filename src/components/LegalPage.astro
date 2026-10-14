@@ -1,0 +1,56 @@
+---
+/* The frame every legal page shares: the editorial hero, a dated prose
+   column, and a rail linking the set to each other, so whichever one a
+   footer link lands on, the rest are one click away. */
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  lede: string;
+  /* ISO date the text was last changed. */
+  updated: string;
+  /* Which entry in the rail is this page. */
+  here: string;
+}
+const { title, description, h1, lede, updated, here } = Astro.props;
+
+const SET = [
+  { key: 'privacy', href: '/legal/privacy/', text: 'Privacy policy' },
+  { key: 'terms', href: '/legal/terms/', text: 'Terms of use' },
+  { key: 'disclaimer', href: '/legal/disclaimer/', text: 'Disclaimer' },
+  { key: 'rera', href: '/legal/rera/', text: 'RERA registrations' },
+  { key: 'official', href: '/legal/official-website/', text: 'Official website warning' },
+];
+const when = new Date(updated + 'T00:00:00+05:30').toLocaleDateString('en-IN', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
+});
+---
+<Base title={title} description={description} css={['/assets/css/editorial.css', '/assets/css/legal.css']}>
+<section class="page rwd-editorial rwd-legal">
+
+  <header class="ed-hero">
+    <div class="ed-in">
+      <p class="ed-eyebrow"><span class="dots"><i></i><i></i></span>Legal</p>
+      <h1>{h1}</h1>
+      <p class="ed-lede">{lede}</p>
+    </div>
+  </header>
+
+  <div class="ed-sec">
+    <div class="ed-in lg-grid">
+      <article class="lg-prose">
+        <p class="lg-date">Last updated <time datetime={updated}>{when}</time></p>
+        <slot />
+      </article>
+      <nav class="lg-rail" aria-label="Legal pages">
+        {SET.map((s) => (
+          <a href={s.href} aria-current={s.key === here ? 'page' : undefined}>{s.text}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+
+</section>
+</Base>

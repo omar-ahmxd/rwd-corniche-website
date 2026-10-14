@@ -1,4 +1,5 @@
 ---
+import { v } from '../../lib/asset';
 import Base from '../../layouts/Base.astro';
 
 /* Brief §10, Landowners / Development Partnerships. The copy is the brief's,
@@ -94,10 +95,6 @@ const schema = [{
             attached to each, are discussed case by case against the specifics of
             the site.</p>
         </div>
-        <p class="ed-prov"><b>Pending confirmation</b>RWD to confirm which
-          partnership models to name publicly — joint development, development
-          management, outright purchase — and whether any indicative revenue-share
-          bands may be published.</p>
       </div>
     </section>
   </div>
@@ -129,17 +126,16 @@ const schema = [{
         </label>
         <label class="wide"><span>Message</span><textarea name="message" rows="4"
           placeholder="Anything we should know — approvals in place, existing plans, your timeline"></textarea></label>
-        <label class="wide"><span>Upload a document <em>(optional)</em></span>
-          <input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png" /></label>
+        <p class="f-note wide">Have a survey sketch, patta or approval in hand? Send it to
+          <a href="mailto:sales@rwd.in">sales@rwd.in</a> or on
+          <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">WhatsApp</a>
+          after you submit, with your name, and it will join your enquiry.</p>
         <div class="ed-act">
           <button class="btn btn-solid" type="submit">Submit a land opportunity</button>
           <a class="btn btn-line" href="tel:+914440094009">Call 044 4009 4009</a>
         </div>
         <div class="form-ok"><span class="dots"><i></i><i></i></span> Received — the development team will review it and come back to you.</div>
       </form>
-      <p class="ed-prov"><b>Not yet wired</b>File uploads need the lead endpoint
-        before they can be delivered; until then the form hands over a phone
-        number rather than claiming to have sent anything.</p>
     </div>
   </section>
 
@@ -154,5 +150,5 @@ const schema = [{
   </div>
 </section>
 
-<script src="/assets/js/lead-forms.js" is:inline></script>
+<script src={v('/assets/js/lead-forms.js')} is:inline></script>
 </Base>

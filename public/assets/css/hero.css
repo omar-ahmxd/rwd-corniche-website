@@ -251,7 +251,7 @@ html.booting, html.booting body{ overflow:hidden }
 
 .boot-tag{
   margin:16px 0 0;
-  font:400 clamp(9px,1.4vw,11px)/1 var(--mono);
+  font:400 clamp(16px,1.4vw,16px)/1 var(--mono);
   letter-spacing:.28em; text-transform:uppercase; color:var(--grey);
 }
 
@@ -267,7 +267,7 @@ html.booting, html.booting body{ overflow:hidden }
 
 .boot-pct{
   margin:14px 0 0;
-  font:400 11px/1 var(--mono);
+  font:400 16px/1 var(--mono);
   letter-spacing:.16em; color:var(--grey);
   font-variant-numeric:tabular-nums;
 }
@@ -276,7 +276,7 @@ html.booting, html.booting body{ overflow:hidden }
    be said — there is nothing else on screen. */
 .boot-error{
   max-width:46ch; margin:22px 0 0;
-  font:400 13px/1.7 var(--body); color:var(--green); text-align:center;
+  font:400 16px/1.7 var(--body); color:var(--green); text-align:center;
 }
 
 /* ---- Fold -------------------------------------------------------------
@@ -328,7 +328,7 @@ html.booting, html.booting body{ overflow:hidden }
   padding:12px 18px;
   background:rgba(11,11,12,.82); backdrop-filter:blur(8px);
   border:1px solid rgba(118,188,33,.5);
-  color:var(--white); font:500 13px/1 var(--body);
+  color:var(--white); font:500 16px/1 var(--body);
   letter-spacing:.04em; white-space:nowrap;
   cursor:pointer; -webkit-tap-highlight-color:transparent;
   opacity:0; transition:opacity .5s ease, transform .15s ease;
@@ -409,7 +409,7 @@ html.booting, html.booting body{ overflow:hidden }
 .curtain .ct-eyebrow{
   display:flex; align-items:center; gap:12px;
   margin:0 0 clamp(22px,3vh,34px);
-  font:300 clamp(9.5px,.78vw,11.5px)/1 var(--lux-sans);
+  font:400 clamp(16px,.78vw,16px)/1 var(--lux-sans);
   text-transform:uppercase; letter-spacing:.3em;
   color:rgba(255,255,255,.70);
 }
@@ -454,7 +454,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 
 .curtain .ct-sub{
   margin:0; max-width:44ch;
-  font:300 clamp(13.5px,1.06vw,16px)/1.72 var(--lux-sans);
+  font:400 clamp(16px,1.06vw,16px)/1.72 var(--lux-sans);
   color:rgba(255,255,255,.80);
 }
 
@@ -469,7 +469,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 .ct-btn{
   display:inline-block;
   padding:clamp(14px,1.9vh,19px) clamp(24px,2.4vw,38px);
-  font:400 clamp(10.5px,.84vw,12.5px)/1 var(--lux-sans);
+  font:400 clamp(16px,.84vw,16px)/1 var(--lux-sans);
   text-transform:uppercase; letter-spacing:.22em; text-decoration:none;
   transition:background .35s ease, color .35s ease,
              border-color .35s ease, transform .35s ease;
@@ -613,7 +613,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
   position:absolute; top:16px; left:16px;
   display:inline-flex; align-items:center; gap:8px;
   padding:8px 13px; background:var(--ink); color:var(--white);
-  font:500 11px/1 var(--mono); letter-spacing:.13em; text-transform:uppercase;
+  font:500 16px/1 var(--mono); letter-spacing:.13em; text-transform:uppercase;
 }
 .og-tag i{ width:6px; height:6px; border-radius:50%; background:var(--green) }
 
@@ -627,24 +627,24 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 }
 .og-loc{
   margin:0 0 10px;
-  font:500 12px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  font:500 16px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
   color:var(--grey);
 }
 .og-lead h3{
   margin:0; font:400 clamp(24px,2.8vw,36px)/1.06 var(--disp);
   text-transform:uppercase; letter-spacing:-.015em; color:var(--ink);
 }
-.og-say{ margin:14px 0 0; max-width:44ch; color:var(--grey); font-size:15.5px; line-height:1.6 }
+.og-say{ margin:14px 0 0; max-width:44ch; color:var(--grey); font-size:16px; line-height:1.6 }
 
 /* The numbers the buyer is actually comparing, on the card, so they do not
    have to open three pages to compare three projects. */
 .og-about{
   margin:16px 0 0; max-width:52ch;
-  font:300 15.5px/1.65 var(--body); color:#333834;
+  font:400 16px/1.65 var(--body); color:#333834;
 }
 .og-rera{
   margin:20px 0 0;
-  font:400 11px/1.6 var(--mono); letter-spacing:.02em; color:var(--grey);
+  font:400 16px/1.6 var(--mono); letter-spacing:.02em; color:var(--grey);
 }
 .og-facts{
   list-style:none; display:flex; flex-wrap:wrap; gap:0;
@@ -658,7 +658,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 }
 .og-facts span{
   display:block; margin-top:7px;
-  font:500 10.5px/1.3 var(--mono); letter-spacing:.13em; text-transform:uppercase;
+  font:500 16px/1.3 var(--mono); letter-spacing:.13em; text-transform:uppercase;
   color:var(--grey);
 }
 
@@ -692,7 +692,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 
 .og-kind{
   margin:0 0 auto; position:relative;
-  font:500 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  font:500 16px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
   color:var(--grey);
 }
 .og-side h3{
@@ -701,13 +701,13 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
   text-transform:uppercase; letter-spacing:-.01em;
 }
 .og-side .og-loc{ margin:12px 0 0; color:#9AA39C; position:relative }
-.og-spec{ margin:8px 0 0; position:relative; color:#C9C9C4; font-size:14.5px }
+.og-spec{ margin:8px 0 0; position:relative; color:#C9C9C4; font-size:16px }
 
 /* ---- Shared call to action ---------------------------------------------- */
 .og-go{
   display:inline-flex; align-items:center; gap:10px;
   margin-top:auto; padding-top:26px; position:relative; align-self:start;
-  font:500 12.5px/1 var(--mono); letter-spacing:.11em; text-transform:uppercase;
+  font:500 16px/1 var(--mono); letter-spacing:.11em; text-transform:uppercase;
   padding-bottom:8px; border-bottom:2px solid var(--green);
 }
 .og-lead .og-go{ color:var(--ink) }
@@ -779,13 +779,13 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 .why li{ padding:26px 0 24px; border-top:1px solid var(--line) }
 .wy-n{
   display:block; margin-bottom:12px;
-  font:400 12px/1 var(--mono); letter-spacing:.1em; color:var(--green-deep);
+  font:400 16px/1 var(--mono); letter-spacing:.1em; color:var(--green-deep);
 }
 .why h3{
   margin:0 0 10px; font:400 20px/1.18 var(--disp);
   text-transform:uppercase; letter-spacing:-.01em; color:var(--ink);
 }
-.why p{ margin:0; max-width:46ch; font-size:15px; line-height:1.65; color:var(--grey) }
+.why p{ margin:0; max-width:46ch; font-size:16px; line-height:1.65; color:var(--grey) }
 
 /* ---- Careers: why RWD --------------------------------------------------- */
 .cr-why{
@@ -794,7 +794,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 }
 .cr-why li{
   padding:9px 15px; border:1px solid var(--line-dark);
-  font:500 12px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  font:500 16px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase;
   color:#C9C9C4;
 }
 
@@ -813,11 +813,11 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 }
 .find-row label{ display:grid; gap:9px }
 .find-row span{
-  font:500 11.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  font:500 16px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
   color:var(--grey);
 }
 .find-row select{
-  width:100%; padding:13px 14px; font:400 15px/1.4 var(--body);
+  width:100%; padding:13px 14px; font:400 16px/1.4 var(--body);
   color:var(--ink); background:var(--paper);
   border:1px solid var(--line); border-radius:0;
 }
@@ -828,7 +828,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 .legacy{ max-width:900px }
 .lg-eyebrow{
   margin:0 0 20px; max-width:44ch;
-  font:500 12.5px/1.5 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+  font:500 16px/1.5 var(--mono); letter-spacing:.12em; text-transform:uppercase;
   color:var(--green);
 }
 .legacy h2{
@@ -839,7 +839,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 }
 .lg-copy{
   margin:0 0 32px; max-width:68ch;
-  font:300 clamp(16px,1.7vw,18.5px)/1.68 var(--body); color:#D8D8D2;
+  font:400 clamp(16px,1.7vw,18.5px)/1.68 var(--body); color:#D8D8D2;
 }
 
 /* ---- 05.7 Chennai footprint ---------------------------------------------
@@ -853,9 +853,9 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
   background:var(--white); border:1px solid var(--line);
   transition:border-color .2s ease, background .2s ease;
 }
-.loc-chip span{ font:500 15px/1 var(--body); color:var(--ink) }
+.loc-chip span{ font:500 16px/1 var(--body); color:var(--ink) }
 .loc-chip b{
-  font:500 11px/1 var(--mono); letter-spacing:.06em; color:var(--green-deep);
+  font:500 16px/1 var(--mono); letter-spacing:.06em; color:var(--green-deep);
 }
 .loc-chip:hover{ border-color:var(--ink); background:var(--paper) }
 .loc-chip:focus-visible{ outline:2px solid var(--green); outline-offset:2px }
@@ -875,7 +875,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 }
 .land p{
   margin:0; max-width:56ch;
-  font:300 clamp(16px,1.7vw,18px)/1.68 var(--body); color:#333834;
+  font:400 clamp(16px,1.7vw,18px)/1.68 var(--body); color:#333834;
 }
 .land{ border-top:1px solid var(--line); padding-top:clamp(40px,5vw,64px) }
 
@@ -894,12 +894,12 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 .grp-mark img{ max-width:100%; max-height:86px; width:auto; object-fit:contain }
 
 .grp-name{
-  margin:0; font:600 15.5px/1.35 var(--body); color:var(--ink);
+  margin:0; font:600 16px/1.35 var(--body); color:var(--ink);
   padding-top:16px; border-top:1px solid var(--line);
 }
 .grp-say{
   margin:7px 0 0;
-  font:400 11.5px/1.4 var(--mono); letter-spacing:.08em; color:var(--grey);
+  font:400 16px/1.4 var(--mono); letter-spacing:.08em; color:var(--grey);
 }
 
 
@@ -911,7 +911,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 ------------------------------------------------------------------------- */
 .block-head .eyebrow{
   display:flex; align-items:center; gap:18px;
-  font-size:14px; font-weight:500; letter-spacing:.16em;
+  font-size:16px; font-weight:500; letter-spacing:.16em;
   color:var(--ink);
 }
 /* The rule runs from the label to the edge of the measure. */

@@ -41,7 +41,22 @@
     box.classList.add('show');
   }
 
+  /* One line under the send button on every form: what sending means, and
+     where the policy is. Added here rather than typed into ten forms. */
+  function note(form) {
+    var btn = form.querySelector('button[type="submit"]');
+    if (!btn || form.querySelector('.f-privacy')) return;
+    var p = document.createElement('p');
+    p.className = 'f-privacy';
+    p.innerHTML = 'By sending this you agree to RWD contacting you about it. ' +
+      '<a href="/legal/privacy/">Privacy policy</a>';
+    // After the whole button row, not between the buttons in it.
+    var at = btn.closest('.f-act, .ed-act') || btn;
+    at.parentNode.insertBefore(p, at.nextSibling);
+  }
+
   function wire(form) {
+    note(form);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
