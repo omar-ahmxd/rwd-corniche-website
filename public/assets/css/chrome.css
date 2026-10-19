@@ -2,7 +2,7 @@
 
 /* RWD — the chrome
    ==========================================================================
-   The header, the Projects panel, the mobile drawer and the phone action bar,
+   The header, the Projects panel, the mobile drawer and the Enquire button,
    brought onto the same terms as the descent and the home page.
 
    The bar had three problems, all of them visible on any screenshot:
@@ -122,13 +122,6 @@ body>header:not(.solid) .sub{
 }
 body>header:not(.solid) .col + .col{ border-left-color:rgba(203,174,128,.18) }
 
-body>header.plate .mobile-menu,
-body>header:not(.solid) .mobile-menu{
-  background:var(--bark-bar); border-top-color:rgba(203,174,128,.22);
-}
-body>header:not(.solid) .mobile-menu a{ border-bottom-color:rgba(203,174,128,.16) }
-body>header:not(.solid) .mobile-menu a.active{ color:var(--gold-lt) }
-
 
 /* ---- The light state ----------------------------------------------------
    `solid` is the state on paper — everywhere that is not the descent and not
@@ -232,40 +225,143 @@ body>header.solid .sub a:hover{
 body>header:not(.solid) .sub a:hover{ background:rgba(203,174,128,.12) }
 
 
-/* ---- The drawer --------------------------------------------------------- */
+/* ---- The drawer ---------------------------------------------------------
+   A sheet the full height of the screen under the bar, in the bar's bark,
+   rather than a strip of grey links hanging off it. The menu is Maven Pro, as
+   rwd.in sets its navigation, at a size a thumb can't miss; only the pane
+   titles are Lora. Projects and Partner each slide in as a pane
+   of their own, with Back to return. Projects is the bar's dropdown laid
+   flat: Ongoing and Completed under their own heads, every project by name
+   with its locality under it.
 
-body>header.solid .mobile-menu{
-  background:var(--bar); border-top-color:var(--bar-rule);
-}
-body>header.solid .mobile-menu a{
-  color:var(--bar-ink); border-bottom-color:rgba(16,15,14,.10);
-}
-body>header.solid .mobile-menu a.active{ color:var(--gold) }
-body>header .mobile-menu a{ font:400 16px/1 var(--lux-sans); letter-spacing:.2em; text-transform:uppercase }
-
-
-/* ---- The phone action bar -----------------------------------------------
-   Fixed to the bottom edge on phones, and until now the second green block
-   on a page with no other green in it.
+   The phone action bar is gone; Enquire is the round button in the corner,
+   which the open sheet covers.
 ------------------------------------------------------------------------- */
 
-@media (max-width:900px){
-  .actionbar{
-    background:#2B211A;
-    border-top-color:rgba(203,174,128,.30);
-  }
-  .actionbar a{
-    font:400 16px/1 var(--lux-sans);
-    letter-spacing:.2em; text-transform:uppercase;
-    color:#CFC8BC;
-    border-left-color:rgba(203,174,128,.20);
-  }
-  .actionbar a:active{ background:rgba(203,174,128,.10) }
-  .actionbar .ab-cta{
-    background:#F4F1EA; color:#2B211A; font-weight:400;
-  }
-  .actionbar a:focus-visible{ outline:2px solid var(--gold); outline-offset:-3px }
+body>header .mobile-menu{
+  --mm-ink:#EFE9DE;
+  --mm-dim:#A89E8F;
+  --mm-rule:rgba(203,174,128,.16);
+  display:block;
+  position:fixed; top:68px; left:0; right:0; bottom:0;
+  padding:0; overflow:hidden;
+  background:var(--bark-bar);
+  border-top:1px solid rgba(203,174,128,.22);
+  opacity:0; visibility:hidden;
+  transform:translateY(-8px);
+  transition:opacity .28s ease, transform .36s cubic-bezier(.22,.61,.36,1), visibility 0s .36s;
 }
+body>header .mobile-menu.open{
+  opacity:1; visibility:visible; transform:none;
+  transition:opacity .28s ease, transform .36s cubic-bezier(.22,.61,.36,1), visibility 0s;
+}
+html.mm-lock, html.mm-lock body{ overflow:hidden }
+
+/* Panes stack in the same box; the one named by data-view is in place, the
+   menu steps a little left as a pane comes over it. */
+body>header .mm-pane{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  padding:20px 24px calc(28px + env(safe-area-inset-bottom));
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  background:var(--bark-bar);
+  transform:translateX(100%);
+  transition:transform .42s cubic-bezier(.22,.61,.36,1), opacity .42s ease;
+}
+body>header .mobile-menu[data-view="root"] .mm-root,
+body>header .mobile-menu[data-view="projects"] [data-pane="projects"],
+body>header .mobile-menu[data-view="partner"] [data-pane="partner"]{ transform:none }
+body>header .mobile-menu:not([data-view="root"]) .mm-root{
+  transform:translateX(-22%); opacity:0;
+}
+
+/* The menu */
+body>header .mm-list{ display:flex; flex-direction:column }
+body>header .mm-list > a,
+body>header .mm-list > .mm-go{
+  display:flex; align-items:center; justify-content:space-between;
+  width:100%; padding:17px 0; margin:0;
+  background:none; border:0; border-bottom:1px solid var(--mm-rule);
+  font:400 22px/1.1 var(--rwd-sans); letter-spacing:.01em; text-transform:none;
+  color:var(--mm-ink); text-align:left; cursor:pointer;
+}
+body>header .mm-list > a:active,
+body>header .mm-list > .mm-go:active{ color:var(--gold-lt) }
+body>header .mm-list > .active{ color:var(--gold-lt) }
+body>header .mm-arrow{
+  width:8px; height:8px; margin-right:4px;
+  border:solid var(--gold-lt); border-width:1.5px 1.5px 0 0;
+  transform:rotate(45deg);
+}
+
+
+/* A pane */
+body>header .mm-back{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:10px;
+  padding:8px 0; margin:0 0 22px;
+  background:none; border:0; cursor:pointer;
+  color:var(--gold-lt);
+  font:400 12px/1 var(--rwd-sans); letter-spacing:.22em; text-transform:uppercase;
+}
+body>header .mm-back::before{
+  content:""; width:7px; height:7px;
+  border:solid currentColor; border-width:0 0 1.5px 1.5px;
+  transform:rotate(45deg);
+}
+body>header .mm-title{
+  margin:0 0 6px;
+  font:400 34px/1.1 var(--rwd-serif); color:var(--mm-ink);
+}
+
+body>header .mm-group{ margin-top:26px }
+body>header .mm-head{
+  display:flex; justify-content:space-between; align-items:baseline;
+  margin:0; padding-bottom:12px;
+  border-bottom:1px solid rgba(203,174,128,.38);
+  font:400 11.5px/1 var(--rwd-sans); letter-spacing:.24em; text-transform:uppercase;
+  color:var(--gold-lt);
+}
+body>header .mm-n{ letter-spacing:.08em; color:var(--mm-dim) }
+body>header .mm-group ul,
+body>header .mm-plain{ list-style:none; margin:0; padding:0 }
+body>header .mm-group li a{
+  display:flex; flex-direction:column; gap:4px;
+  padding:12px 0; border-bottom:1px solid var(--mm-rule);
+  text-transform:none; letter-spacing:0;
+}
+body>header .mm-name{ font:500 17px/1.25 var(--rwd-sans); color:var(--mm-ink) }
+body>header .mm-loc{ font:400 13px/1.2 var(--rwd-sans); letter-spacing:.02em; color:var(--mm-dim) }
+body>header .mm-group li a:active .mm-name{ color:var(--gold-lt) }
+
+body>header .mm-plain{ margin-top:18px; border-top:1px solid rgba(203,174,128,.38) }
+body>header .mm-plain a{
+  display:block; padding:17px 0; border-bottom:1px solid var(--mm-rule);
+  font:400 20px/1.15 var(--rwd-sans); letter-spacing:.01em; text-transform:none;
+  color:var(--mm-ink);
+}
+
+body>header .mobile-menu a.mm-all{
+  align-self:flex-start; margin-top:30px; padding:6px 0;
+  border:0; border-bottom:1px solid rgba(203,174,128,.5);
+  font:400 12px/1 var(--rwd-sans); letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold-lt);
+}
+
+body>header .mobile-menu a:focus-visible,
+body>header .mobile-menu button:focus-visible{ outline:2px solid var(--gold-lt); outline-offset:3px }
+
+/* The burger becomes the close. */
+body>header .burger{ position:relative; width:40px; height:40px; align-items:center; justify-content:center }
+body>header .burger span{ transition:transform .3s cubic-bezier(.22,.61,.36,1), opacity .2s }
+body>header.menu-open .burger span:nth-child(1){ transform:translateY(7px) rotate(45deg) }
+body>header.menu-open .burger span:nth-child(2){ opacity:0 }
+body>header.menu-open .burger span:nth-child(3){ transform:translateY(-7px) rotate(-45deg) }
+
+@media (prefers-reduced-motion:reduce){
+  body>header .mobile-menu,
+  body>header .mm-pane{ transition:none }
+}
+
 
 
 /* ---- Labels over the picture --------------------------------------------
@@ -452,6 +548,41 @@ body>header nav.main .drill-all a{ text-transform:uppercase }
     transform:translate(100%,-50%) rotate(180deg);
     pointer-events:none; visibility:hidden;
     transition:none;
+  }
+}
+
+/* ---- The Enquire button -------------------------------------------------
+   The phone's version of the tab, in place of the Call / WhatsApp / Enquire
+   bar that used to run along the bottom edge: one round bone button in the
+   corner with a speech bubble on it, the shape a phone user already reads
+   as "talk to us". It takes no strip off the page, so nothing has to make
+   room for it. It sits behind an open drawer, and arrives with the header.
+------------------------------------------------------------------------- */
+.enquire-fab{ display:none }
+
+@media (max-width:900px){
+  .enquire-fab{
+    display:flex; align-items:center; justify-content:center;
+    position:fixed; z-index:96;
+    right:18px; bottom:calc(18px + env(safe-area-inset-bottom));
+    width:56px; height:56px; border-radius:50%;
+    background:#F4F1EA; color:var(--bark-bar);
+    border:1px solid rgba(43,33,26,.10);
+    box-shadow:0 10px 28px rgba(16,15,14,.32), 0 2px 6px rgba(16,15,14,.22);
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .5s cubic-bezier(.22,.61,.36,1), opacity .3s ease;
+  }
+  .enquire-fab svg{
+    width:24px; height:24px;
+    fill:none; stroke:currentColor; stroke-width:1.6;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .enquire-fab:active{ transform:scale(.94) }
+  .enquire-fab:focus-visible{ outline:2px solid var(--gold-lt); outline-offset:3px }
+  html.key-intro .enquire-fab,
+  html.mm-lock .enquire-fab{
+    opacity:0; transform:scale(.6);
+    pointer-events:none; visibility:hidden;
   }
 }
 

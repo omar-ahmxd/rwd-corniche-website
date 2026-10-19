@@ -19,11 +19,11 @@ const completed = byStatus('completed');
 
 const groups = [
   { key: 'ongoing', label: 'Ongoing Projects',
-    items: ongoing.map((p) => ({ text: `${p.data.name} – ${p.data.loc}`, href: projectHref(p.data), external: !!p.data.external })) },
+    items: ongoing.map((p) => ({ text: `${p.data.name} – ${p.data.loc}`, name: p.data.name, loc: p.data.loc, href: projectHref(p.data), external: !!p.data.external })) },
   { key: 'completed', label: 'Completed Projects',
-    items: completed.map((p) => ({ text: `${p.data.name} – ${p.data.loc}`, href: projectHref(p.data), external: false })) },
+    items: completed.map((p) => ({ text: `${p.data.name} – ${p.data.loc}`, name: p.data.name, loc: p.data.loc, href: projectHref(p.data), external: false })) },
   { key: 'soon', label: 'Coming Soon',
-    items: COMING_SOON.map((c) => ({ text: `${c.name} – ${c.place}`, href: '/projects/', external: false })) },
+    items: COMING_SOON.map((c) => ({ text: `${c.name} – ${c.place}`, name: c.name, loc: c.place, href: '/projects/', external: false })) },
 ];
 ---
 <header>
@@ -114,21 +114,65 @@ const groups = [
       <a href="/careers/" data-nav="careers" class:list={[{ active: nav === 'careers' }]}>Careers</a>
       <a href="/contact/" data-nav="contact" class:list={['nav-cta', { active: nav === 'contact' }]}>Contact</a>
     </nav>
-    <button class="burger" aria-label="Menu"
-            onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+    <button class="burger" type="button" aria-label="Menu"
+            aria-controls="mobilemenu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
-  <div class="mobile-menu">
-    <a href="/">Home</a>
-    <a href="/about/">About</a>
-    <a href="/projects/">Projects</a>
-    <a href="/partner/landowners/">Landowners &amp; JV</a>
-    <a href="/partner/channel-partners/">Channel Partners</a>
-    <a href="/nri-guide/">NRI Buyers</a>
-    <a href="/insights/">Insights</a>
-    <a href="/careers/">Careers</a>
-    <a href="/contact/">Contact</a>
-    <a href="/enquiry/">Enquire Now</a>
+  <!-- The drawer is a sheet with panes, the phone's version of the bar's two
+       steps: the menu, and a pane each for Projects and Partner that slides
+       in over it. nav.js switches data-view. -->
+  <div class="mobile-menu" id="mobilemenu" data-view="root">
+    <div class="mm-pane mm-root" data-pane="root">
+      <nav class="mm-list" aria-label="Menu">
+        <a href="/" class:list={[{ active: nav === 'home' }]}>Home</a>
+        <a href="/about/" class:list={[{ active: nav === 'about' }]}>About</a>
+        <button type="button" class:list={['mm-go', { active: nav === 'projects' }]}
+                data-go="projects" aria-controls="mm-projects">
+          Projects<span class="mm-arrow" aria-hidden="true"></span>
+        </button>
+        <button type="button" class:list={['mm-go', { active: nav === 'partner' || nav === 'nri' }]}
+                data-go="partner" aria-controls="mm-partner">
+          Partner<span class="mm-arrow" aria-hidden="true"></span>
+        </button>
+        <a href="/insights/" class:list={[{ active: nav === 'insights' }]}>Insights</a>
+        <a href="/careers/" class:list={[{ active: nav === 'careers' }]}>Careers</a>
+        <a href="/contact/" class:list={[{ active: nav === 'contact' }]}>Contact</a>
+      </nav>
+    </div>
+
+    <div class="mm-pane" id="mm-projects" data-pane="projects">
+      <button type="button" class="mm-back">Menu</button>
+      <p class="mm-title">Projects</p>
+      {groups.filter((g) => g.key !== 'soon').map((g) => (
+        <section class="mm-group">
+          <p class="mm-head"><span>{g.label}</span><span class="mm-n">{g.items.length}</span></p>
+          <ul>
+            {g.items.map((it) => (
+              <li>
+                <a href={it.href}
+                   target={it.external ? '_blank' : undefined}
+                   rel={it.external ? 'noopener' : undefined}>
+                  <span class="mm-name">{it.name}</span>
+                  <span class="mm-loc">{it.loc}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <a class="mm-all" href="/projects/">View all projects</a>
+    </div>
+
+    <div class="mm-pane" id="mm-partner" data-pane="partner">
+      <button type="button" class="mm-back">Menu</button>
+      <p class="mm-title">Partner</p>
+      <ul class="mm-plain">
+        <li><a href="/partner/landowners/">Landowners &amp; JV</a></li>
+        <li><a href="/partner/channel-partners/">Channel Partners</a></li>
+        <li><a href="/nri-guide/">NRI Buyers</a></li>
+        <li><a href="/contact/?route=invest">Investors</a></li>
+      </ul>
+    </div>
   </div>
 </header>

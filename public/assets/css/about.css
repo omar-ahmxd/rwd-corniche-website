@@ -389,9 +389,27 @@
   font:400 16px/1.4 var(--lux-sans); letter-spacing:.26em;
   text-transform:uppercase; color:var(--gold-lt);
 }
+/* Stacked on a phone it is the home page's medallion: the face in a gold
+   ring, and the words centred under it (home.css, section 3). */
 @media (max-width:820px){
-  #page-about .ab-chair{ grid-template-columns:1fr; gap:48px }
-  #page-about .ab-face{ max-width:300px }
+  #page-about .ab-chair{ grid-template-columns:1fr; gap:48px; justify-items:center; text-align:center }
+  #page-about .ab-face{
+    width:clamp(180px,52vw,220px); aspect-ratio:1;
+    border-radius:50%; overflow:hidden;
+    box-shadow:0 0 0 6px var(--ink), 0 0 0 7px var(--gold);
+  }
+  #page-about .ab-face img{
+    height:100%; aspect-ratio:1;
+    object-position:50% 0%;
+    transform:scale(1.4); transform-origin:50% 18%;
+  }
+  #page-about .ab-face::after{ display:none }
+  #page-about .ab-chair .eyebrow{ justify-content:center }
+  #page-about .ab-chair blockquote{ margin-inline:auto; font-size:clamp(20px,5.4vw,24px) }
+  #page-about .ab-chair blockquote::before{ position:static; margin:0 .08em 0 0 }
+  #page-about .ab-bio{ margin-inline:auto }
+  #page-about .ab-name::before{ margin-inline:auto }
+  #page-about .ab-name p + p{ font-size:13px; letter-spacing:.2em }
 }
 
 

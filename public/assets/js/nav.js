@@ -1,7 +1,5 @@
 /* RWD — header
-   One thing the site's own script does not do: the Projects dropdown. The
-   mobile drawer and the page router belong to the inline script in
-   index.html and are left alone.
+   The bar's dropdowns and the phone drawer.
 
    The bar no longer changes material under itself. It used to run three
    states — frosted over the scroll film, bark over the dark bands, paper
@@ -126,13 +124,106 @@
     });
   });
 
-  /* An open drawer needs something solid behind the bar whatever the scroll
-     position is. The drawer is the inline script's business; this only
-     watches it. */
-  var drawer = document.querySelector('.mobile-menu');
-  if (drawer && 'MutationObserver' in window) {
-    new MutationObserver(function () {
-      nav.classList.toggle('menu-open', drawer.classList.contains('open'));
-    }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+  /* ---- The drawer -------------------------------------------------------
+     A sheet under the bar with three panes: the menu, Projects and Partner.
+     A pane slides in over the menu and Back slides it away; closing always
+     resets to the menu, the way the Projects panel reopens on its groups.
+     The page under an open sheet does not scroll.
+  ---------------------------------------------------------------------- */
+
+  var drawer = nav.querySelector('.mobile-menu');
+  var burger = nav.querySelector('.burger');
+
+  function pane(name, focusEl) {
+    drawer.setAttribute('data-view', name);
+    [].forEach.call(drawer.querySelectorAll('.mm-pane'), function (p) {
+      var on = p.getAttribute('data-pane') === name;
+      p.inert = !on;
+      if (on) p.scrollTop = 0;
+    });
+    if (focusEl) focusEl.focus({ preventScroll: true });
   }
+
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    nav.classList.toggle('menu-open', open);
+    document.documentElement.classList.toggle('mm-lock', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (!open) pane('root');
+  }
+
+  if (drawer && burger) {
+    pane('root');
+
+    burger.addEventListener('click', function () {
+      setDrawer(!drawer.classList.contains('open'));
+    });
+
+    drawer.addEventListener('click', function (e) {
+      var go = e.target.closest('.mm-go');
+      var back = e.target.closest('.mm-back');
+      if (go) {
+        var name = go.getAttribute('data-go');
+        pane(name, drawer.querySelector('[data-pane="' + name + '"] .mm-back'));
+      } else if (back) {
+        var from = drawer.getAttribute('data-view');
+        pane('root', drawer.querySelector('.mm-go[data-go="' + from + '"]'));
+      } else if (e.target.closest('a')) {
+        setDrawer(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !drawer.classList.contains('open')) return;
+      if (drawer.getAttribute('data-view') !== 'root') {
+        var from = drawer.getAttribute('data-view');
+        pane('root', drawer.querySelector('.mm-go[data-go="' + from + '"]'));
+      } else {
+        setDrawer(false);
+        burger.focus();
+      }
+    });
+
+    /* Turned to landscape or a wider window, the burger is gone; a sheet
+       left open would have no way to close. */
+    window.matchMedia('(min-width:821px)').addEventListener('change', function (m) {
+      if (m.matches) setDrawer(false);
+    });
+  }
+
+  /* ---- Scroll tracks ----------------------------------------------------
+     A row that scrolls sideways — the project sheet's section strip, the
+     contact form's tabs — gets a visible bar under it. Phones draw no
+     scrollbar of their own, so without one nothing says the row goes on.
+     The thumb is the share of the row on screen, and follows the swipe; the
+     track hides itself whenever the row fits.
+  ---------------------------------------------------------------------- */
+
+  [].forEach.call(document.querySelectorAll('[data-scrolltrack]'), function (row) {
+    var track = document.createElement('div');
+    track.className = 'strack';
+    track.setAttribute('aria-hidden', 'true');
+    var thumb = document.createElement('i');
+    track.appendChild(thumb);
+    row.insertAdjacentElement('afterend', track);
+
+    var queued = false;
+    function draw() {
+      queued = false;
+      var w = row.clientWidth, sw = row.scrollWidth;
+      var fits = sw <= w + 1;
+      track.classList.toggle('off', fits);
+      if (fits) return;
+      var share = w / sw;
+      thumb.style.width = (share * 100) + '%';
+      thumb.style.transform = 'translateX(' + (row.scrollLeft / (sw - w) * (1 / share - 1) * 100) + '%)';
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+
+    row.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    draw();
+  });
 }());

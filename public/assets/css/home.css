@@ -335,6 +335,35 @@
   content:"”"; font-style:normal; color:var(--gold); opacity:.9;
 }
 #page-home .chair-grid > div:last-child{ position:relative }
+/* On a phone the spread stacks: plate above, words below. Left two-up, the
+   quotation got a 60px column, overflowed it, and the overflow widened the
+   whole page — which carried the header's menu button off the right edge.
+   Stacked, there is no facing page for the words to hang off, so the whole
+   column centres on the plate: a frontispiece and its inscription. The
+   opening mark comes back inside the measure, since a hung mark only reads
+   against a hard left edge. */
+@media (max-width:820px){
+  #page-home .chair-grid{ grid-template-columns:minmax(0,1fr); gap:44px; justify-items:center; text-align:center }
+  /* Centred, the plate becomes a medallion: the face alone in a circle with
+     a gold ring standing off it, which suits a single centred column better
+     than a tall rectangle does. The hairline under the plate goes with it. */
+  #page-home .chair-photo{
+    width:clamp(180px,52vw,220px); aspect-ratio:1;
+    border-radius:50%; overflow:hidden;
+    box-shadow:0 0 0 6px #0E0D0C, 0 0 0 7px var(--gold);
+  }
+  #page-home .chair-photo img{
+    width:100%; height:100%; aspect-ratio:1;
+    object-position:50% 0%;
+    transform:scale(1.4); transform-origin:50% 18%;
+  }
+  #page-home .chair-photo::before{ display:none }
+  #page-home .chair-grid .eyebrow{ justify-content:center }
+  #page-home .chair-quote{ font-size:clamp(20px,5.4vw,24px); margin:24px auto 0!important }
+  #page-home .chair-quote::before{ position:static; margin:0 .08em 0 0 }
+  #page-home .chair-meta::before{ margin-inline:auto }
+  #page-home .chair-meta .rl{ font-size:13px; letter-spacing:.2em; line-height:1.6 }
+}
 /* The two emphasised words were green and blue inside an italic line, which
    made them read as links. Upright inside an italic is the older and quieter
    way to stress a word. */

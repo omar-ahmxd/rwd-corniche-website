@@ -182,7 +182,7 @@ const monthName = (m: string) =>
   <!-- The sheet's contents, across the page under the hero rather than down
        a rail beside it, and held under the header as the page scrolls. -->
   <nav class="pj-tabs" aria-label="On this page">
-    <ul>{sections.map((s) => <li><button type="button" data-go={s.id}>{s.label}</button></li>)}</ul>
+    <ul data-scrolltrack>{sections.map((s) => <li><button type="button" data-go={s.id}>{s.label}</button></li>)}</ul>
   </nav>
 
   <div class="pj-body">

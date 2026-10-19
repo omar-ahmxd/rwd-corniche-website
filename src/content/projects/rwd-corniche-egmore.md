@@ -46,7 +46,7 @@ amenities:
   - Gym on 12th floor overlooking the Sea
   - Yoga Room / Prayer Hall
   - Aerobics Room
-  - Shower, steam & massage (gym caption)
+  - Shower, steam & massage
 - group: Community
   items:
   - Vibrant Party Area (rooftop)

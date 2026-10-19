@@ -113,23 +113,16 @@ const ogImage = new URL(image, Astro.site).href;
 <!-- Brief: non-negotiable. Most sales traffic arrives on a phone from
      WhatsApp, campaigns and search, and the next action has to be one thumb
      away on every page. -->
-<nav class="actionbar" aria-label="Quick contact">
-  <a href="tel:+914440094009">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
-    Call
-  </a>
-  <a href="https://api.whatsapp.com/send?phone=919500018201" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4m-3.3 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4z"/></svg>
-    WhatsApp
-  </a>
-  <a href="/enquiry/" class="ab-cta">Enquire</a>
-</nav>
-
-<!-- The desktop counterpart: a tab pinned to the right edge on every page,
-     so Enquire is never more than one click away however far down you are.
-     Phones have the action bar instead. Not drawn on the enquiry page itself. -->
+<!-- Enquire, never more than one tap away however far down you are: a tab
+     pinned to the right edge on a desktop, a round button in the corner on
+     a phone. Neither is drawn on the enquiry page itself. -->
 {!Astro.url.pathname.startsWith('/enquiry') && (
-  <a href="/enquiry/" class="enquire-tab">Enquire Now</a>
+  <>
+    <a href="/enquiry/" class="enquire-tab">Enquire Now</a>
+    <a href="/enquiry/" class="enquire-fab" aria-label="Enquire">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 14.6z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg>
+    </a>
+  </>
 )}
 
 <script src={v('/assets/js/nav.js')} is:inline></script>

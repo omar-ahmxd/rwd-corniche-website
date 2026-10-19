@@ -299,6 +299,13 @@ footer{background:var(--ink);color:#C9C9C4;margin-top:0}
 .foot-col .addr{font-size:16px;line-height:1.7;color:#A9A9A4}
 .foot-bottom{display:flex;justify-content:space-between;padding-top:28px;font-family:var(--mono);font-size:16px;color:var(--grey);letter-spacing:.06em;flex-wrap:wrap;gap:12px}
 
+/* scroll track: the visible bar nav.js puts under a sideways-scrolling row */
+/* Stood off the row and inset from the edges, with round ends, so it reads
+   as a scrollbar rather than one more rule under the tabs. */
+.strack{position:relative;height:4px;margin:9px 20px 0;border-radius:2px;background:rgba(16,15,14,.09);overflow:hidden;pointer-events:none}
+.strack.off{display:none}
+.strack i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:rgba(16,15,14,.62);will-change:transform}
+
 /* reveal */
 /* Gated on html.js, which the layout sets in the head before anything paints.
    Ungated, `opacity:0` is a promise that JavaScript will arrive and add .in —
