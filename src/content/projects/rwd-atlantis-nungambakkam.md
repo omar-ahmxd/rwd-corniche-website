@@ -3,6 +3,7 @@ name: 'RWD Atlantis'
 slug: rwd-atlantis-nungambakkam
 kind: Apartments
 status: completed
+order: 4
 loc: 'Nungambakkam'
 geo: { lat: 13.067200914612986, lng: 80.22290398833007 }
 tagline: 'Modern design, luxury and eco-friendly values'

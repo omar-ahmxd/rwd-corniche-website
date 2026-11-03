@@ -3,6 +3,7 @@ name: 'RWD Serenity'
 slug: rwd-serenity-thaiyur-omr
 kind: Plots
 status: completed
+order: 9
 loc: 'Thaiyur, OMR'
 geo: { lat: 12.7827206, lng: 80.1928772 }
 tagline: 'Nature on one hand, urbanisation on the other'

@@ -21,6 +21,9 @@ interface Props {
   /* Classes for <html>. The homepage sets `booting` so hero.css can hold the
      scroll while the preloader is up. */
   htmlClass?: string;
+  /* The always-there enquiry action (the right-edge tab and the phone bar's
+     button). A project still selling sets Price Enquiry here, as RWD asked. */
+  enquire?: { href: string; label: string; short?: string };
 }
 
 const {
@@ -32,6 +35,7 @@ const {
   schema = [],
   noindex = false,
   htmlClass = '',
+  enquire = { href: '/enquiry/', label: 'Enquire Now', short: 'Enquire' },
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -122,14 +126,14 @@ const ogImage = new URL(image, Astro.site).href;
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4m-3.3 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4z"/></svg>
     WhatsApp
   </a>
-  <a href="/enquiry/" class="ab-cta">Enquire</a>
+  <a href={enquire.href} class="ab-cta">{enquire.short ?? enquire.label}</a>
 </nav>
 
 <!-- The desktop counterpart: a tab pinned to the right edge on every page,
      so Enquire is never more than one click away however far down you are.
      Phones have the action bar instead. Not drawn on the enquiry page itself. -->
 {!Astro.url.pathname.startsWith('/enquiry') && (
-  <a href="/enquiry/" class="enquire-tab">Enquire Now</a>
+  <a href={enquire.href} class="enquire-tab">{enquire.label}</a>
 )}
 
 <script src={v('/assets/js/nav.js')} is:inline></script>

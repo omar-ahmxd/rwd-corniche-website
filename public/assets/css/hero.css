@@ -185,6 +185,11 @@ body{ overflow-x:hidden; overflow-x:clip }
    lands somewhere in the middle when it clears.
 ------------------------------------------------------------------------- */
 html.booting, html.booting body{ overflow:hidden }
+/* A return to the homepage in the same visit (Boot.astro): no preloader, no
+   keyhole sheet — set before first paint so neither flashes up. */
+html.intro-skip .boot,
+html.intro-skip #keyhole,
+html.intro-skip #khintro{ display:none !important }
 
 .boot{
   position:fixed; inset:0; z-index:9999;
@@ -950,9 +955,9 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 .group-strip img{
   max-width:min(100%,230px); max-height:120px;
   width:auto; height:auto; object-fit:contain;
-  /* They are set on white and the page ground is a warm off-white, so a touch
-     of desaturation stops them sitting on a brighter patch than the page. */
-  mix-blend-mode:multiply;
+  /* The files are transparent (Nov 2026): RWD saw them as white boxes on the
+     beige, because multiply cannot reach the page ground from inside the
+     reveal's stacking context. The white is now out of the files instead. */
 }
 /* The others carry a wide white margin inside their files; Vistawh's runs
    edge to edge, so at the same box it reads twice their weight. Held down

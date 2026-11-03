@@ -76,14 +76,20 @@ const restFacts = specs.filter((f) => !keys.includes(f)).slice(0, 3);
 ------------------------------------------------------------------------ */
 const panelBody = restFacts.length ? 'nums' : p.spec ? 'said' : 'none';
 
-/* No price on the card: RWD gives prices on enquiry only. */
+/* No price on the card: RWD gives prices on enquiry only, so a project still
+   selling asks for it outright (Price Enquiry) instead of "Enquire now". */
 
 /* ---- Actions ------------------------------------------------------------
    The brochure is served when the project has one. Until it does, the button
    asks for it instead of promising a file that is not there — which is what
    the schema's `gated` flag was always for.
 ------------------------------------------------------------------------ */
-const brochure = p.downloads.find((d) => /brochure/i.test(d.label));
+/* A project whose brochure was withdrawn (Vista Marbella keeps only its
+   master layout) gets its remaining document on the button, not a request
+   for a brochure that will not be sent. */
+const brochure = p.downloads.find((d) => /brochure/i.test(d.label))
+  ?? p.downloads.find((d) => !d.gated);
+const docLabel = brochure && !/brochure/i.test(brochure.label) ? brochure.label : 'Brochure';
 const enquiry = `/enquiry/?project=${p.slug}`;
 const brochureHref = brochure && !brochure.gated
   ? brochure.file
@@ -219,8 +225,10 @@ function iconFor(label: string) {
          rel={isExternal ? 'noopener' : undefined}
          tabindex="-1">{isExternal ? 'Visit site' : 'View project'}</a>
       <a class="pl-btn pl-btn-doc" href={brochureHref}
-         data-flip-title={brochure && !brochure.gated ? `${p.name} — ${brochure.label}` : undefined}>Brochure</a>
-      <a class="pl-btn pl-btn-ask" href={enquiry}>Enquire now</a>
+         data-flip-title={brochure && !brochure.gated ? `${p.name} — ${brochure.label}` : undefined}>{docLabel}</a>
+      {p.status === 'ongoing'
+        ? <a class="pl-btn pl-btn-ask" href={`${enquiry}&want=price`}>Price Enquiry</a>
+        : <a class="pl-btn pl-btn-ask" href={enquiry}>Enquire now</a>}
     </div>
   </div>
 </article>

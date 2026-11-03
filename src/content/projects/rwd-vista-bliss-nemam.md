@@ -3,6 +3,7 @@ name: 'RWD Vista Bliss'
 slug: rwd-vista-bliss-nemam
 kind: Plots
 status: ongoing
+order: 4
 loc: 'Nemam'
 tagline: 'The best investment on earth is earth'
 spec: 'Plots · 241 Plots'

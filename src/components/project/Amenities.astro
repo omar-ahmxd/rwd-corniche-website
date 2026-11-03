@@ -1,7 +1,9 @@
 ---
+import { amenityIcon } from '../../lib/amenity-icons';
+
 /* Features & Amenities: a headline count, a chip per category that narrows
-   the cards to it, and a card per category with its icon and its items
-   ticked off. Cards flow in columns so a long list and a short one sit
+   the cards to it, and a card per category with its icon and each item
+   beside an icon of its own (RWD, Nov 2026: icons, not ticks). Cards flow in columns so a long list and a short one sit
    side by side without a gap under the short one. Without JavaScript the
    chips are hidden and every card shows. */
 interface Group { group: string; items: string[] }
@@ -43,7 +45,9 @@ const key = (g: string) => g.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           <h3>{g.group}</h3>
           <span class="am-n">{g.items.length}</span>
         </header>
-        <ul>{g.items.map((a) => <li>{a}</li>)}</ul>
+        <ul>{g.items.map((a) => (
+          <li><span class="am-i" aria-hidden="true" set:html={amenityIcon(a) ?? ICON[g.group] ?? fallback} />{a}</li>
+        ))}</ul>
       </section>
     ))}
   </div>

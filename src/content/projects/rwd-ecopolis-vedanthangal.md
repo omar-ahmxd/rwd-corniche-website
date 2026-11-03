@@ -3,6 +3,7 @@ name: 'RWD Ecopolis'
 slug: rwd-ecopolis-vedanthangal
 kind: Plots
 status: completed
+order: 11
 loc: 'Vedanthangal'
 tagline: 'An eco-village beside the bird sanctuary'
 spec: 'Farm Plots · 150 Acres'

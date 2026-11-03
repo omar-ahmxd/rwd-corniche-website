@@ -62,8 +62,12 @@
 
   if (!frame || !plate) return;
 
-  var still = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Reduced motion, or a return to the homepage in the same visit
+     (components/home/Boot.astro decides): either way the page opens
+     without the keyhole and without the autoplay descent. */
+  var still = (window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    document.documentElement.classList.contains('intro-skip');
 
   var ready = false, raf = 0, travel = 0, lift = 0;
 

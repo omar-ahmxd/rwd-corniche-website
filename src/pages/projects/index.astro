@@ -3,13 +3,13 @@ import { v } from '../../lib/asset';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { COMING_SOON } from '../../data/coming-soon';
-import { picturedFirst } from '../../lib/shot';
+import { COMING_SOON, soonHref } from '../../data/coming-soon';
+import { byOrder } from '../../lib/shot';
 
 const all = (await getCollection('projects')).map((p) => p.data);
 
-const ongoing = all.filter((p) => p.status === 'ongoing').sort(picturedFirst);
-const completed = all.filter((p) => p.status === 'completed').sort(picturedFirst);
+const ongoing = all.filter((p) => p.status === 'ongoing').sort(byOrder);
+const completed = all.filter((p) => p.status === 'completed').sort(byOrder);
 
 /* The flagship needs a render — the lead slot is too big to hold a drawn
    plate — and it needs to be a project whose page is on this site. Sorted by
@@ -167,7 +167,9 @@ const schema = [{
       </div>
       <ul class="pl-soon-list">
         {COMING_SOON.map((c) => (
-          <li><b>{c.name}</b><span>{c.place}</span></li>
+          <li><a href={soonHref(c)} aria-label={`${c.name}, ${c.place} — register your interest`}>
+            <b>{c.name}</b><span>{c.place}</span><em>Register interest →</em>
+          </a></li>
         ))}
       </ul>
     </div>

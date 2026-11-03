@@ -6,6 +6,7 @@ import Section from '../../components/project/Section.astro';
 import Brochures from '../../components/project/Brochures.astro';
 import Amenities from '../../components/project/Amenities.astro';
 import Provisional from '../../components/project/Provisional.astro';
+import Reasons from '../../components/project/Reasons.astro';
 
 /* One route, fourteen pages, one per markdown file. This is the whole SEO
    fix: `/projects/rwd-waterfront-kolathur/` is a real URL with its own
@@ -26,6 +27,12 @@ const { Content } = await render(entry);
 const statusLabel = { ongoing: 'Now Selling', upcoming: 'Coming Soon', completed: 'Delivered' }[p.status];
 const shortName = p.name.replace(/^RWD\s*/, '');
 const isProvisional = (id: string) => p.provisional.includes(id);
+
+/* A project still selling asks for the price outright, offers a free site
+   visit beside its overview and keeps its floor plans behind a short
+   registration (RWD, Nov 2026). A delivered project shows everything. */
+const selling = p.status === 'ongoing';
+const priceHref = `/enquiry/?project=${p.slug}&want=price`;
 
 /* No prices anywhere on the site: RWD wants buyers to call or enquire for
    them, so the schema carries no price field and nothing here prints one. */
@@ -91,10 +98,15 @@ if (p.faqs.length) {
 /* The rail's on-this-page nav and the sheet below it are generated from one
    list, so they cannot drift apart — the same discipline the old renderDetail
    used, kept. */
+/* Named for what is there: a project left with only its master layout
+   (Vista Marbella) should not head the section "Brochure". */
+const docsLabel = p.downloads.length > 1
+  ? 'Brochures'
+  : /brochure/i.test(p.downloads[0]?.label ?? 'brochure') ? 'Brochure' : p.downloads[0].label;
 const sections = [
   { id: 'overview',     label: 'Overview',            on: true },
   { id: 'reasons',      label: 'Why this project',    on: p.reasons.length > 0 },
-  { id: 'downloads',    label: p.downloads.length > 1 ? 'Brochures' : 'Brochure', on: p.downloads.length > 0 },
+  { id: 'downloads',    label: docsLabel, on: p.downloads.length > 0 },
   { id: 'availability', label: availLabel,            on: p.availability.length > 0 },
   { id: 'plans',        label: 'Floor Plans',         on: p.plans.length > 0 },
   { id: 'amenities',    label: 'Features & Amenities', on: p.amenities.length > 0 },
@@ -148,6 +160,7 @@ const monthName = (m: string) =>
   image={p.img ?? photos[0]}
   css={['/assets/css/pages.css', '/assets/css/project.css']}
   schema={schema}
+  enquire={selling ? { href: priceHref, label: 'Price Enquiry', short: 'Price' } : undefined}
 >
 <!-- pages.css carries the whole project sheet, scoped to #page-detail: the
      hero, the rules, the buttons and the closing headline. Without this
@@ -202,17 +215,50 @@ const monthName = (m: string) =>
 
     <div class="pj-main">
       <Section id="overview" label="Overview">
-        <div class="pj-lede"><Content /></div>
+        <Provisional when={isProvisional('overview')} note="Product, figures and pictures are to be confirmed by RWD." />
+        <!-- The text on the left, and on the right what a buyer does next: a
+             free site visit while the project is selling, the headline
+             figures once it is delivered. The right half was empty before. -->
+        <div class="pj-ov">
+          <div class="pj-lede"><Content /></div>
+          {selling ? (
+            <aside class="pj-ov-side pj-visit" aria-labelledby="visit-h">
+              <p class="pj-visit-k">Free site visit</p>
+              <h3 id="visit-h">See {shortName} <em>for yourself.</em></h3>
+              <p class="pj-visit-say">Register for a free, no-obligation visit. The sales
+                team will call you to fix a time that suits you.</p>
+              <form class="f pj-visit-f" method="post" action="/api/lead/" data-route="visit">
+                <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" /></label></p>
+                <input type="hidden" name="project" value={p.name} />
+                <label><span>Your name</span><input name="name" type="text" required autocomplete="name" /></label>
+                <label><span>Mobile number</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+                <label><span>Preferred date <small>(optional)</small></span><input name="date" type="date" /></label>
+                <div class="f-act"><button class="pj-visit-btn" type="submit">Book my free visit</button></div>
+                <div class="form-ok">Thank you — the sales team will call you to fix the visit.</div>
+              </form>
+              <a class="pj-visit-price" href={priceHref}>Or ask for the price <span aria-hidden="true">→</span></a>
+            </aside>
+          ) : (p.specs.length > 0 || p.rera) && (
+            <aside class="pj-ov-side pj-glance" aria-label="At a glance">
+              <p class="pj-visit-k">At a glance</p>
+              <dl>
+                {p.specs.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+                <div><dt>Location</dt><dd>{p.loc}</dd></div>
+              </dl>
+              {p.rera && <p class="pj-glance-rera"><b>RERA</b> {p.rera}</p>}
+            </aside>
+          )}
+        </div>
       </Section>
 
       {p.reasons.length > 0 && (
         <Section id="reasons" label="Why this project">
-          <ol class="pj-reasons">{p.reasons.map((r) => <li>{r}</li>)}</ol>
+          <Reasons reasons={p.reasons} />
         </Section>
       )}
 
       {p.downloads.length > 0 && (
-        <Section id="downloads" label={p.downloads.length > 1 ? 'Brochures' : 'Brochure'}>
+        <Section id="downloads" label={docsLabel}>
           <Brochures name={p.name} slug={p.slug} downloads={p.downloads} />
         </Section>
       )}
@@ -243,16 +289,60 @@ const monthName = (m: string) =>
 
       {p.plans.length > 0 && (
         <Section id="plans" label="Floor Plans">
-          <p class="pj-note">Each opens full size in a new tab; areas are indicative and
-            subject to the approved drawings.</p>
-          <div class="pj-plans">
-            {p.plans.map((pl) => (
-              <a class="pj-plan" href={pl.img} target="_blank" rel="noopener">
-                <img src={pl.img} alt={`${p.name} — ${pl.label}`} loading="lazy" />
-                <span>{pl.label}{pl.area ? ` · ${pl.area}` : ''}</span>
-              </a>
-            ))}
-          </div>
+          {selling ? (
+            <div class="pj-plangate is-locked" data-plan-gate={p.slug}>
+              <!-- Held behind a short registration while the project is
+                   selling: the plans show blurred, and any form on this page
+                   sent successfully unlocks them in this browser
+                   (project-nav.js). The blur is a sales prompt, not
+                   protection — the files are public URLs. -->
+              <p class="pj-note pj-plangate-open">Each opens full size in a new tab; areas are
+                indicative and subject to the approved drawings.</p>
+              <div class="pj-plans">
+                {p.plans.map((pl) => (
+                  <a class="pj-plan" data-href={pl.img} tabindex="-1" rel="noopener">
+                    <img src={pl.img} alt={`${p.name} — ${pl.label}`} loading="lazy" />
+                    <span>{pl.label}{pl.area ? ` · ${pl.area}` : ''}</span>
+                  </a>
+                ))}
+              </div>
+              <!-- Over the blurred plans: one button. The form opens in a
+                   pop-up rather than sitting across the plans. -->
+              <button type="button" class="pj-plangate-cta" data-plan-open>
+                <span class="pj-plangate-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                </span>
+                Click to view floor plans
+              </button>
+              <dialog class="pj-plangate-box" aria-labelledby="plans-h">
+                <button type="button" class="pj-dlg-x" data-plan-close aria-label="Close">×</button>
+                <p class="pj-visit-k">Floor plans</p>
+                <h3 id="plans-h">Register to view the <em>floor plans.</em></h3>
+                <p>Share your name and number and the plans open straight away.</p>
+                <form class="f pj-visit-f" method="post" action="/api/lead/" data-route="sales">
+                  <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" /></label></p>
+                  <input type="hidden" name="project" value={p.name} />
+                  <input type="hidden" name="request" value="floor-plans" />
+                  <label><span>Your name</span><input name="name" type="text" required autocomplete="name" /></label>
+                  <label><span>Mobile number</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+                  <div class="f-act"><button class="pj-visit-btn" type="submit">View floor plans</button></div>
+                </form>
+              </dialog>
+            </div>
+          ) : (
+            <>
+              <p class="pj-note">Each opens full size in a new tab; areas are indicative and
+                subject to the approved drawings.</p>
+              <div class="pj-plans">
+                {p.plans.map((pl) => (
+                  <a class="pj-plan" href={pl.img} target="_blank" rel="noopener">
+                    <img src={pl.img} alt={`${p.name} — ${pl.label}`} loading="lazy" />
+                    <span>{pl.label}{pl.area ? ` · ${pl.area}` : ''}</span>
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
         </Section>
       )}
 
@@ -405,7 +495,8 @@ const monthName = (m: string) =>
         <p>Book a site visit, or talk to the sales desk about availability,
           payment plans and possession.</p>
         <div class="pj-close-act">
-          <a class="btn btn-solid" href={`/enquiry/?project=${p.slug}`}>Book a Site Visit</a>
+          {selling && <a class="btn btn-solid" href={priceHref}>Price Enquiry</a>}
+          <a class:list={['btn', selling ? 'btn-dark' : 'btn-solid']} href={`/enquiry/?project=${p.slug}`}>Book a Free Site Visit</a>
           <a class="btn btn-dark" target="_blank" rel="noopener"
              href="https://api.whatsapp.com/send?phone=919500018201">WhatsApp</a>
         </div>
@@ -424,5 +515,6 @@ const monthName = (m: string) =>
 </article>
 </section>
 
+<script src={v('/assets/js/lead-forms.js')} is:inline></script>
 <script src={v('/assets/js/project-nav.js')} is:inline></script>
 </Base>

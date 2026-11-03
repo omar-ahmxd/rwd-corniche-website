@@ -3,6 +3,7 @@ name: 'RWD Elysium'
 slug: rwd-elysium-kelambakkam
 kind: Apartments
 status: completed
+order: 6
 loc: 'Kelambakkam'
 geo: { lat: 12.78748461876818, lng: 80.22024356747929 }
 tagline: 'Centred around your needs and comfort'

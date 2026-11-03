@@ -82,11 +82,24 @@ import Social from '../components/Social.astro';
     var hidden = document.getElementById('enq-project');
     if (want && hidden) hidden.value = want;
 
-    /* &want=brochure is a project card's brochure button on a project with
-       no file posted yet: it arrives as a request for one. */
-    if (q.get('want') === 'brochure') {
+    /* &want= says which button sent them: the brochure button on a project
+       with no file posted yet, Price Enquiry on an ongoing project, or a
+       coming-soon project's Register interest. It arrives as the opening line
+       of the message, and as its own field so the sales desk can sort by it. */
+    var WANT = {
+      brochure: { msg: 'Please send me the brochure.', h: 'Request the <em>brochure.</em>' },
+      price: { msg: 'Please share the current price and payment plan.', h: 'Ask for the <em>price.</em>' },
+      interest: { msg: 'Please let me know when this project opens.', h: 'Register your <em>interest.</em>' }
+    };
+    var w = WANT[q.get('want')];
+    if (w) {
       var msg = document.querySelector('.enq-form [name="message"]');
-      if (msg && !msg.value) msg.value = 'Please send me the brochure.';
+      if (msg && !msg.value) msg.value = w.msg;
+      var h1 = document.querySelector('.enq-say h1');
+      if (h1) h1.innerHTML = w.h;
+      var tag = document.createElement('input');
+      tag.type = 'hidden'; tag.name = 'request'; tag.value = q.get('want');
+      document.querySelector('.enq-form').appendChild(tag);
     }
 
     /* The message box grows with what is typed into it. */

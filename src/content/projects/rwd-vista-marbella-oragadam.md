@@ -3,8 +3,9 @@ name: 'RWD Vista Marbella'
 slug: rwd-vista-marbella-oragadam
 kind: Plots
 status: ongoing
-loc: 'Oragadam'
-tagline: 'Grandeur plots in Oragadam'
+order: 2
+loc: 'Sriperumbudur'
+tagline: 'Grandeur plots in Sriperumbudur'
 spec: 'Villa Plots · 346 Plots'
 img: /assets/media/projects/rwd-vista-marbella-oragadam/aerial-sunset-1600.jpg
 specs:
@@ -12,8 +13,8 @@ specs:
   - Villa Plots
 - - 589–3768
   - Sq. Ft.
-- - DTCP · CMDA
-  - '& RERA'
+- - DTCP & RERA
+  - Approved
 - - 6-lane
   - SH 57 Frontage
 geo:
@@ -42,6 +43,17 @@ plans:
   img: /assets/media/projects/rwd-vista-marbella-oragadam/plan-p19-3-bhk-villa-plan-1460-sqft-sba.jpg
 - label: 2 BHK villa plan - 1046 Sqft SBA
   img: /assets/media/projects/rwd-vista-marbella-oragadam/plan-p21-2-bhk-villa-plan-1046-sqft-sba.jpg
+reasons:
+- icon: ring-road
+  text: Chennai Peripheral Ring Road (CPRR)
+- icon: junction
+  text: Easy connectivity within 10 minutes, linking two major growth corridors — the Chennai–Bangalore Highway and GST Road
+- icon: growth
+  text: High ROI
+- icon: rent
+  text: Rental assurance
+- icon: industry
+  text: SIPCOT industrial park nearby
 mapEmbed: https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3885!2d79.9381224!3d12.905281!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52f3007291ff93%3A0x9d22d616e6037b4!2sVista%20Marbella!5e0!3m2!1sen!2sin
 amenities:
 - group: Community
@@ -124,10 +136,8 @@ nearby:
   - name: Savitha engineering college
   - name: PSB school
 downloads:
-- label: Brochure
-  file: /assets/downloads/rwd-vista-marbella-oragadam-brochure.pdf
 - label: Master layout
   file: /assets/downloads/rwd-vista-marbella-oragadam-master-layout.pdf
 ---
 
-A DTCP, CMDA and RERA approved community of 346 villa plots at Oragadam, bang on the six-lane Oragadam–Sriperumbudur highway (SH 57) in the industrial corridor west of Chennai. Plots run from 589 to 3768 sq. ft., with Spanish-style villas and a clubhouse planned within the layout.
+A DTCP and RERA approved community of 346 villa plots at Sriperumbudur, bang on the six-lane Oragadam–Sriperumbudur highway (SH 57) in the industrial corridor west of Chennai. Plots run from 589 to 3768 sq. ft., with Spanish-style villas and a clubhouse planned within the layout.

@@ -3,6 +3,7 @@ name: 'RWD Sunshine City'
 slug: rwd-sunshine-city-thirumazhisai
 kind: Plots
 status: completed
+order: 8
 loc: 'Thirumazhisai'
 geo: { lat: 13.0499969, lng: 80.0542295 }
 spec: Villa Plots · Spotlight, Highlight & Limelight

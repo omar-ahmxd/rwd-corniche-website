@@ -13,7 +13,6 @@ export interface ComingSoon {
 /* Points are OpenStreetMap's gazetteer (Nominatim); Dindigul is the town
    rather than the centre of its district. */
 export const COMING_SOON: ComingSoon[] = [
-  { name: 'RWD BircH',              place: 'Seener Kuppam',  at: [13.05573, 80.11396] },
   { name: 'RWD QuadraH',            place: 'Kilpauk',        at: [13.08321, 80.23799] },
   { name: 'RWD JupiterH',           place: 'Dindigul',       at: [10.36730, 77.98030] },
   { name: 'IOS Ilse of Sky',        place: 'Ayapakkam',      at: [13.09909, 80.14252] },
@@ -25,3 +24,8 @@ export const COMING_SOON: ComingSoon[] = [
   { name: 'Canopy',                 place: 'Kodaikanal',     at: [10.23371, 77.49197] },
   { name: 'Coconut County',         place: 'Marakannam',     at: [12.19593, 79.94418] },
 ];
+
+/* Nothing to open yet, so a click on one is a request to hear first: the
+   enquiry form, with the project's name riding along for the sales desk. */
+export const soonHref = (c: ComingSoon): string =>
+  `/enquiry/?project=${encodeURIComponent(c.name)}&want=interest`;

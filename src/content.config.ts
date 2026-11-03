@@ -29,6 +29,11 @@ const projects = defineCollection({
     slug: z.string().regex(/^[a-z0-9-]+$/, 'lowercase, digits and hyphens only'),
     kind: z.enum(['Apartments', 'Plots', 'Villas', 'Mixed Use']),
     status: z.enum(['ongoing', 'upcoming', 'completed']),
+    /* Where the project sits in its status group, everywhere projects are
+       listed. RWD sets this order by hand (Nov 2026: Waterfront, Marbella,
+       Birch, Bliss; then Corniche … Ecopolis). Lower comes first; a project
+       without one goes after those that have one. */
+    order: z.number().int().optional(),
     loc: z.string(),
     /* Postal locality + city, for the LocalBusiness/Residence JSON-LD. */
     locality: z.string().default('Chennai'),
@@ -73,7 +78,12 @@ const projects = defineCollection({
 
     /* ---- the selling argument ---------------------------------------- */
     /* Brief §08.4: "maximum 5-7 sharp reasons supported by real project facts". */
-    reasons: z.array(z.string()).max(7).default([]),
+    /* Each reason may name its icon; a bare string gets one picked from its
+       words (components/project/Reasons.astro). */
+    reasons: z.array(z.union([
+      z.string(),
+      z.object({ text: z.string(), icon: z.string().optional() }),
+    ])).max(7).default([]),
     amenities: z.array(z.object({
       group: z.enum(['Wellness', 'Sports', 'Kids', 'Community', 'Convenience', 'Landscape', 'Safety']),
       items: z.array(z.string()),

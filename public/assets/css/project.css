@@ -314,18 +314,17 @@ html:not(.js) #page-detail .am-chips{ display:none }
 }
 #page-detail .am-card ul{ list-style:none; margin:0; padding:0 }
 #page-detail .am-card li{
-  position:relative; padding:12px 0 12px 32px; border-bottom:1px solid var(--rule,#E4DED2);
+  display:flex; align-items:center; gap:14px;
+  padding:10px 0; border-bottom:1px solid var(--rule,#E4DED2);
   font:400 17px/1.45 var(--lux-sans); color:var(--ink-1);
 }
 #page-detail .am-card li:last-child{ border-bottom:0 }
-#page-detail .am-card li::before{
-  content:''; position:absolute; left:0; top:14px; width:20px; height:20px; border-radius:50%;
-  background:var(--bone-2,#ECE6DA);
+/* Each amenity's own icon, in its category's tint (set below per group). */
+#page-detail .am-i{
+  flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:10px;
+  background:var(--am-tint,#F1EBDF); color:var(--am-ink,#8A6B3C);
 }
-#page-detail .am-card li::after{
-  content:''; position:absolute; left:7px; top:18px; width:5px; height:9px;
-  border:solid var(--gold-deep,#8A6B3C); border-width:0 2px 2px 0; transform:rotate(45deg);
-}
+#page-detail .am-i svg{ display:block }
 /* One category picked: its items run in columns across the full width. */
 #page-detail .am-one .am-card ul{ columns:2 260px; column-gap:32px }
 #page-detail .am-one .am-card li{ break-inside:avoid }
@@ -391,11 +390,151 @@ html:not(.js) #page-detail .am-chips{ display:none }
    A pale disc with the icon drawn in a deeper shade of the same hue, so the
    cards read apart at a glance without a dark blot at the top of each. */
 #page-detail .am-ico{ background:#F1EBDF; color:#8A6B3C; box-shadow:inset 0 0 0 1px rgba(138,107,60,.14) }
-#page-detail [data-am-group="wellness"] .am-ico{ background:#F6E7E4; color:#A0584B }
-#page-detail [data-am-group="sports"] .am-ico{ background:#E4EEF6; color:#3F6E96 }
-#page-detail [data-am-group="kids"] .am-ico{ background:#FBEBD9; color:#B0702C }
-#page-detail [data-am-group="community"] .am-ico{ background:#ECE7F4; color:#6A5A93 }
-#page-detail [data-am-group="convenience"] .am-ico{ background:#F7F0D6; color:#9A7A1E }
-#page-detail [data-am-group="landscape"] .am-ico{ background:#E6F0E2; color:#4F7A43 }
-#page-detail [data-am-group="safety"] .am-ico{ background:#E5ECEC; color:#3F6B6B }
+/* One tint per category, carried by the card so its header icon and every
+   item icon in it share it. */
+#page-detail [data-am-group="wellness"]{ --am-tint:#F6E7E4; --am-ink:#A0584B }
+#page-detail [data-am-group="sports"]{ --am-tint:#E4EEF6; --am-ink:#3F6E96 }
+#page-detail [data-am-group="kids"]{ --am-tint:#FBEBD9; --am-ink:#B0702C }
+#page-detail [data-am-group="community"]{ --am-tint:#ECE7F4; --am-ink:#6A5A93 }
+#page-detail [data-am-group="convenience"]{ --am-tint:#F7F0D6; --am-ink:#9A7A1E }
+#page-detail [data-am-group="landscape"]{ --am-tint:#E6F0E2; --am-ink:#4F7A43 }
+#page-detail [data-am-group="safety"]{ --am-tint:#E5ECEC; --am-ink:#3F6B6B }
+#page-detail [data-am-group] .am-ico{ background:var(--am-tint,#F1EBDF); color:var(--am-ink,#8A6B3C) }
 #page-detail .am-card [class*="am-ico"]{ box-shadow:inset 0 0 0 1px rgba(0,0,0,.05) }
+
+/* ---------- section bar: the item being read sits on a gold-tinted ground ----------
+   RWD asked for the choice to be highlighted, not just underlined (Nov 2026).
+   The bar is a pill, so the lit item is a smaller pill inside it. */
+#page-detail .pj-tabs li{ padding-block:8px }
+#page-detail .pj-tabs button{ border-radius:999px; padding-block:16px; transition:color .25s ease, background-color .25s ease }
+#page-detail .pj-tabs button::after{ display:none }
+#page-detail .pj-tabs button:hover{ background:#F6F0E4 }
+#page-detail .pj-tabs button.on{ background:var(--gold,#B08D57); color:#100F0E; font-weight:700 }
+@media (max-width:900px){
+  #page-detail .pj-tabs li{ padding-block:6px }
+  #page-detail .pj-tabs button{ padding:12px 14px }
+}
+
+/* ---------- overview: text left, the next step right ---------- */
+#page-detail .pj-ov{
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);
+  gap:clamp(32px,4vw,64px); align-items:start;
+}
+#page-detail .pj-ov > .pj-lede{ max-width:none }
+#page-detail .pj-ov > .pj-lede:only-child{ grid-column:1/-1; max-width:60ch }
+@media (max-width:900px){ #page-detail .pj-ov{ grid-template-columns:minmax(0,1fr) } }
+#page-detail .pj-ov-side{
+  padding:clamp(24px,2.4vw,34px); background:#fff;
+  border:1px solid var(--line); border-top:3px solid var(--gold,#B08D57);
+  box-shadow:0 18px 40px -28px rgba(16,15,14,.35);
+}
+#page-detail .pj-visit-k{
+  margin:0 0 10px; font:700 15px/1 var(--lux-sans); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold-deep,#8A6B3C);
+}
+#page-detail .pj-ov-side h3,
+#page-detail .pj-plangate-box h3{ margin:0 0 10px; font:600 clamp(24px,2vw,30px)/1.15 var(--lux); color:var(--ink-1) }
+#page-detail .pj-ov-side h3 em,
+#page-detail .pj-plangate-box h3 em{ color:var(--gold-deep,#8A6B3C) }
+#page-detail .pj-visit-say,
+#page-detail .pj-plangate-box > p:not(.pj-visit-k){ margin:0 0 18px; font:400 17px/1.55 var(--lux-sans); color:var(--ink-1) }
+
+/* the short forms: stacked labels, one full-width button */
+#page-detail .pj-visit-f{ position:relative; display:grid; gap:12px }
+#page-detail .pj-visit-f label{ display:grid; gap:6px }
+#page-detail .pj-visit-f label span{ font:600 15px/1 var(--lux-sans); color:var(--ink-1) }
+#page-detail .pj-visit-f label small{ font-weight:400; color:var(--say,#5d5a54) }
+#page-detail .pj-visit-f input{
+  width:100%; padding:13px 14px; border:1px solid var(--rule,#D9D2C3); border-radius:8px; background:#FBF9F5;
+  font:400 17px/1.2 var(--lux-sans); color:var(--ink-1);
+}
+#page-detail .pj-visit-f input:focus{ outline:2px solid var(--gold,#B08D57); outline-offset:1px; background:#fff }
+#page-detail .pj-visit-btn{
+  width:100%; margin-top:4px; padding:16px 20px; border:0; border-radius:999px; cursor:pointer;
+  background:var(--ink-1); color:#fff; font:700 17px/1 var(--lux-sans); letter-spacing:.02em;
+}
+#page-detail .pj-visit-btn:hover{ background:var(--gold,#B08D57); color:#100F0E }
+#page-detail .pj-visit-btn:disabled{ opacity:.6; cursor:wait }
+#page-detail .pj-visit-f .form-ok{ font-size:16px; border-radius:8px }
+#page-detail .pj-visit-f .f-privacy{ margin:0; font-size:14px; line-height:1.5; opacity:.8 }
+#page-detail .pj-visit-price{
+  display:inline-flex; gap:8px; margin-top:16px;
+  font:600 17px/1 var(--lux-sans); color:var(--ink-1); text-decoration:none;
+  border-bottom:1px solid var(--gold,#B08D57); padding-bottom:4px;
+}
+#page-detail .pj-visit-price:hover{ color:var(--gold-deep,#8A6B3C) }
+
+/* a delivered project: its figures in the same box */
+#page-detail .pj-glance dl{ margin:0; display:grid; gap:0 }
+#page-detail .pj-glance dl div{
+  display:flex; justify-content:space-between; gap:16px; align-items:baseline;
+  padding:12px 0; border-bottom:1px solid var(--rule,#E4DED2);
+}
+#page-detail .pj-glance dt{ font:500 16px/1.3 var(--lux-sans); color:var(--say,#5d5a54) }
+#page-detail .pj-glance dd{ margin:0; text-align:right; font:600 19px/1.25 var(--lux); color:var(--ink-1) }
+#page-detail .pj-glance-rera{ margin:14px 0 0; font:400 15px/1.5 var(--lux-sans); color:var(--ink-1) }
+#page-detail .pj-glance-rera b{ margin-right:6px; letter-spacing:.12em; color:var(--gold-deep,#8A6B3C) }
+
+/* ---------- why this project: a tile per reason, with its icon ---------- */
+#page-detail .pj-why{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px;
+}
+#page-detail .pj-why li{
+  display:flex; flex-direction:column; gap:16px;
+  padding:24px 22px; background:#fff; border:1px solid var(--line);
+  transition:border-color .25s ease, transform .25s ease;
+}
+#page-detail .pj-why li:hover{ border-color:var(--gold,#B08D57); transform:translateY(-2px) }
+#page-detail .pj-why-ico{
+  display:grid; place-items:center; width:56px; height:56px; border-radius:50%;
+  background:#F1EBDF; color:var(--gold-deep,#8A6B3C);
+}
+#page-detail .pj-why-ico svg{ display:block }
+#page-detail .pj-why p{ margin:0; font:500 18px/1.45 var(--lux-sans); color:var(--ink-1) }
+
+/* ---------- floor plans behind a registration ---------- */
+#page-detail .pj-plangate{ position:relative }
+#page-detail .pj-plangate.is-locked{ min-height:0 }
+#page-detail .pj-plangate.is-locked .pj-plangate-open{ display:none }
+#page-detail .pj-plangate.is-locked .pj-plans{ user-select:none; overflow:hidden }
+#page-detail .pj-plangate.is-locked .pj-plan img{ filter:blur(14px) saturate(.7); transform:scale(1.06) }
+/* Locked: the plans blurred and unclickable as plans; a click anywhere on
+   them, or on the button over them, opens the form in a pop-up. */
+#page-detail .pj-plangate.is-locked .pj-plans{ pointer-events:auto; cursor:pointer }
+#page-detail .pj-plangate.is-locked .pj-plan{ pointer-events:none }
+#page-detail .pj-plangate-cta{ display:none }
+#page-detail .pj-plangate.is-locked .pj-plangate-cta{
+  display:inline-flex; align-items:center; gap:12px;
+  position:absolute; z-index:2; top:50%; left:50%; transform:translate(-50%,-50%);
+  padding:18px 30px 18px 18px; border:0; border-radius:999px; cursor:pointer;
+  background:var(--ink-1); color:#fff; white-space:nowrap;
+  font:700 18px/1 var(--lux-sans); letter-spacing:.02em;
+  box-shadow:0 18px 40px -14px rgba(16,15,14,.55);
+  transition:background-color .2s ease, color .2s ease, transform .2s ease;
+}
+#page-detail .pj-plangate-cta:hover{ background:var(--gold,#B08D57); color:#100F0E; transform:translate(-50%,-52%) }
+#page-detail .pj-plangate-cta:focus-visible{ outline:3px solid var(--gold,#B08D57); outline-offset:3px }
+#page-detail .pj-plangate-ico{
+  display:grid; place-items:center; width:40px; height:40px; border-radius:50%;
+  background:rgba(255,255,255,.12); color:#CBAE80;
+}
+#page-detail .pj-plangate-cta:hover .pj-plangate-ico{ background:rgba(16,15,14,.12); color:#100F0E }
+
+/* The pop-up */
+#page-detail .pj-plangate-box{
+  width:min(440px,calc(100vw - 32px)); margin:auto; padding:clamp(24px,3vw,34px);
+  border:0; border-top:3px solid var(--gold,#B08D57); background:#fff; color:var(--ink-1);
+  box-shadow:0 30px 80px -20px rgba(16,15,14,.6);
+}
+#page-detail .pj-plangate-box::backdrop{ background:rgba(16,15,14,.55); backdrop-filter:blur(3px) }
+#page-detail .pj-dlg-x{
+  position:absolute; top:10px; right:12px; width:40px; height:40px; border:0; border-radius:50%;
+  background:transparent; cursor:pointer; font:400 28px/1 var(--lux-sans); color:var(--ink-1);
+}
+#page-detail .pj-dlg-x:hover{ background:#F1EBDF }
+@media (max-width:640px){
+  #page-detail .pj-plangate.is-locked .pj-plans{ max-height:300px }
+  #page-detail .pj-plangate.is-locked .pj-plangate-cta{ font-size:16px; padding:14px 22px 14px 14px }
+}
+

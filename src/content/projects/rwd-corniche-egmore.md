@@ -3,6 +3,7 @@ name: 'RWD Corniche'
 slug: rwd-corniche-egmore
 kind: Apartments
 status: completed
+order: 1
 loc: 'Egmore'
 geo: { lat: 13.073727, lng: 80.261278 }
 tagline: 'A 24-Karat Life for Priceless People'

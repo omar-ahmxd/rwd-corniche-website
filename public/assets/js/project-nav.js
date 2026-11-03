@@ -34,10 +34,20 @@
      click, follow the target if it moves. */
   var follow;
   var main = document.querySelector('.pj-main');
+  /* Light the item clicked straight away, rather than waiting for the scroll
+     to reach it: RWD asked for the choice to show the moment it is made. */
+  /* While the page scrolls to the clicked item, the sections it passes do not
+     take the highlight off it. */
+  var hold = 0;
+  function light(id) {
+    hold = Date.now() + 1500;
+    btns.forEach(function (o) { o.classList.toggle('on', o.dataset.go === id); });
+  }
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
       var sec = document.getElementById('s-' + b.dataset.go);
       if (!sec) return;
+      light(b.dataset.go);
       var y = targetY(sec);
       window.scrollTo({ top: y, behavior: 'smooth' });
       if (follow) follow.disconnect();
@@ -53,8 +63,52 @@
   });
   /* A scroll of the user's own ends the following at once. */
   ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
-    window.addEventListener(ev, function () { if (follow) { follow.disconnect(); follow = null; } }, { passive: true });
+    window.addEventListener(ev, function () { hold = 0; if (follow) { follow.disconnect(); follow = null; } }, { passive: true });
   });
+
+  /* Floor plans behind a registration (ongoing projects). Any form on this
+     page that is delivered unlocks them — the visit form counts too — and
+     the unlock is remembered for this project in this browser. */
+  var gate = document.querySelector('[data-plan-gate]');
+  if (gate) {
+    var KEY = 'rwd-plans:' + gate.getAttribute('data-plan-gate');
+    var dlg = gate.querySelector('dialog');
+    /* "Click to view" — or a click anywhere on the blurred plans — opens the
+       registration in a pop-up. */
+    var openForm = function () {
+      if (!dlg || !gate.classList.contains('is-locked')) return;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      var first = dlg.querySelector('input[name="name"]');
+      if (first) first.focus();
+    };
+    var closeForm = function () {
+      if (!dlg) return;
+      if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
+    };
+    gate.querySelectorAll('[data-plan-open]').forEach(function (b) { b.addEventListener('click', openForm); });
+    gate.addEventListener('click', function (e) {
+      if (e.target.closest('.pj-plans')) openForm();
+    });
+    if (dlg) {
+      dlg.querySelector('[data-plan-close]').addEventListener('click', closeForm);
+      /* A click on the dimmed backdrop (the dialog itself, outside its box). */
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) closeForm(); });
+    }
+    var unlock = function () {
+      closeForm();
+      gate.classList.remove('is-locked');
+      gate.querySelectorAll('a[data-href]').forEach(function (a) {
+        a.href = a.getAttribute('data-href');
+        a.target = '_blank';
+        a.removeAttribute('tabindex');
+      });
+      try { localStorage.setItem(KEY, '1'); } catch (e) { /* private mode: unlocked for this visit only */ }
+    };
+    var seen = false;
+    try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage blocked */ }
+    if (seen) unlock();
+    document.addEventListener('rwd:lead-sent', unlock);
+  }
 
   if (!('IntersectionObserver' in window)) return;
 
@@ -63,7 +117,7 @@
      than as it first peeks in from the bottom. */
   var spy = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
+      if (!e.isIntersecting || Date.now() < hold) return;
       var id = e.target.id.replace('s-', '');
       btns.forEach(function (b) {
         var on = b.dataset.go === id;

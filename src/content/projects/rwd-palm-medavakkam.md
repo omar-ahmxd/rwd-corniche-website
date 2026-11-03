@@ -3,6 +3,7 @@ name: 'RWD Palm'
 slug: rwd-palm-medavakkam
 kind: Villas
 status: completed
+order: 5
 loc: 'Medavakkam'
 geo: { lat: 12.9116499, lng: 80.1878673 }
 tagline: 'A gated villa township at Medavakkam'

@@ -3,6 +3,7 @@ name: 'RWD Fabcity'
 slug: rwd-fabcity-gummidipoondi
 kind: Plots
 status: completed
+order: 10
 loc: 'Gummidipoondi'
 geo: { lat: 13.433207286926264, lng: 80.1201983744061 }
 tagline: 'For a fabulous living'

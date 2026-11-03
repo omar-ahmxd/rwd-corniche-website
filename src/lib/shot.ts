@@ -18,3 +18,9 @@ export const picturedFirst = (a: Project, b: Project): number =>
   Number(!cardShot(a)) - Number(!cardShot(b)) ||
   Number(Boolean(a.external)) - Number(Boolean(b.external)) ||
   a.name.localeCompare(b.name);
+
+/* The order RWD set by hand (`order` in each file), then picturedFirst for
+   anything without one. Every list of projects sorts with this, so the
+   header, the cards, the homepage and the partner page agree. */
+export const byOrder = (a: Project, b: Project): number =>
+  (a.order ?? Infinity) - (b.order ?? Infinity) || picturedFirst(a, b);

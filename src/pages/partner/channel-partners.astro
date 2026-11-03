@@ -1,6 +1,7 @@
 ---
 import { v } from '../../lib/asset';
 import { getCollection } from 'astro:content';
+import { byOrder } from '../../lib/shot';
 import Base from '../../layouts/Base.astro';
 
 /* Brief §10, Channel Partners.
@@ -13,7 +14,7 @@ import Base from '../../layouts/Base.astro';
    rather than putting a Login button on a door with no room behind it. */
 
 const all = (await getCollection('projects')).map((p) => p.data);
-const selling = all.filter((p) => p.status === 'ongoing').sort((a, b) => a.name.localeCompare(b.name));
+const selling = all.filter((p) => p.status === 'ongoing').sort(byOrder);
 
 const gets = [
   { h: 'Project updates', p: 'Inventory, configurations and construction status on eligible projects, as they change rather than when you ask.' },

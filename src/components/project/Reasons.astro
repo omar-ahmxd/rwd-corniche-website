@@ -1,0 +1,73 @@
+---
+/* Why this project: one tile per reason, each with an icon for what it is
+   about (RWD asked for icons in place of the numbered list, Nov 2026).
+
+   A reason in the content file can name its icon (`icon: metro`). A bare
+   string still gets one, picked from its words, and the star if nothing
+   matches — so an older file with plain reasons renders the same way. */
+type Reason = string | { text: string; icon?: string };
+interface Props { reasons: Reason[] }
+const { reasons } = Astro.props;
+
+const svg = (d: string) =>
+  `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+const ICON: Record<string, string> = {
+  /* a ring road: a loop with the city at its centre */
+  'ring-road': svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="1.4"/>'),
+  /* two corridors meeting */
+  junction: svg('<path d="M4 20 12 12l8 8"/><path d="M12 12V3"/><path d="m9 6 3-3 3 3"/><circle cx="12" cy="12" r="1.6"/>'),
+  growth: svg('<path d="M3 20h18"/><path d="M5 16l5-5 3 3 6-7"/><path d="M15 7h4v4"/>'),
+  rent: svg('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 13h4M10 13c2 0 2 3 0 3l3 3M10 16h4"/>'),
+  industry: svg('<path d="M3 21V11l5 3V11l5 3V7h3l1-4h2l1 4v14z"/><path d="M3 21h18"/><path d="M7 18h2M12 18h2"/>'),
+  /* a compass: Vastu is about orientation */
+  vastu: svg('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>'),
+  bus: svg('<rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>'),
+  metro: svg('<rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="13.5" r=".8"/><circle cx="15" cy="13.5" r=".8"/>'),
+  office: svg('<rect x="4" y="3" width="11" height="18"/><path d="M15 9h5v12h-5"/><path d="M7 7h2M11 7h1M7 11h2M11 11h1M7 15h2M11 15h1M3 21h18"/>'),
+  highway: svg('<path d="M8 3 4 21M16 3l4 18"/><path d="M12 4v3M12 10v3M12 16v4"/>'),
+  school: svg('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>'),
+  hospital: svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>'),
+  water: svg('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'),
+  home: svg('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'),
+  land: svg('<path d="M3 20 9 9l4 6 3-4 5 9z"/>'),
+  airport: svg('<path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5V17l7.5-2.5V19L8 20.5V22l4-1 4 1v-1.5L13.5 19v-4.5L21 17z"/>'),
+  star: svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'),
+};
+
+/* For a reason with no `icon:`, the first rule whose words appear in it. */
+const GUESS: [RegExp, string][] = [
+  [/ring road/i, 'ring-road'],
+  [/vast?hu/i, 'vastu'],
+  [/metro/i, 'metro'],
+  [/bus|terminus|mmbt/i, 'bus'],
+  [/airport/i, 'airport'],
+  [/\bit park|tech park|office/i, 'office'],
+  [/sipcot|industr|factory/i, 'industry'],
+  [/rent/i, 'rent'],
+  [/roi|return|apprec|invest/i, 'growth'],
+  [/nh-?\d|highway|road|corridor|connect/i, 'highway'],
+  [/school|college/i, 'school'],
+  [/hospital/i, 'hospital'],
+  [/water|lake|river/i, 'water'],
+  [/acre|plot|land/i, 'land'],
+  [/bhk|home|apartment|villa/i, 'home'],
+];
+
+const items = reasons.map((r) => {
+  const text = typeof r === 'string' ? r : r.text;
+  const named = typeof r === 'string' ? undefined : r.icon;
+  const key = (named && ICON[named] ? named : undefined)
+    ?? GUESS.find(([re]) => re.test(text))?.[1]
+    ?? 'star';
+  return { text, icon: ICON[key] };
+});
+---
+<ul class="pj-why">
+  {items.map((it) => (
+    <li>
+      <span class="pj-why-ico" aria-hidden="true" set:html={it.icon} />
+      <p>{it.text}</p>
+    </li>
+  ))}
+</ul>

@@ -3,6 +3,7 @@ name: 'RWD Lemongraz'
 slug: rwd-lemongraz-ambattur
 kind: Apartments
 status: completed
+order: 3
 loc: 'Ambattur'
 geo: { lat: 13.132693790750329, lng: 80.16895541445417 }
 tagline: 'Refreshing in design. Enchanting in style.'

@@ -13,7 +13,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { TESTIMONIALS } from '../data/testimonials';
 import { buildPins } from '../lib/atlas';
 import { projectHref } from '../lib/urls';
-import { picturedFirst } from '../lib/shot';
+import { byOrder } from '../lib/shot';
 
 const all = (await getCollection('projects')).map((p) => p.data);
 
@@ -25,7 +25,7 @@ const all = (await getCollection('projects')).map((p) => p.data);
    is now the collection that decides what is on the homepage. */
 const RANK = { ongoing: 0, upcoming: 1, completed: 2 };
 const carousel = [...all].sort(
-  (a, b) => RANK[a.status] - RANK[b.status] || picturedFirst(a, b));
+  (a, b) => RANK[a.status] - RANK[b.status] || byOrder(a, b));
 const nowSelling = all.filter((p) => p.status === 'ongoing').length;
 
 /* The footprint's pins, built on the server from the same collection the

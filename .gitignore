@@ -38,3 +38,5 @@ Thumbs.db
 # Local env
 .env
 .env.local
+.env*
+!.env.example

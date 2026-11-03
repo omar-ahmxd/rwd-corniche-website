@@ -261,7 +261,8 @@
             (p.external ? 'Visit project site' : 'View project') +
             '<i>' + (p.external ? '↗' : '→') + '</i></a>'
           : '<p class="at-card-soon">Announced. Register your interest and we will ' +
-            'come to you first when it opens.</p>') +
+            'come to you first when it opens.</p>' +
+            (p.ask ? '<a class="at-card-go" href="' + esc(p.ask) + '">Register interest<i>→</i></a>' : '')) +
       '</div>';
 
     card.classList.add('is-open');

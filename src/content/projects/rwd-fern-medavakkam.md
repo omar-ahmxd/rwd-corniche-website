@@ -3,6 +3,7 @@ name: 'RWD Fern'
 slug: rwd-fern-medavakkam
 kind: Apartments
 status: completed
+order: 7
 loc: 'Medavakkam'
 geo: { lat: 12.9116499, lng: 80.1878673 }
 tagline: 'Budget luxury within the Palm township'

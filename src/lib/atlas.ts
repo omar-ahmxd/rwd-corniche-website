@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import { COMING_SOON } from '../data/coming-soon';
+import { COMING_SOON, soonHref } from '../data/coming-soon';
 import { projectHref } from './urls';
 
 /* The pin list, built on the server from the projects collection so the map
@@ -20,6 +20,8 @@ export interface Pin {
   rera: string;
   img: string;
   href: string;
+  /* Coming soon only: where "Register interest" goes. */
+  ask?: string;
   external: boolean;
   /* For the drawn plate a project with no render falls back to: a lattice of
      plots, or its own initial in outline. */
@@ -86,6 +88,7 @@ export function buildPins(entries: CollectionEntry<'projects'>['data'][]): Pin[]
     rera: '',
     img: '',
     href: '',
+    ask: soonHref(c),
     external: false,
     plots: false,
     initial: c.name.replace(/^RWD\s*/, '').charAt(0),

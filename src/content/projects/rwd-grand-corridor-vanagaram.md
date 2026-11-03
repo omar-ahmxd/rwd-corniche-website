@@ -3,6 +3,7 @@ name: 'RWD Grand Corridor'
 slug: rwd-grand-corridor-vanagaram
 kind: Apartments
 status: completed
+order: 2
 loc: 'Vanagaram'
 geo: { lat: 13.060886, lng: 80.143515 }
 tagline: 'West Chennai''s answer to the Western world'

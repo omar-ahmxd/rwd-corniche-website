@@ -3,6 +3,7 @@ name: RWD Waterfront
 slug: rwd-waterfront-kolathur
 kind: Apartments
 status: ongoing
+order: 1
 loc: Kolathur
 locality: Chennai
 geo: { lat: 13.1451368, lng: 80.2046961 }
@@ -84,11 +85,16 @@ videos:
 mapEmbed: https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15541.09423730813!2d80.2046961!3d13.1451368!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526530c0e6cd99%3A0xf2b71cb91401b065!2sRWD%20Waterfront!5e0!3m2!1sen!2sin!4v1686560263953!5m2!1sen!2sin
 
 reasons:
-  - Beside a natural water body, so the outlook and the cross-breeze are part of the plan rather than a view that a later building can take away.
-  - Every home is vasthu-compliant and planned for through-ventilation and daylight on both sides.
-  - Configurations from 2 to 4 BHK on one site — a family can move up without moving out of the community.
-  - Kolathur is an established neighbourhood with schools, hospitals and markets already in place, not a corridor waiting on them.
-  - 2.36 acres for 229 homes, which leaves the common areas and landscape genuinely usable.
+- icon: vastu
+  text: 100% perfect Vastu
+- icon: bus
+  text: 5 minutes from MMBT (Madhavaram Mofussil Bus Terminus)
+- icon: metro
+  text: 5 minutes from Retteri Metro
+- icon: office
+  text: 10 minutes from Ambit IT Park
+- icon: highway
+  text: 1 minute from NH-48
 
 amenities:
 - group: Wellness

@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import { COMING_SOON } from '../data/coming-soon';
+import { COMING_SOON, soonHref } from '../data/coming-soon';
 import { projectHref } from '../lib/urls';
+import { byOrder } from '../lib/shot';
 
 interface Props { nav?: string }
 const { nav = '' } = Astro.props;
@@ -12,7 +13,7 @@ const { nav = '' } = Astro.props;
 const all = await getCollection('projects');
 const byStatus = (s: string) =>
   all.filter((p) => p.data.status === s)
-     .sort((a, b) => a.data.name.localeCompare(b.data.name));
+     .sort((a, b) => byOrder(a.data, b.data));
 
 const ongoing = byStatus('ongoing');
 const completed = byStatus('completed');
@@ -23,7 +24,7 @@ const groups = [
   { key: 'completed', label: 'Completed Projects',
     items: completed.map((p) => ({ text: `${p.data.name} – ${p.data.loc}`, href: projectHref(p.data), external: false })) },
   { key: 'soon', label: 'Coming Soon',
-    items: COMING_SOON.map((c) => ({ text: `${c.name} – ${c.place}`, href: '/projects/', external: false })) },
+    items: COMING_SOON.map((c) => ({ text: `${c.name} – ${c.place}`, href: soonHref(c), external: false })) },
 ];
 ---
 <header>
@@ -102,8 +103,8 @@ const groups = [
         <div class="sub sub-sm" id="partnerpanel">
           <div class="col">
             <ul>
-              <li><a href="/partner/landowners/">Landowners &amp; JV</a></li>
               <li><a href="/partner/channel-partners/">Channel Partners</a></li>
+              <li><a href="/partner/landowners/">Landowners &amp; JV</a></li>
               <li><a href="/nri-guide/">NRI Buyers</a></li>
               <li><a href="/contact/?route=invest">Investors</a></li>
             </ul>
@@ -123,8 +124,8 @@ const groups = [
     <a href="/">Home</a>
     <a href="/about/">About</a>
     <a href="/projects/">Projects</a>
-    <a href="/partner/landowners/">Landowners &amp; JV</a>
     <a href="/partner/channel-partners/">Channel Partners</a>
+    <a href="/partner/landowners/">Landowners &amp; JV</a>
     <a href="/nri-guide/">NRI Buyers</a>
     <a href="/insights/">Insights</a>
     <a href="/careers/">Careers</a>

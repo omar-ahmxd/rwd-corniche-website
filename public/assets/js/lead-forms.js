@@ -91,6 +91,10 @@
             throw err;
           }
           if (ok) ok.classList.add('show');
+          /* For whatever is waiting on this form — the project page's floor
+             plans unlock on it. Before the fields are cleared, so a listener
+             can still read them. */
+          form.dispatchEvent(new CustomEvent('rwd:lead-sent', { bubbles: true }));
           form.querySelectorAll('input:not([type=hidden]), textarea').forEach(function (i) {
             if (i.type !== 'number') i.value = '';
           });
