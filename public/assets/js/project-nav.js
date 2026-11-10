@@ -110,6 +110,60 @@
     document.addEventListener('rwd:lead-sent', unlock);
   }
 
+  /* The scroll indicator under the section bar: the thumb's width is the
+     share of tabs in view, its place how far along they are scrolled. */
+  var tabsNav = document.querySelector('.pj-tabs');
+  var strip = tabsNav && tabsNav.querySelector('ul');
+  var track = tabsNav && tabsNav.querySelector('.pj-tabs-bar');
+  if (strip && track) {
+    var thumb = track.querySelector('i');
+    var paint = function () {
+      var over = strip.scrollWidth - strip.clientWidth;
+      tabsNav.classList.toggle('is-scrolly', over > 2);
+      tabsNav.classList.toggle('can-prev', over > 2 && strip.scrollLeft > 4);
+      tabsNav.classList.toggle('can-next', over > 2 && strip.scrollLeft < over - 4);
+      if (over <= 2) return;
+      var w = Math.max(24, track.clientWidth * strip.clientWidth / strip.scrollWidth);
+      thumb.style.width = w + 'px';
+      thumb.style.transform = 'translateX(' + ((track.clientWidth - w) * strip.scrollLeft / over) + 'px)';
+    };
+    strip.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+    /* The arrows step the tabs along by most of a view. */
+    tabsNav.querySelectorAll('[data-tabs-step]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        strip.scrollBy({ left: Number(b.getAttribute('data-tabs-step')) * strip.clientWidth * 0.7, behavior: 'smooth' });
+      });
+    });
+    /* Drag (or click) the indicator to scroll the tabs. */
+    var drag = function (e) {
+      var r = track.getBoundingClientRect();
+      var f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      strip.scrollLeft = f * (strip.scrollWidth - strip.clientWidth);
+    };
+    track.addEventListener('pointerdown', function (e) {
+      track.setPointerCapture(e.pointerId); drag(e);
+      track.addEventListener('pointermove', drag);
+    });
+    track.addEventListener('pointerup', function () { track.removeEventListener('pointermove', drag); });
+  }
+
+  /* The free site visit pop-up: the edge tab and the closing button open it. */
+  var vdlg = document.getElementById('visit-dlg');
+  if (vdlg) {
+    var vclose = function () { if (vdlg.close) vdlg.close(); else vdlg.removeAttribute('open'); };
+    document.querySelectorAll('[data-visit-open]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute('open', '');
+        var first = vdlg.querySelector('input[name="name"]');
+        if (first) first.focus();
+      });
+    });
+    vdlg.querySelector('[data-visit-close]').addEventListener('click', vclose);
+    vdlg.addEventListener('click', function (e) { if (e.target === vdlg) vclose(); });
+  }
+
   if (!('IntersectionObserver' in window)) return;
 
   /* A band across the upper third: whichever section is crossing it owns the

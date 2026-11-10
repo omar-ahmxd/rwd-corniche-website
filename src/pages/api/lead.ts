@@ -30,6 +30,12 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
+/* Read at request time, not build time. Astro bakes `import.meta.env` into
+   the bundle from .env files only, so a key set in the Vercel dashboard was
+   never seen: the build dropped the webhook and email code entirely and
+   every lead got a 503. process.env is the live value on each request. */
+const env = (k: string): string | undefined => process.env[k] || undefined;
+
 const ROUTES = new Set([
   'sales', 'visit', 'support', 'land', 'invest', 'careers', 'channel', 'nri',
 ]);
@@ -121,28 +127,37 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   const sinks: Promise<{ sink: string; ok: boolean; detail?: string }>[] = [];
 
-  const webhook = import.meta.env.LEAD_WEBHOOK_URL;
+  const webhook = env('LEAD_WEBHOOK_URL');
   if (webhook) {
     sinks.push(
       fetch(webhook, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(import.meta.env.LEAD_WEBHOOK_SECRET
-            ? { Authorization: `Bearer ${import.meta.env.LEAD_WEBHOOK_SECRET}` }
+          ...(env('LEAD_WEBHOOK_SECRET')
+            ? { Authorization: `Bearer ${env('LEAD_WEBHOOK_SECRET')}` }
             : {}),
         },
         body: JSON.stringify(lead),
       })
-        .then((r) => ({ sink: 'webhook', ok: r.ok, detail: r.ok ? undefined : `HTTP ${r.status}` }))
+        /* Some receivers (Google Apps Script among them) can only answer
+           200, and say no in the body instead. A body of {ok:false} is a
+           refusal, whatever the status. */
+        .then(async (r) => {
+          if (!r.ok) return { sink: 'webhook', ok: false, detail: `HTTP ${r.status}` };
+          const text = await r.text().catch(() => '');
+          let refused = false;
+          try { refused = JSON.parse(text)?.ok === false; } catch { /* not JSON: trust the status */ }
+          return { sink: 'webhook', ok: !refused, detail: refused ? text.slice(0, 200) : undefined };
+        })
         .catch((e) => ({ sink: 'webhook', ok: false, detail: String(e) })),
     );
   }
 
-  const resendKey = import.meta.env.RESEND_API_KEY;
+  const resendKey = env('RESEND_API_KEY');
   if (resendKey) {
-    const to = (import.meta.env.LEAD_TO ?? 'sales@rwd.in').split(',').map((s: string) => s.trim());
-    const from = import.meta.env.LEAD_FROM ?? 'RWD Website <website@rwd.in>';
+    const to = (env('LEAD_TO') ?? 'sales@rwd.in').split(',').map((s: string) => s.trim());
+    const from = env('LEAD_FROM') ?? 'RWD Website <website@rwd.in>';
     const rows = Object.entries(fields)
       .map(([k, v]) => {
         const label = k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());

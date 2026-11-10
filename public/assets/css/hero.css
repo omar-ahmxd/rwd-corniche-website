@@ -962,7 +962,7 @@ html:not(.hero-live) .ct-fold .fold-pc::after{ opacity:0 }
 /* The others carry a wide white margin inside their files; Vistawh's runs
    edge to edge, so at the same box it reads twice their weight. Held down
    to sit level with them. */
-.group-strip img[src$="vistawh.png"]{ max-width:min(100%,175px) }
+.group-strip img[src*="vistawh.png"]{ max-width:min(100%,175px) }
 /* A company with no artwork yet, set as a wordmark in the site's face. */
 .group-strip .group-word{
   font:600 clamp(22px,2.4vw,30px)/1 var(--rwd-sans);

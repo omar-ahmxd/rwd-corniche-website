@@ -538,3 +538,109 @@ html:not(.js) #page-detail .am-chips{ display:none }
   #page-detail .pj-plangate.is-locked .pj-plangate-cta{ font-size:16px; padding:14px 22px 14px 14px }
 }
 
+
+/* ---------- free site visit: an edge tab and a pop-up ----------
+   On a selling project the Price Enquiry tab rides higher (52% instead of
+   chrome.css's 62%) and this smaller gold tab hangs directly under it,
+   touching, so the two read as one piece. The price tab is about 217px tall
+   and centred on its top, so its bottom edge is 52% + 108px. */
+@media (min-width:901px){ body:has(.visit-tab) .enquire-tab{ top:52% } }
+.visit-tab{ display:none }
+@media (min-width:901px){
+  .visit-tab{
+    display:block; position:fixed; right:0; z-index:96;
+    top:calc(52% + 108px);
+    transform:rotate(180deg); writing-mode:vertical-rl;
+    padding:16px 10px; border:0; cursor:pointer;
+    background:var(--gold,#B08D57); color:#100F0E;
+    font:600 12px/1 var(--lux-sans); letter-spacing:.22em; text-transform:uppercase;
+    box-shadow:0 6px 22px rgba(16,15,14,.18);
+    transition:background .3s ease, color .3s ease, padding .3s ease;
+  }
+  .visit-tab:hover{ background:#F4F1EA; padding-right:14px }
+  .visit-tab:focus-visible{ outline:2px solid var(--ink-1,#100F0E); outline-offset:2px }
+}
+#page-detail .pj-visit-box .form-ok{ margin-top:4px }
+#page-detail .pj-lede.pj-lede-full{ max-width:none }
+
+/* ---------- the info row: location, status, product and RERA on one line,
+   the call button under the RERA number at the right (RWD, Nov 2026).
+   It wraps only when the screen is too narrow to hold the line. ---------- */
+#page-detail .pj-info{ display:grid; grid-template-columns:minmax(0,1fr); justify-content:normal; gap:18px }
+#page-detail .pj-info dl{ flex-wrap:nowrap; justify-content:space-between; gap:clamp(20px,2.4vw,40px) }
+#page-detail .pj-info dl > div{ flex:0 1 auto; min-width:0 }
+#page-detail .pj-info dd{ white-space:nowrap }
+#page-detail .pj-info-rera dd{ font:500 16px/1.3 var(--lux-sans); white-space:normal; max-width:24ch }
+#page-detail .pj-info > .pj-call{ justify-self:end }
+@media (max-width:900px){
+  #page-detail .pj-info dl{ flex-wrap:wrap; justify-content:flex-start }
+  #page-detail .pj-info > .pj-call{ justify-self:start }
+}
+#page-detail [data-am-group="amenities"]{ --am-tint:#EFE9DD; --am-ink:#6E5A3A }
+/* a reason with a headline and a line under it */
+#page-detail .pj-why-t{ display:grid; gap:8px }
+#page-detail .pj-why-t h3{ margin:0; font:600 19px/1.3 var(--lux); color:var(--ink-1) }
+#page-detail .pj-why-t p{ font:400 16px/1.5 var(--lux-sans); color:var(--say,#5d5a54) }
+/* a long list (Marbella's 12) in even rows of three rather than 5 + 5 + 2 */
+@media (min-width:720px){
+  #page-detail .pj-why:has(> li:nth-child(7)){ grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+
+/* Why <name>: plain points on the page, not white cards (RWD, Nov 2026).
+   The icon sits beside its point; a hairline above each keeps the rows. */
+#page-detail .pj-why{ gap:0 clamp(28px,3vw,48px) }
+#page-detail .pj-why li{
+  flex-direction:row; align-items:flex-start; gap:16px;
+  padding:22px 0; background:transparent; border:0; border-top:1px solid var(--rule,#E4DED2);
+}
+#page-detail .pj-why li:hover{ transform:none }
+#page-detail .pj-why-ico{ flex:0 0 48px; width:48px; height:48px }
+
+/* Nearby cards stack in columns, each straight under the one above, so a
+   short card no longer leaves a hole beside a long one (RWD, Nov 2026). */
+#page-detail .pj-near{ display:block; columns:3 300px; column-gap:18px }
+#page-detail .pj-near .pj-nc{ break-inside:avoid; margin:0 0 18px; display:block }
+
+/* card-columns.js: cards dealt into even columns (amenities, nearby) */
+#page-detail [data-cards].cc-on{ display:flex; align-items:flex-start; gap:18px; columns:auto }
+#page-detail [data-cards] > .cc-col{ flex:1 1 0; min-width:0 }
+
+/* The section bar's scroll indicator: a short track along the bottom of
+   the pill, centred, with a thumb that follows the tabs (project-nav.js), shown only
+   when the tabs run past the edge. A native scrollbar always runs the full
+   width and read as an underline (RWD, Nov 2026). Drag it to scroll. */
+#page-detail .pj-tabs-bar{
+  display:none; pointer-events:auto; touch-action:none; cursor:grab;
+  position:absolute; left:50%; bottom:4px; transform:translateX(-50%); z-index:1;
+  width:120px; height:4px;
+  border-radius:999px; background:rgba(16,15,14,.12);
+}
+#page-detail .pj-tabs.is-scrolly .pj-tabs-bar{ display:block }
+#page-detail .pj-tabs-bar i{
+  position:absolute; top:0; left:0; height:100%; border-radius:inherit;
+  background:var(--gold,#B08D57);
+}
+
+/* "There is more": the pill's hidden end fades out under a round arrow,
+   which scrolls the tabs on along. Only while the tabs overflow, and only
+   on the side that still has tabs to show (project-nav.js sets the classes). */
+#page-detail .pj-tabs-in{ position:relative; max-width:1600px; margin:0 auto; pointer-events:none }
+#page-detail .pj-tabs-in > ul{ max-width:none }
+#page-detail .pj-tabs .pj-tabs-more{
+  display:none; pointer-events:auto; letter-spacing:0;
+  position:absolute; top:50%; z-index:2; width:40px; height:40px; margin-top:-20px;
+  border:1px solid var(--line,#E4DED2); border-radius:50%; cursor:pointer;
+  background:#fff; color:var(--gold-deep,#8A6B3C);
+  font:400 26px/1 var(--lux-sans); padding:0 0 3px;
+  box-shadow:0 0 0 14px #fff, 0 0 26px 22px rgba(255,255,255,.95);
+}
+#page-detail .pj-tabs .pj-tabs-more.next{ right:14px }
+#page-detail .pj-tabs .pj-tabs-more.prev{ left:14px }
+#page-detail .pj-tabs .pj-tabs-more:hover{ background:var(--gold,#B08D57); color:#100F0E; border-color:var(--gold,#B08D57) }
+#page-detail .pj-tabs.can-next .pj-tabs-more.next,
+#page-detail .pj-tabs.can-prev .pj-tabs-more.prev{ display:grid; place-items:center }
+#page-detail .pj-tabs.can-next .pj-tabs-more.next{ animation:pj-nudge 1.6s ease-in-out 1s 3 }
+@keyframes pj-nudge{ 0%,100%{ transform:none } 50%{ transform:translateX(4px) } }
+@media (prefers-reduced-motion:reduce){ #page-detail .pj-tabs .pj-tabs-more{ animation:none !important } }
+/* Room under the tabs for the indicator, so it never touches the lit tab. */
+#page-detail .pj-tabs.is-scrolly li{ padding-bottom:14px }

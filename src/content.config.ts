@@ -77,15 +77,16 @@ const projects = defineCollection({
     mapEmbed: z.string().optional(),
 
     /* ---- the selling argument ---------------------------------------- */
-    /* Brief §08.4: "maximum 5-7 sharp reasons supported by real project facts". */
-    /* Each reason may name its icon; a bare string gets one picked from its
-       words (components/project/Reasons.astro). */
+    /* Brief §08.4 asked for 5-7 reasons; RWD's own list for Marbella runs to
+       12 (Nov 2026), so the cap is 12. Each reason may name its icon and
+       carry a line under its headline (`note`); a bare string gets an icon
+       picked from its words (components/project/Reasons.astro). */
     reasons: z.array(z.union([
       z.string(),
-      z.object({ text: z.string(), icon: z.string().optional() }),
-    ])).max(7).default([]),
+      z.object({ text: z.string(), note: z.string().optional(), icon: z.string().optional() }),
+    ])).max(12).default([]),
     amenities: z.array(z.object({
-      group: z.enum(['Wellness', 'Sports', 'Kids', 'Community', 'Convenience', 'Landscape', 'Safety']),
+      group: z.enum(['Amenities', 'Wellness', 'Sports', 'Kids', 'Community', 'Convenience', 'Landscape', 'Safety']),
       items: z.array(z.string()),
     })).default([]),
     specifications: z.array(z.object({ head: z.string(), body: z.string() })).default([]),

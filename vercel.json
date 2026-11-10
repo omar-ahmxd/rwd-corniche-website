@@ -4,22 +4,159 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/assets/(css|js)/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=600, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, must-revalidate"
+        }
       ]
     },
     {
       "source": "/assets/media/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/waterfront-kolathur",
+      "destination": "/projects/rwd-waterfront-kolathur/",
+      "permanent": false
+    },
+    {
+      "source": "/waterfront-kolathur/",
+      "destination": "/projects/rwd-waterfront-kolathur/",
+      "permanent": false
+    },
+    {
+      "source": "/waterfront-kolathur/(.*)",
+      "destination": "/projects/rwd-waterfront-kolathur/",
+      "permanent": false
+    },
+    {
+      "source": "/corniche",
+      "destination": "/projects/rwd-corniche-egmore/",
+      "permanent": false
+    },
+    {
+      "source": "/corniche/",
+      "destination": "/projects/rwd-corniche-egmore/",
+      "permanent": false
+    },
+    {
+      "source": "/corniche/(.*)",
+      "destination": "/projects/rwd-corniche-egmore/",
+      "permanent": false
+    },
+    {
+      "source": "/grandcorridor",
+      "destination": "/projects/rwd-grand-corridor-vanagaram/",
+      "permanent": false
+    },
+    {
+      "source": "/grandcorridor/",
+      "destination": "/projects/rwd-grand-corridor-vanagaram/",
+      "permanent": false
+    },
+    {
+      "source": "/grandcorridor/(.*)",
+      "destination": "/projects/rwd-grand-corridor-vanagaram/",
+      "permanent": false
+    },
+    {
+      "source": "/lp",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/lp/",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/lp/(.*)",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/campaign",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/campaign/",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/campaign/(.*)",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/promos",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/promos/",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/promos/(.*)",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/ads",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/ads/",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/ads/(.*)",
+      "destination": "/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/about-us-1",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/about-us-1/",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/about-us-1/(.*)",
+      "destination": "/about/",
+      "permanent": false
     }
   ]
 }

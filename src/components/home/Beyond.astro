@@ -1,4 +1,8 @@
 ---
+/* Fingerprinted: media is cached for a year, and these files changed in
+   place (Nov 2026, white grounds removed), so the old URL would keep the
+   old white boxes in every browser that had seen them. */
+import { v } from '../../lib/asset';
 ---
   <section class="block beyond">
     <div class="block-head rv">
@@ -10,10 +14,10 @@
     <!-- Marks only. Each logo already carries its own company name and
          strapline, so a caption underneath would set the same words twice. -->
     <ul class="group-strip rv">
-      <li><img src="/assets/media/group/wavoo.png" alt="Wavoo" loading="lazy"></li>
+      <li><img src={v('/assets/media/group/wavoo.png')} alt="Wavoo" loading="lazy"></li>
       <!-- Vistawh Landholding India (2024), from vistawh.com's own logo. -->
-      <li><img src="/assets/media/group/vistawh.png" alt="Vistawh — Expanding Horizons" loading="lazy"></li>
+      <li><img src={v('/assets/media/group/vistawh.png')} alt="Vistawh — Expanding Horizons" loading="lazy"></li>
       <!-- NXG Talent Lab, from the artwork RWD supplied (Oct 2026). -->
-      <li><img src="/assets/media/group/nxg-talent-lab.png" alt="NXG Talent Lab — Positive Ethos" loading="lazy"></li>
+      <li><img src={v('/assets/media/group/nxg-talent-lab.png')} alt="NXG Talent Lab — Positive Ethos" loading="lazy"></li>
     </ul>
   </section>

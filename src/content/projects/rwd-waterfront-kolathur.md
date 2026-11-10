@@ -85,16 +85,42 @@ videos:
 mapEmbed: https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15541.09423730813!2d80.2046961!3d13.1451368!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526530c0e6cd99%3A0xf2b71cb91401b065!2sRWD%20Waterfront!5e0!3m2!1sen!2sin!4v1686560263953!5m2!1sen!2sin
 
 reasons:
+- icon: water
+  text: Exclusive waterfront living
+  note: Experience a premium lifestyle with a waterfront setting – a rare residential proposition in the Kolathur micro-market.
+- icon: pin
+  text: Prime & well-connected location
+  note: Strategically located at Vinayagapuram, with convenient access to Retteri, Madhavaram, Perambur, Padi and Anna Nagar.
+- icon: gate
+  text: A premium gated community
+  note: Spread across 2.36 acres with just 229 apartments, offering a more exclusive and organised community.
+- icon: leaf
+  text: 70% open space
+  note: Enjoy more breathing space, landscaped surroundings and a refreshing environment within the community.
+- icon: walls
+  text: Zero common walls
+  note: Greater privacy, reduced disturbance and a more independent living experience.
+- icon: wind
+  text: Three-side ventilation
+  note: Better natural airflow, daylight and ventilation for a comfortable home.
 - icon: vastu
-  text: 100% perfect Vastu
-- icon: bus
-  text: 5 minutes from MMBT (Madhavaram Mofussil Bus Terminus)
-- icon: metro
-  text: 5 minutes from Retteri Metro
-- icon: office
-  text: 10 minutes from Ambit IT Park
-- icon: highway
-  text: 1 minute from NH-48
+  text: 100% Vaastu-compliant homes
+  note: Thoughtfully planned residences catering to families who value traditional Vaastu principles.
+- icon: club
+  text: A four-floor exclusive clubhouse
+  note: An exceptional lifestyle destination featuring a swimming pool, modern gym, restaurant, indoor theatre, sports and indoor games.
+- icon: shield
+  text: Smart & secure living
+  note: 24/7 security, biometric resident access and individual EV charging provisions for modern-day convenience.
+- icon: infra
+  text: Complete infrastructure
+  note: WTP, metro water connectivity, sewage treatment plant, piped gas and proper drainage infrastructure.
+- icon: home
+  text: Choices for every growing family
+  note: Thoughtfully designed 2, 3 and 4 BHK homes to accommodate different family sizes and lifestyle requirements.
+- icon: growth
+  text: Strong long-term investment potential
+  note: A premium gated-community offering in a developing Kolathur micro-market, with potential to benefit from improving infrastructure and connectivity.
 
 amenities:
 - group: Wellness

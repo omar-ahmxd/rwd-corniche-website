@@ -120,7 +120,7 @@ const RULES: [RegExp, keyof typeof I][] = [
   [/dth|tv/i, 'tv'],
   [/laundry/i, 'laundry'],
   [/store|mall|shop|convenio/i, 'shop'],
-  [/tree|nature/i, 'tree'],
+  [/tree|nature|forest|miyawaki/i, 'tree'],
   [/garden|landscap|lawn|park|osr|hardscape|hedge|grass/i, 'garden'],
   [/elevated|land|plot|ready to build/i, 'land'],
 ];

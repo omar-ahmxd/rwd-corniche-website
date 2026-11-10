@@ -1,0 +1,66 @@
+---
+/* The plans (or a plots project's layout). While the project is selling
+   they show blurred behind a registration pop-up (project-nav.js); once it
+   is delivered they open straight away. Its own file so the page can place
+   it where the project type wants it: a plots layout comes before the
+   gallery, an apartment's floor plans after the specifications. */
+interface Plan { label: string; img: string; area?: string }
+interface Props { plans: Plan[]; slug: string; name: string; selling: boolean; noun?: string }
+const { plans, slug, name, selling, noun = 'floor plans' } = Astro.props;
+const Noun = noun[0].toUpperCase() + noun.slice(1);
+const p = { plans, slug, name };
+---
+{selling ? (
+  <div class="pj-plangate is-locked" data-plan-gate={p.slug}>
+    <!-- Held behind a short registration while the project is
+         selling: the plans show blurred, and any form on this page
+         sent successfully unlocks them in this browser
+         (project-nav.js). The blur is a sales prompt, not
+         protection — the files are public URLs. -->
+    <p class="pj-note pj-plangate-open">Each opens full size in a new tab; areas are
+      indicative and subject to the approved drawings.</p>
+    <div class="pj-plans">
+      {p.plans.map((pl) => (
+        <a class="pj-plan" data-href={pl.img} tabindex="-1" rel="noopener">
+          <img src={pl.img} alt={`${p.name} — ${pl.label}`} loading="lazy" />
+          <span>{pl.label}{pl.area ? ` · ${pl.area}` : ''}</span>
+        </a>
+      ))}
+    </div>
+    <!-- Over the blurred plans: one button. The form opens in a
+         pop-up rather than sitting across the plans. -->
+    <button type="button" class="pj-plangate-cta" data-plan-open>
+      <span class="pj-plangate-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      Click to view the {noun}
+    </button>
+    <dialog class="pj-plangate-box" aria-labelledby="plans-h">
+      <button type="button" class="pj-dlg-x" data-plan-close aria-label="Close">×</button>
+      <p class="pj-visit-k">{Noun}</p>
+      <h3 id="plans-h">Register to view the <em>{noun}.</em></h3>
+      <p>Share your name and number and the {noun} open{noun === 'layout' ? 's' : ''} straight away.</p>
+      <form class="f pj-visit-f" method="post" action="/api/lead/" data-route="sales">
+        <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" /></label></p>
+        <input type="hidden" name="project" value={p.name} />
+        <input type="hidden" name="request" value="floor-plans" />
+        <label><span>Your name</span><input name="name" type="text" required autocomplete="name" /></label>
+        <label><span>Mobile number</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+        <div class="f-act"><button class="pj-visit-btn" type="submit">View the {noun}</button></div>
+      </form>
+    </dialog>
+  </div>
+) : (
+  <>
+    <p class="pj-note">Each opens full size in a new tab; areas are indicative and
+      subject to the approved drawings.</p>
+    <div class="pj-plans">
+      {p.plans.map((pl) => (
+        <a class="pj-plan" href={pl.img} target="_blank" rel="noopener">
+          <img src={pl.img} alt={`${p.name} — ${pl.label}`} loading="lazy" />
+          <span>{pl.label}{pl.area ? ` · ${pl.area}` : ''}</span>
+        </a>
+      ))}
+    </div>
+  </>
+)}
