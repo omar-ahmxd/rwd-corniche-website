@@ -41,6 +41,10 @@ const ROUTES = new Set([
   'sales', 'visit', 'support', 'land', 'invest', 'careers', 'channel', 'nri', 'chat',
 ]);
 
+/* Somebody who may buy. Careers, support, land and partner forms are not
+   for Sales. */
+const BUYER_ROUTES = new Set(['sales', 'visit', 'chat', 'nri', 'invest']);
+
 /* Per-instance and therefore best-effort: serverless spreads requests across
    instances, so this thins a flood rather than stopping one. It is here
    because a public endpoint with no limit at all gets found within days. A
@@ -226,7 +230,34 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return fail(503, 'Enquiries are not connected yet. Please call 044 4009 4009.');
   }
 
-  const results = await Promise.all(sinks);
+  /* Buyer enquiries also go to RWD One, which tells the Sales team on
+     WhatsApp. It is an alert, not a record, so it never counts as delivery
+     and never fails the visitor. */
+  const oneUrl = env('RWD_ONE_LEAD_URL');
+  const oneKey = env('RWD_ONE_LEAD_KEY');
+  const alert =
+    oneUrl && oneKey && BUYER_ROUTES.has(route)
+      ? fetch(oneUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-website-key': oneKey },
+          body: JSON.stringify({
+            name,
+            phone,
+            email: email || undefined,
+            project: fields.project?.slice(0, 160),
+            message: fields.message,
+            form: lead.label,
+          }),
+          signal: AbortSignal.timeout(5000),
+        })
+          .then(async (r) => {
+            const text = await r.text();
+            if (!r.ok || JSON.parse(text).ok === false) console.warn('[lead] sales not alerted', r.status, text.slice(0, 200));
+          })
+          .catch((e) => console.warn('[lead] sales not alerted', String(e)))
+      : null;
+
+  const [results] = await Promise.all([Promise.all(sinks), alert]);
   const delivered = results.filter((r) => r.ok);
 
   /* Partial delivery still counts: the lead reached somebody. A total failure
