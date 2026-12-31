@@ -644,3 +644,43 @@ html:not(.js) #page-detail .am-chips{ display:none }
 @media (prefers-reduced-motion:reduce){ #page-detail .pj-tabs .pj-tabs-more{ animation:none !important } }
 /* Room under the tabs for the indicator, so it never touches the lit tab. */
 #page-detail .pj-tabs.is-scrolly li{ padding-bottom:14px }
+
+/* The lender's disclosure, beside the closing enquiry (under it on phones). Colours are the lender's
+   own, from its brochure sticker; the logo file carries the same cream.
+   Kept small at RWD's request (Dec 2026). */
+#page-detail .pj-lender{
+  display:flex; justify-content:space-between; align-items:center; gap:14px 32px;
+  max-width:680px; margin:clamp(28px,4vh,40px) 0 0; padding:14px 18px;
+  background:#FEF6D6; color:#231F20;
+}
+#page-detail .pj-lender p{ margin:0; max-width:none }
+#page-detail .pj-lender-say{ flex:1 1 0; min-width:0 }
+#page-detail .pj-lender .pj-lender-h{ font:600 15px/1.35 var(--lux-sans); letter-spacing:0; color:#C4162E }
+#page-detail .pj-lender .pj-lender-noc{ margin-top:6px; font:400 12px/1.5 var(--lux-sans); color:#231F20 }
+#page-detail .pj-lender-by{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:8px }
+#page-detail .pj-lender-by img{ width:104px; height:auto; display:block }
+#page-detail .pj-lender .pj-lender-by p{ font:600 11px/1.3 var(--lux-sans); color:#C4162E }
+@media (max-width:760px){
+  #page-detail .pj-lender{ flex-direction:column; align-items:stretch }
+  #page-detail .pj-lender-by{ flex-direction:row; align-items:center; justify-content:space-between; gap:12px }
+  #page-detail .pj-lender-by img{ width:88px }
+}
+/* Wide enough for it: a card in the space right of the buttons, as tall as
+   the heading, text and buttons beside it, so no gap is left above it. */
+@media (min-width:1100px){
+  #page-detail .pj-close.has-lender{ display:grid; grid-template-columns:minmax(0,1fr) 330px; column-gap:40px }
+  #page-detail .pj-close.has-lender > *{ grid-column:1 }
+  #page-detail .pj-close.has-lender > h2{ margin-top:0 }
+  #page-detail .pj-close.has-lender > .pj-lender{
+    grid-column:2; grid-row:1 / span 3; align-self:stretch;
+    flex-direction:column; align-items:flex-start; justify-content:space-between;
+    gap:14px; margin:0; padding:20px 22px;
+  }
+  #page-detail .pj-lender-by{ display:contents }
+  #page-detail .pj-lender-by img{ order:-1; width:124px }
+  #page-detail .pj-lender-say{ flex:0 0 auto }
+}
+/* Clear of the Price Enquiry edge tab where the page margin is narrower than it. */
+@media (min-width:1100px) and (max-width:1360px){
+  #page-detail .pj-close.has-lender > .pj-lender{ margin-right:24px }
+}

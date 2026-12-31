@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { listezFields, LISTEZ_URL } from '../../lib/listez';
 
 /* The one endpoint every form on the site posts to.
  *
@@ -37,7 +38,7 @@ export const prerender = false;
 const env = (k: string): string | undefined => process.env[k] || undefined;
 
 const ROUTES = new Set([
-  'sales', 'visit', 'support', 'land', 'invest', 'careers', 'channel', 'nri',
+  'sales', 'visit', 'support', 'land', 'invest', 'careers', 'channel', 'nri', 'chat',
 ]);
 
 /* Per-instance and therefore best-effort: serverless spreads requests across
@@ -72,6 +73,7 @@ const LABEL: Record<string, string> = {
   careers: 'Careers',
   channel: 'Channel partner registration',
   nri: 'NRI enquiry',
+  chat: 'Website chat lead',
 };
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
@@ -99,7 +101,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const email = clean(body.email, 160);
 
   if (!name) return fail(422, 'A name is required.');
-  if (!phone && !email) return fail(422, 'A phone number or an email address is required.');
+  /* RWD's CRM will not take a lead without a mobile, and every lead goes
+     there, so a number is required (every form already marks it required). */
+  const digits = phone.replace(/\D/g, '').length;
+  if (!phone) return fail(422, 'A mobile number is required.');
+  if (digits < 8 || digits > 15) return fail(422, 'That mobile number does not look right.');
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail(422, 'That email address does not look right.');
 
   if (rateLimited(clientAddress ?? 'unknown')) {
@@ -151,6 +157,32 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
           return { sink: 'webhook', ok: !refused, detail: refused ? text.slice(0, 200) : undefined };
         })
         .catch((e) => ({ sink: 'webhook', ok: false, detail: String(e) })),
+    );
+  }
+
+  /* RWD's CRM gets every lead (lib/listez.ts). Sent as form data with the
+     key in an `apikey` header, as their spec asks. */
+  const listezKey = env('LISTEZ_API_KEY');
+  const crm = listezKey ? listezFields(fields, route, lead.label) : null;
+  if (crm) {
+    const form = new FormData();
+    for (const [k, v] of Object.entries(crm)) form.append(k, v);
+    sinks.push(
+      fetch(env('LISTEZ_URL') ?? LISTEZ_URL, { method: 'POST', headers: { apikey: listezKey! }, body: form })
+        .then(async (r) => {
+          const text = await r.text().catch(() => '');
+          /* Their response format is not documented yet: a non-2xx, or a
+             JSON body that says it failed, counts as not delivered. */
+          let refused = false;
+          try {
+            const j = JSON.parse(text);
+            refused = j?.ok === false || j?.success === false || j?.status === false || j?.status === 'error';
+          } catch { /* not JSON: trust the status */ }
+          const ok = r.ok && !refused;
+          if (!ok) console.error('[lead] CRM refused', r.status, text.slice(0, 300));
+          return { sink: 'crm', ok, detail: ok ? undefined : `HTTP ${r.status} ${text.slice(0, 200)}` };
+        })
+        .catch((e) => ({ sink: 'crm', ok: false, detail: String(e) })),
     );
   }
 

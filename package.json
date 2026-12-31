@@ -15,6 +15,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/vercel": "^8.0.7",
     "astro": "^5.2.5",
+    "openai": "^7.69.0",
     "typescript": "^5.7.3"
   }
 }

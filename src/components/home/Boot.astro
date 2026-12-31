@@ -24,23 +24,26 @@
       the page if hero.js has not within ten seconds — well past the 5.4s
       worst case it allows itself, so it never races the intro.
 
-   3. Once per visit (Nov 2026: RWD found it tiresome coming back to the
-      homepage). The first homepage view in a tab plays it, and so does a
-      refresh; any later return in the same tab — a link, the logo, Back —
-      opens straight onto the page. Decided here, before the overlay is
-      painted, so a skipped intro never flashes. hero.js reads the class and
-      takes its reduced-motion path: no keyhole, no autoplay descent. */
+   3. Only on arrival (Nov 2026: RWD found it tiresome coming back to the
+      homepage). It plays on a refresh, or when the visitor lands here from
+      outside the site: typed address, search result, shared link. Reaching
+      the homepage from inside the site (Home, the logo, Back) never plays
+      it, even when it is the first homepage view in the tab. Decided here,
+      before the overlay is painted, so a skipped intro never flashes.
+      hero.js reads the class and takes its reduced-motion path: no keyhole,
+      no autoplay descent. */
 ---
 <script is:inline>
   (function () {
-    var html = document.documentElement, KEY = 'rwd-intro-seen', seen = false, reload = false;
+    var html = document.documentElement, play = true;
     try {
       var nav = performance.getEntriesByType('navigation')[0];
-      reload = !!nav && nav.type === 'reload';
-      seen = sessionStorage.getItem(KEY) === '1';
-      sessionStorage.setItem(KEY, '1');
-    } catch (e) { /* storage blocked: play it, as before */ }
-    if (seen && !reload) {
+      var type = nav ? nav.type : 'navigate';
+      var internal = false;
+      try { internal = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+      play = type === 'reload' || (type === 'navigate' && !internal);
+    } catch (e) { /* no timing API: play it, as before */ }
+    if (!play) {
       html.classList.add('intro-skip');
       html.classList.remove('booting');
     }

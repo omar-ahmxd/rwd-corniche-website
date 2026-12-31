@@ -265,6 +265,12 @@ body>header .mobile-menu a{ font:400 16px/1 var(--lux-sans); letter-spacing:.2em
     background:#F4F1EA; color:#2B211A; font-weight:400;
   }
   .actionbar a:focus-visible{ outline:2px solid var(--gold); outline-offset:-3px }
+
+  /* Four buttons on a selling project page (Call, WhatsApp, Visit, Price):
+     smaller type so WHATSAPP still fits a 360px phone. */
+  .actionbar.has-visit{ grid-template-columns:1fr 1.2fr 1fr 1.1fr }
+  .actionbar.has-visit a{ font-size:12px; letter-spacing:.12em }
+  .actionbar .ab-visit{ color:var(--gold,#CBAE80) }
 }
 
 

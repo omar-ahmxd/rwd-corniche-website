@@ -335,6 +335,14 @@
   content:"”"; font-style:normal; color:var(--gold); opacity:.9;
 }
 #page-home .chair-grid > div:last-child{ position:relative }
+/* Stacked on phones. The two-column rule above outranks shell.css's own
+   phone rule, so without this the portrait and quote stayed side by side at
+   390px and pushed the whole page out to 454px: the header, burger and
+   bottom bars all sat partly off-screen. */
+@media (max-width:760px){
+  #page-home .chair-grid{ grid-template-columns:minmax(0,1fr); gap:44px }
+  #page-home .chair-photo{ max-width:260px }
+}
 /* The two emphasised words were green and blue inside an italic line, which
    made them read as links. Upright inside an italic is the older and quieter
    way to stress a word. */

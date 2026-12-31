@@ -21,6 +21,10 @@ geo:
   lat: 12.905281
   lng: 79.9381224
 rera: TN/1/Layout/4357/2024 dated 26.12.2024
+lender:
+  name: Aditya Birla Housing Finance Ltd.
+  logo: /assets/media/projects/rwd-vista-marbella-oragadam/lender-abhfl.png
+  logoAlt: Aditya Birla Capital Home Loans
 thumb: /assets/media/projects/rwd-vista-marbella-oragadam/aerial-sunset-800.jpg
 gallery:
   site:
@@ -60,7 +64,7 @@ reasons:
   text: DTCP & RERA approved
   note: Invest with confidence in an approved and RERA-registered development.
 - icon: land
-  text: 14-acre township
+  text: 25-acre township
   note: A thoughtfully planned residential community featuring 346 plots.
 - icon: ruler
   text: Flexible plot sizes
@@ -153,4 +157,4 @@ downloads:
   file: /assets/downloads/rwd-vista-marbella-oragadam-master-layout.pdf
 ---
 
-A DTCP and RERA approved community of 346 villa plots at Sriperumbudur, bang on the six-lane Oragadam–Sriperumbudur highway (SH 57) in the industrial corridor west of Chennai. Spread over 14 acres, the plots run from 600 to 2,000 sq. ft., with organised internal roads and clearly demarcated plots.
+A DTCP and RERA approved community of 346 villa plots at Sriperumbudur, bang on the six-lane Oragadam–Sriperumbudur highway (SH 57) in the industrial corridor west of Chennai. Spread over 25 acres, the plots run from 600 to 2,000 sq. ft., with organised internal roads and clearly demarcated plots.

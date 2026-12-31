@@ -44,6 +44,13 @@ const projects = defineCollection({
     spec: z.string().optional(),
     possession: z.string().optional(),
     rera: z.string().optional(),
+    /* The housing finance company the project is mortgaged to. Prints the
+       lender's required disclosure near the foot of the project page. */
+    lender: z.object({
+      name: z.string(),
+      logo: z.string(),
+      logoAlt: z.string(),
+    }).optional(),
     /* A project with its own domain links out instead of getting a page. */
     external: z.string().url().optional(),
 

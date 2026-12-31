@@ -177,6 +177,7 @@ const monthName = (m: string) =>
   css={['/assets/css/pages.css', '/assets/css/project.css']}
   schema={schema}
   enquire={selling ? { href: priceHref, label: 'Price Enquiry', short: 'Price' } : undefined}
+  visit={selling ? `/enquiry/?project=${p.slug}&want=visit` : undefined}
 >
 <!-- pages.css carries the whole project sheet, scoped to #page-detail: the
      hero, the rules, the buttons and the closing headline. Without this
@@ -453,7 +454,7 @@ const monthName = (m: string) =>
         </dialog>
       )}
 
-      <section class="pj-sec pj-close" id="s-enquire">
+      <section class:list={['pj-sec pj-close', { 'has-lender': Boolean(p.lender) }]} id="s-enquire">
         <div class="pj-rule"><span>Enquire</span><i></i></div>
         <h2>Come and see <em>{shortName}.</em></h2>
         <p>Book a site visit, or talk to the sales desk about availability,
@@ -466,6 +467,19 @@ const monthName = (m: string) =>
           <a class="btn btn-dark" target="_blank" rel="noopener"
              href="https://api.whatsapp.com/send?phone=919500018201">WhatsApp</a>
         </div>
+        {/* The lender's disclosure, in the wording of its own brochure sticker. */}
+        {p.lender && (
+          <aside class="pj-lender" aria-label="Project finance disclosure">
+            <div class="pj-lender-say">
+              <p class="pj-lender-h">Project is Financed by and Mortgaged to {p.lender.name}</p>
+              <p class="pj-lender-noc">NOC from {p.lender.name} will be required before entering into any arrangement/agreement for sale of any unit/flat in the Project</p>
+            </div>
+            <div class="pj-lender-by">
+              <img src={p.lender.logo} alt={p.lender.logoAlt} width="640" height="250" loading="lazy" />
+              <p>{p.lender.name}</p>
+            </div>
+          </aside>
+        )}
       </section>
 
       <section class="pj-legal">

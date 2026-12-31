@@ -55,6 +55,25 @@
     at.parentNode.insertBefore(p, at.nextSibling);
   }
 
+  /* A delivered enquiry, reported to GA4 (and Google Ads, when its conversion
+     is configured). Only after the endpoint has confirmed delivery: by the
+     same rule as the confirmation message, a lead that did not land is not a
+     conversion. Only the form's kind and page are sent, never what the
+     visitor typed. No-op when the layout printed no Google tag. */
+  function track(body) {
+    if (typeof window.gtag !== 'function') return;
+    try {
+      window.gtag('event', 'generate_lead', {
+        form_route: body.route,
+        project: body.project || undefined,
+        page_path: body.page
+      });
+      var tag = document.getElementById('rwd-gtag');
+      var sendTo = tag && tag.dataset.adsSendTo;
+      if (sendTo) window.gtag('event', 'conversion', { send_to: sendTo });
+    } catch (e) { /* analytics must never break a form */ }
+  }
+
   function wire(form) {
     note(form);
     form.addEventListener('submit', function (e) {
@@ -91,6 +110,7 @@
             throw err;
           }
           if (ok) ok.classList.add('show');
+          track(body);
           /* For whatever is waiting on this form — the project page's floor
              plans unlock on it. Before the fields are cleared, so a listener
              can still read them. */

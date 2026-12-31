@@ -1,10 +1,15 @@
 ---
 import LegalPage from '../../components/LegalPage.astro';
+import { analyticsConfig } from '../../lib/analytics';
 
 /* Written against what the site actually does, not a template: the forms and
    api/lead.ts and the third parties the pages load.
    If any of those change — a CRM connected, analytics added — this page
-   changes with them. */
+   changes with them. The analytics passages follow src/lib/analytics.ts, so
+   this page cannot claim "no tracking" while a Google tag is live, or the
+   reverse. */
+const analytics = analyticsConfig();
+const ads = Boolean(analytics?.adsSendTo);
 ---
 <LegalPage
   title="Privacy Policy | RWD Chennai"
@@ -31,11 +36,27 @@ import LegalPage from '../../components/LegalPage.astro';
     you are asking about, and your message. Some forms ask for more, such as a preferred
     visit date, a land location and extent, or the city you work in. We also record which
     page the form was sent from and when.</p>
+  <h3>The chat assistant</h3>
+  <p>The chat in the corner of the site is an automated assistant. What you type in it is
+    sent to our AI provider to write the replies, and is kept only in your browser tab for
+    the rest of your visit. If you give the assistant your name and phone number, they are
+    sent to our sales team with the conversation, like any other enquiry, so the team knows
+    what you asked. The assistant answers from the information on this website; our sales
+    team confirms all details, including prices and availability.</p>
   <h3>What your browser sends</h3>
   <p>Like any website, our hosting provider receives your IP address and basic browser
     information with every request. We use the IP address only to slow down automated
     form submissions; we do not store it with your enquiry or use it to identify you.</p>
-  <p>We do not run analytics, advertising pixels or tracking scripts on this site.</p>
+  {analytics ? (
+    <p>We use <strong>Google Analytics</strong>{ads && <> and <strong>Google Ads</strong></>} to
+      understand how visitors find and use the site{ads && ' and which of our ads lead to an enquiry'}.
+      They receive the pages you view, how you arrived, and basic device and approximate
+      location information. When an enquiry is sent, they are told only that a form was
+      sent, from which page and for which project, never your name, phone number, email
+      or message.</p>
+  ) : (
+    <p>We do not run analytics, advertising pixels or tracking scripts on this site.</p>
+  )}
 
   <h2 id="use">How we use it</h2>
   <ul>
@@ -54,6 +75,15 @@ import LegalPage from '../../components/LegalPage.astro';
   <ul>
     <li><strong>Vercel</strong>, which hosts this website.</li>
     <li><strong>Resend</strong>, which delivers the enquiry to our team by email.</li>
+    <li><strong>Listez</strong>, our customer relationship (CRM) system, where your enquiry is
+      recorded so the sales team can follow it up.</li>
+    <li><strong>OpenAI</strong>, whose AI model writes the chat assistant's replies
+      from what you type in the chat.</li>
+    {analytics && (
+      <li><strong>Google</strong>, through Google Analytics{ads && ' and Google Ads'}, which
+        measures visits and how many enquiries the site brings in, without the contents of
+        any enquiry.</li>
+    )}
     <li>Our customer-relationship (CRM) system, once one is connected, where your enquiry is recorded and assigned.</li>
   </ul>
   <p>Some of these providers process data on servers outside India. We may also disclose
@@ -66,8 +96,18 @@ import LegalPage from '../../components/LegalPage.astro';
     we will.</p>
 
   <h2 id="cookies">Cookies and similar technology</h2>
-  <p><strong>RWD sets no cookies of its own</strong> and runs no analytics or advertising
-    trackers.</p>
+  {analytics ? (
+    <p>RWD uses <strong>Google Analytics</strong>{ads && <> and <strong>Google Ads</strong></>},
+      which set cookies (such as <code>_ga</code>) to tell one visit from the next and measure
+      how the site is used{ads && ' and which ads bring enquiries'}. You can block them in
+      your browser settings or with Google's
+      <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Analytics
+      opt-out add-on</a>; the site works without them. Beyond these, RWD sets no cookies of
+      its own.</p>
+  ) : (
+    <p><strong>RWD sets no cookies of its own</strong> and runs no analytics or advertising
+      trackers.</p>
+  )}
   <p>Some pages show content from other companies, which may set their own cookies when it
     loads:</p>
   <ul>

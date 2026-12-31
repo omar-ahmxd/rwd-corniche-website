@@ -149,16 +149,21 @@
     track.addEventListener('pointerup', function () { track.removeEventListener('pointermove', drag); });
   }
 
-  /* The free site visit pop-up: the edge tab and the closing button open it. */
+  /* The free site visit pop-up: the edge tab, the phone bar's Visit and the
+     closing button open it. The phone one is a link (its fallback without
+     JavaScript), so it must not also navigate. */
   var vdlg = document.getElementById('visit-dlg');
   if (vdlg) {
     var vclose = function () { if (vdlg.close) vdlg.close(); else vdlg.removeAttribute('open'); };
-    document.querySelectorAll('[data-visit-open]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute('open', '');
-        var first = vdlg.querySelector('input[name="name"]');
-        if (first) first.focus();
-      });
+    /* Delegated: the phone bar is drawn after this script runs, so a
+       per-button listener would never reach it. */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-visit-open]');
+      if (!b) return;
+      e.preventDefault();
+      if (vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute('open', '');
+      var first = vdlg.querySelector('input[name="name"]');
+      if (first) first.focus();
     });
     vdlg.querySelector('[data-visit-close]').addEventListener('click', vclose);
     vdlg.addEventListener('click', function (e) { if (e.target === vdlg) vclose(); });
